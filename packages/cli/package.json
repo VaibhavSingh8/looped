@@ -1,0 +1,16 @@
+{
+  "name": "looped",
+  "version": "0.1.0",
+  "description": "LOOPED — Work Wrapped for the AI era. Reads your local Claude Code + Codex logs. Uploads nothing.",
+  "type": "module",
+  "bin": { "looped": "dist/looped.mjs" },
+  "files": ["dist"],
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "keywords": ["wrapped", "claude-code", "codex", "year-in-review", "ai"],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {}
+}
