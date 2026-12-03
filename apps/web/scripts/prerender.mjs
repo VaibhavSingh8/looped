@@ -1,0 +1,60 @@
+// Bakes the landing + privacy pages into static HTML so crawlers and link scrapers see real content.
+// Story pages are never prerendered: stats live in the URL fragment and must stay un-indexable.
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { build } from 'vite'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const dist = `${root}dist`
+const ssrOut = `${root}dist-ssr`
+const site = process.env.LOOPED_SITE_URL?.replace(/\/$/, '')
+
+await build({ root, logLevel: 'warn', build: { ssr: 'src/prerender.tsx', outDir: ssrOut, emptyOutDir: true } })
+const { render } = await import(pathToFileURL(`${ssrOut}/prerender.js`).href)
+const shell = await readFile(`${dist}/index.html`, 'utf8')
+
+const pages = [
+  { path: '/', file: 'index.html', title: null },
+  { path: '/privacy', file: 'privacy/index.html', title: 'Privacy — LOOPED' },
+]
+
+for (const page of pages) {
+  let html = shell.replace('<div id="root"></div>', `<div id="root">${render(page.path)}</div>`)
+  if (page.title) html = html.replace(/<title>.*?<\/title>/, `<title>${page.title}</title>`)
+  html = html.replace('</head>', `${headTags(page.path)}\n  </head>`)
+  await mkdir(`${dist}/${page.file.replace(/[^/]+$/, '')}`, { recursive: true })
+  await writeFile(`${dist}/${page.file}`, html)
+}
+
+await writeFile(`${dist}/robots.txt`, `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}`)
+if (site) {
+  const urls = pages.map((p) => `  <url><loc>${site}${p.path === '/' ? '/' : p.path}</loc></url>`).join('\n')
+  await writeFile(`${dist}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
+}
+await rm(ssrOut, { recursive: true, force: true })
+console.log(`prerendered ${pages.length} pages${site ? ` for ${site}` : ' (set LOOPED_SITE_URL for canonical + sitemap)'}`)
+
+function headTags(path) {
+  if (!site) return ['<meta property="og:image" content="/og.png" />'].map((t) => `    ${t}`).join('\n')
+  const url = `${site}${path === '/' ? '/' : path}`
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'LOOPED',
+    url: `${site}/`,
+    description: 'Work Wrapped for the AI era. Turn your year of prompting into a story. Runs in your browser; your data never leaves your device.',
+    applicationCategory: 'EntertainmentApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  }
+  return [
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    // Scrapers (LinkedIn especially) need an absolute image URL.
+    `<meta property="og:image" content="${site}/og.png" />`,
+    `<meta name="twitter:image" content="${site}/og.png" />`,
+    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+  ]
+    .map((t) => `    ${t}`)
+    .join('\n')
+}

@@ -7,3 +7,4 @@ dist-gallery
 
 # Machine-specific agent settings
 .claude/settings.local.json
+dist-ssr
