@@ -414,6 +414,8 @@ function Manners({ i, n }: CardProps) {
   )
 }
 
+const percent = (x: number) => `${x}%`
+
 function Humanity({ i, mode, n }: CardProps) {
   const pct = mode === 'linkedin' ? 100 : i.humanPct
   return (
@@ -422,10 +424,10 @@ function Humanity({ i, mode, n }: CardProps) {
       <div className="in">
         <Meta n={n} label="Humanity index" i={i} right={<span>Self-assessed</span>} />
         <Rise>
-          <div className="disp" style={fs(11, { marginTop: '12cqw' })}>{t(mode, 'Your work was', 'Your work was')}</div>
+          <div className="disp" style={fs(11, { marginTop: '12cqw' })}>Your work was</div>
         </Rise>
         <div className="disp" style={fs(46, { color: C.blue, lineHeight: 0.9, marginTop: '3cqw' })}>
-          <CountUp value={pct} format={(x) => `${x}%`} />
+          <CountUp value={pct} format={percent} />
         </div>
         <Rise delay={0.4}>
           <div className="disp" style={fs(11, { marginTop: '2cqw' })}>{t(mode, 'human.*', 'human-led.*')}</div>
@@ -621,6 +623,7 @@ function Receipt({ i }: CardProps) {
       ['"Please"', s.please],
       ['"No." said', s.nos],
       ['Longest streak (days)', s.longestStreak],
+      ['Meetings / week (still)', s.meetingsPerWeek ?? 0],
     ] as [string, number][]
   )
     .filter(([, v]) => v > 0)

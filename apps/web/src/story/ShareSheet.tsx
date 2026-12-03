@@ -22,29 +22,33 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
       const { exportCard, downloadBlob } = await import('./exportCard')
       const blob = await exportCard(card, i, mode, n + 1)
       const file = new File([blob], `looped-${card.id}.png`, { type: 'image/png' })
-      if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
-        await navigator.share({ files: [file], text })
-      } else {
+      const saved = () => {
         downloadBlob(blob, file.name)
         setMsg('Saved. Post it as an image: it travels further than links do.')
       }
-    } catch (e) {
-      if ((e as Error)?.name !== 'AbortError') setMsg("Couldn't make the image. Try a screenshot!")
+      if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+        // iOS drops the user-gesture during the async render and refuses to share; fall back to saving.
+        await navigator.share({ files: [file], text }).catch((e: Error) => {
+          if (e.name !== 'AbortError') saved()
+        })
+      } else saved()
+    } catch {
+      setMsg("Couldn't make the image. Try a screenshot!")
     } finally {
       setBusy(null)
     }
   }
 
-  async function copyLink() {
-    const url = await shareUrl(stats)
-    await navigator.clipboard.writeText(url)
-    setMsg('Story link copied. Anyone with it can see these stats. Nothing is stored on our side.')
+  async function copy(value: string, done: string) {
+    try {
+      await navigator.clipboard.writeText(value)
+      setMsg(done)
+    } catch {
+      setMsg("Your browser blocked copying. Long-press to copy instead: " + value)
+    }
   }
-
-  async function copyText() {
-    await navigator.clipboard.writeText(`${text} ${home}`)
-    setMsg('Caption copied.')
-  }
+  const copyLink = async () => copy(await shareUrl(stats), 'Story link copied. Anyone with it can see these stats. Nothing is stored on our side.')
+  const copyText = () => copy(`${text} ${home}`, 'Caption copied.')
 
   return (
     <div className="overlay" onClick={onClose}>

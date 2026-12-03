@@ -21,10 +21,14 @@ export function fromBase64Url(s: string): Uint8Array {
   return out
 }
 
+/** Self-reported answers where 0 is a real answer, not "missing". */
+const ZERO_IS_MEANINGFUL = new Set<string>(['aiSharePct', 'diffsReadPct', 'meetingsPerWeek'])
+
 export function compact(stats: LoopedStats): Record<string, unknown> {
   const out: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(stats)) {
-    if (v === undefined || v === 0 || v === '' || (Array.isArray(v) && v.length === 0)) continue
+    if (v === undefined || v === '' || (Array.isArray(v) && v.length === 0)) continue
+    if (v === 0 && !ZERO_IS_MEANINGFUL.has(k)) continue
     if (Array.isArray(v) && v.every((x) => x === 0)) continue
     out[k] = v
   }

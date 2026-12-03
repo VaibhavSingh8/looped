@@ -48,19 +48,25 @@ function userText(content: unknown): string | null {
 
 /** ~/.claude/projects/**\/*.jsonl */
 export async function readClaudeCode(root: string, acc: Accumulator): Promise<number> {
-  const seen = new Set<string>()
+  const seenMessages = new Set<string>()
+  // Resumed/forked sessions replay earlier lines into new files.
+  const seenLines = new Set<string>()
   let files = 0
   for (const file of walk(root)) {
     files++
     await eachLine(file, (o) => {
+      if (o.uuid) {
+        if (seenLines.has(o.uuid)) return
+        seenLines.add(o.uuid)
+      }
       const ts = o.timestamp ? new Date(o.timestamp) : undefined
-      if (o.type === 'user' && !o.isSidechain && o.userType !== 'internal') {
+      if (o.type === 'user' && !o.isSidechain && !o.isMeta && o.userType !== 'internal') {
         const text = userText(o.message?.content)
         if (text) acc.prompt(ts, text, String(o.sessionId ?? file))
       } else if (o.type === 'assistant' && o.message) {
         const id = o.message.id ?? o.requestId
-        if (id && !seen.has(id)) {
-          seen.add(id)
+        if (id && !seenMessages.has(id)) {
+          seenMessages.add(id)
           const u = o.message.usage ?? {}
           acc.tokensUsed(
             ts,

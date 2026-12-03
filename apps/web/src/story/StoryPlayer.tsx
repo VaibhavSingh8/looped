@@ -1,71 +1,57 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { LoopedStats } from '@looped/core'
 import { derive } from '../lib/derive'
-import { buildDeck, CardFrame, type Mode } from './cards'
+import { buildDeck, CardFrame, type DeckCard, type Mode } from './cards'
 import { ShareSheet } from './ShareSheet'
 
 const DURATION = 7000
+const HOLD_MS = 220
+/** rAF stops in background tabs; cap each tick so returning to the tab doesn't skip a card. */
+const MAX_TICK_MS = 100
 
 export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owner: boolean; onExit: () => void }) {
   const i = useMemo(() => derive(stats), [stats])
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(() => new Set(stats.hidden))
   const deck = useMemo(() => buildDeck(i).filter((c) => !hidden.has(c.id)), [i, hidden])
-  const [idx, setIdx] = useState(0)
+  const [rawIdx, setIdx] = useState(0)
+  const idx = Math.min(rawIdx, deck.length - 1)
+  const card = deck[idx]
   const [mode, setMode] = useState<Mode>('truth')
   const [held, setHeld] = useState(false)
   const [sharing, setSharing] = useState(false)
-  const [progress, setProgress] = useState(0)
   const last = idx === deck.length - 1
-  const paused = held || sharing || last
 
-  const go = useCallback((d: number) => setIdx((x) => Math.min(deck.length - 1, Math.max(0, x + d))), [deck.length])
-
-  const elapsed = useRef(0)
-  useEffect(() => {
-    elapsed.current = 0
-    setProgress(0)
-  }, [idx])
-  useEffect(() => {
-    if (paused) return
-    let raf = 0
-    let prev = performance.now()
-    const tick = (now: number) => {
-      if (!document.hidden) elapsed.current += now - prev
-      prev = now
-      const p = Math.min(1, elapsed.current / DURATION)
-      setProgress(p)
-      if (p >= 1) go(1)
-      else raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [paused, idx, go])
+  const go = useCallback((d: number) => setIdx((x) => Math.min(deck.length - 1, Math.max(0, Math.min(x, deck.length - 1) + d))), [deck.length])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return sharing ? setSharing(false) : onExit()
       if (sharing) return
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault()
         go(1)
       } else if (e.key === 'ArrowLeft') go(-1)
-      else if (e.key === 'Escape') onExit()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [go, onExit, sharing])
 
-  const card = deck[Math.min(idx, deck.length - 1)]
-  const hideable = owner && card.id !== 'cover' && card.id !== 'outro'
-  const hideCard = () => setHidden((h) => new Set(h).add(card.id))
-  const holdTimer = useRef<number>(0)
-  const down = () => {
-    holdTimer.current = window.setTimeout(() => setHeld(true), 220)
+  const holdTimer = useRef(0)
+  const startHold = () => {
+    holdTimer.current = window.setTimeout(() => setHeld(true), HOLD_MS)
   }
-  const up = (d: number) => {
+  const cancelHold = () => {
+    window.clearTimeout(holdTimer.current)
+    setHeld(false)
+  }
+  const release = (d: number) => {
     window.clearTimeout(holdTimer.current)
     if (held) setHeld(false)
     else go(d)
   }
+
+  const hideable = owner && card.id !== 'cover' && card.id !== 'outro'
+  const sharedStats = useMemo(() => withHidden(stats, hidden), [stats, hidden])
 
   return (
     <div className="player">
@@ -78,18 +64,21 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
         </div>
       )}
       <div className="frame" style={{ background: card.bg }}>
-        <div className="bars">
-          {deck.map((c, k) => (
-            <span key={c.id}>
-              <i style={{ width: k < idx ? '100%' : k === idx ? `${(last ? 1 : progress) * 100}%` : '0%' }} />
-            </span>
-          ))}
-        </div>
+        <ProgressBars count={deck.length} idx={idx} paused={held || sharing || last} onDone={() => go(1)} />
         <div key={`${card.id}-${mode}`} style={{ position: 'absolute', inset: 0 }}>
-          <CardFrame card={card} i={i} mode={mode} n={idx + 1} />
+          <Slide card={card} i={i} mode={mode} n={idx + 1} />
         </div>
-        <button className="tap prev" aria-label="Previous" onPointerDown={down} onPointerUp={() => up(-1)} onPointerLeave={() => held && setHeld(false)} />
-        <button className="tap next" aria-label="Next" onPointerDown={down} onPointerUp={() => up(1)} onPointerLeave={() => held && setHeld(false)} />
+        {(['prev', 'next'] as const).map((side) => (
+          <button
+            key={side}
+            className={`tap ${side}`}
+            aria-label={side === 'prev' ? 'Previous' : 'Next'}
+            onPointerDown={startHold}
+            onPointerUp={() => release(side === 'prev' ? -1 : 1)}
+            onPointerLeave={cancelHold}
+            onPointerCancel={cancelHold}
+          />
+        ))}
         {last && (
           <div style={{ position: 'absolute', left: 0, right: 0, bottom: '8%', zIndex: 25, display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center' }}>
             <button className="btn" onClick={() => setSharing(true)}>
@@ -114,7 +103,7 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
           </button>
         </div>
         {hideable && (
-          <button className="btn ghost small" onClick={hideCard} title="Remove this card from your story and your images">
+          <button className="btn ghost small" onClick={() => setHidden((h) => new Set(h).add(card.id))} title="Remove this card from your story, your images and your story link">
             Hide card
           </button>
         )}
@@ -122,7 +111,62 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
           Share
         </button>
       </div>
-      {sharing && <ShareSheet stats={stats} i={i} deck={deck} idx={idx} mode={mode} owner={owner} onClose={() => setSharing(false)} />}
+      {sharing && <ShareSheet stats={sharedStats} i={i} deck={deck} idx={idx} mode={mode} owner={owner} onClose={() => setSharing(false)} />}
     </div>
   )
+}
+
+/** Card + animations re-render only when the slide changes, never on progress ticks. */
+const Slide = memo(function Slide(p: { card: DeckCard; i: ReturnType<typeof derive>; mode: Mode; n: number }) {
+  return <CardFrame {...p} />
+})
+
+function ProgressBars({ count, idx, paused, onDone }: { count: number; idx: number; paused: boolean; onDone: () => void }) {
+  const [progress, setProgress] = useState(0)
+  const elapsed = useRef(0)
+  const done = useRef(onDone)
+  done.current = onDone
+
+  useEffect(() => {
+    elapsed.current = 0
+    setProgress(0)
+  }, [idx])
+
+  useEffect(() => {
+    if (paused) return
+    let raf = 0
+    let prev = performance.now()
+    const tick = (now: number) => {
+      elapsed.current += Math.min(now - prev, MAX_TICK_MS)
+      prev = now
+      const p = Math.min(1, elapsed.current / DURATION)
+      setProgress(p)
+      if (p >= 1) done.current()
+      else raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [paused, idx])
+
+  const lastCard = idx === count - 1
+  return (
+    <div className="bars">
+      {Array.from({ length: count }, (_, k) => (
+        <span key={k}>
+          <i style={{ width: k < idx || (lastCard && k === idx) ? '100%' : k === idx ? `${progress * 100}%` : '0%' }} />
+        </span>
+      ))}
+    </div>
+  )
+}
+
+/** Hidden cards travel with the link; their free text (phrases, roast) doesn't travel at all. */
+function withHidden(stats: LoopedStats, hidden: ReadonlySet<string>): LoopedStats {
+  if (hidden.size === 0) return stats
+  return {
+    ...stats,
+    hidden: [...hidden],
+    phrases: hidden.has('top') ? [] : stats.phrases,
+    roast: hidden.has('roast') ? undefined : stats.roast,
+  }
 }

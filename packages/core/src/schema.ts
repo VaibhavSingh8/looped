@@ -55,6 +55,8 @@ export interface LoopedStats {
   meetingsPerWeek?: number
   /** One-line roast written by the user's own AI (snitch mode). */
   roast?: string
+  /** Card ids the owner hid before sharing. */
+  hidden?: string[]
 }
 
 export const PROFESSION_LABEL: Record<Profession, string> = {

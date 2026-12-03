@@ -5,7 +5,7 @@ import { Privacy } from './landing/Privacy'
 import { StoryPlayer } from './story/StoryPlayer'
 import { shareUrl, statsFromHash } from './lib/share'
 
-type View = { kind: 'landing' } | { kind: 'privacy' } | { kind: 'story'; stats: LoopedStats; owner: boolean }
+type View = { kind: 'landing' } | { kind: 'privacy' } | { kind: 'story'; stats: LoopedStats; owner: boolean; key: number }
 
 const OWNER_KEY = 'looped:owner-hash'
 const safeSession = {
@@ -38,7 +38,7 @@ export function App() {
     if (flagged) history.replaceState(null, '', `/${location.hash.replace(/&me=1/, '')}`)
     const owner = fromCli || safeSession.get(OWNER_KEY) === location.hash
     if (owner) safeSession.set(OWNER_KEY, location.hash)
-    setView({ kind: 'story', stats, owner })
+    setView({ kind: 'story', stats, owner, key: Date.now() })
   }, [])
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export function App() {
     const hash = url.slice(url.indexOf('#'))
     history.replaceState(null, '', `/${hash}`)
     safeSession.set(OWNER_KEY, hash)
-    setView({ kind: 'story', stats, owner: true })
+    setView({ kind: 'story', stats, owner: true, key: Date.now() })
     window.scrollTo(0, 0)
   }
 
@@ -68,7 +68,7 @@ export function App() {
     setView({ kind: 'landing' })
   }
 
-  if (view.kind === 'story') return <StoryPlayer stats={view.stats} owner={view.owner} onExit={home} />
+  if (view.kind === 'story') return <StoryPlayer key={view.key} stats={view.stats} owner={view.owner} onExit={home} />
   if (view.kind === 'privacy') return <Privacy onBack={home} />
   return (
     <Landing

@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-Architecture, rules and design system: [AGENTS.md](AGENTS.md). Plan: [docs/ROADMAP.md](docs/ROADMAP.md).
+Plan: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ---
 

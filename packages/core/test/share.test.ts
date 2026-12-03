@@ -15,6 +15,12 @@ describe('share payload', () => {
     expect(back).toMatchObject({ prompts: 4, handle: 'vaibhav', phrases: [{ text: 'continue', count: 4 }] })
   })
 
+  it('keeps a 0% self-reported answer (0 is an answer, not missing)', async () => {
+    const stats = { ...new Accumulator(2026).build('pm', false), aiSharePct: 0 }
+    const back = await decodePayload(await encodePayload(stats, (b) => deflateRawSync(b)), (b) => inflateRawSync(b))
+    expect(back?.aiSharePct).toBe(0)
+  })
+
   it('rejects garbage', async () => {
     expect(await decodePayload('2.abc', (b) => b)).toBeNull()
     expect(await decodePayload('1.!!!', (b) => inflateRawSync(b))).toBeNull()

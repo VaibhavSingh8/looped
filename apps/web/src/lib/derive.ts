@@ -20,7 +20,6 @@ export interface Insights {
   aiPct: number
   peakHour: number
   peakWeekday: number
-  peakMonth: number
   lateNightPct: number
   weekendPct: number
   perDay: number
@@ -176,7 +175,6 @@ export function derive(s: LoopedStats): Insights {
     humanPct: 100 - aiPct,
     peakHour: argmax(s.hours),
     peakWeekday: argmax(s.weekdays),
-    peakMonth: argmax(s.months),
     lateNightPct,
     weekendPct: (s.weekdays[5] + s.weekdays[6]) / totalW,
     perDay: Math.round(ratio(s.prompts, Math.max(1, s.activeDays))),

@@ -85,6 +85,9 @@ export function sanitizeStats(input: unknown): LoopedStats {
   s.diffsReadPct = optNum(o.diffsReadPct, 100)
   s.meetingsPerWeek = optNum(o.meetingsPerWeek, 80)
   s.roast = safeLine(o.roast)
+  s.hidden = Array.isArray(o.hidden)
+    ? o.hidden.filter((x): x is string => typeof x === 'string' && /^[a-z]{1,16}$/.test(x)).slice(0, 20)
+    : undefined
   return s
 }
 
