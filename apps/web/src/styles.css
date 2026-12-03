@@ -34,8 +34,8 @@ a { color: inherit; }
 html.story-boot #root > :not(.player) { visibility: hidden; }
 ::selection { background: var(--hi); color: var(--toner); }
 
-.disp { font-family: var(--display); text-transform: uppercase; line-height: 0.86; letter-spacing: -0.01em; font-weight: 400; }
-.serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.disp { font-family: var(--display); text-transform: uppercase; line-height: 0.92; letter-spacing: -0.01em; font-weight: 400; text-wrap: balance; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; text-wrap: pretty; }
 .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; }
 .misreg { text-shadow: 0.045em 0.03em 0 var(--pink), -0.025em -0.02em 0 var(--blue); }
 .grainy { position: relative; isolation: isolate; }
@@ -157,10 +157,12 @@ textarea.paste {
 .tap.prev { left: 0; width: 30%; }
 .tap.next { right: 0; width: 70%; }
 .chrome { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; width: min(100%, 520px); }
+.chrome [aria-label='Close'] { width: 40px; height: 40px; padding: 0; flex: none; }
 .toggle { display: inline-flex; border: 2px solid var(--paper); border-radius: 99px; overflow: hidden; font-size: 11px; font-weight: 700; }
 .toggle button { border: 0; background: transparent; padding: 8px 12px; text-transform: uppercase; letter-spacing: 0.05em; }
 .toggle button[aria-pressed='true'] { background: var(--paper); color: var(--toner); }
-.viewing { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 30; font-size: 11px; background: var(--hi); color: var(--toner); padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
+.viewing { font-size: 11px; background: var(--hi); color: var(--toner); padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
+.player:has(.viewing) .frame { height: min(calc(100dvh - 132px), 860px); }
 
 /* ─── cards (everything in cqw so they scale + export cleanly) ─── */
 .card { container-type: inline-size; width: 100%; aspect-ratio: 9 / 16; position: relative; overflow: hidden; color: var(--toner); }
@@ -175,7 +177,12 @@ textarea.paste {
 .bar { height: 2.4cqw; background: rgba(13, 13, 13, 0.13); border-radius: 1cqw; position: relative; overflow: hidden; }
 .bar i { position: absolute; inset: 0 auto 0 0; background: currentColor; border-radius: 1cqw; }
 .barcode { height: 9cqw; background: repeating-linear-gradient(90deg, currentColor 0 0.5cqw, transparent 0.5cqw 1.1cqw, currentColor 1.1cqw 2.2cqw, transparent 2.2cqw 2.6cqw, currentColor 2.6cqw 2.9cqw, transparent 2.9cqw 3.8cqw); }
-.hl { background: var(--pink); padding: 0 1.4cqw; font-style: normal; font-family: var(--display); }
+.hl { display: inline-block; background: var(--pink); padding: 0.4cqw 1.4cqw 0.2cqw; line-height: 1; font-style: normal; font-family: var(--display); }
+/* Stat block sits centred between the card header and footer instead of bunching at the top. */
+.card .mid { margin-block: auto; display: flex; flex-direction: column; padding-block: 4cqw; }
+/* Line-height 1 + breathing room so commas and descenders never touch the next line. */
+.card .num { line-height: 1; margin: 1.5cqw 0 2.5cqw; white-space: nowrap; }
+.card .serif { line-height: 1.06; }
 .receipt {
   background: var(--paper-2); font-family: var(--mono); font-size: 3.2cqw; line-height: 1.6; text-transform: uppercase; position: relative;
   --z: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 4cqw 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 4cqw 51% repeat-x;
@@ -202,6 +209,10 @@ textarea.paste {
   .sheet { padding: 22px 18px; }
   .sheet h3 { font-size: 36px; }
   .frame { height: auto; width: 100%; }
+  .chrome { gap: 6px; flex-wrap: nowrap; }
+  .chrome .btn.small { padding: 8px 10px; font-size: 11px; box-shadow: 2px 2px 0 var(--pink); }
+  .chrome [aria-label='Close'] { width: 36px; height: 36px; padding: 0; }
+  .toggle button { padding: 7px 9px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
