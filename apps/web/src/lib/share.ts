@@ -31,9 +31,12 @@ export async function shareUrl(stats: LoopedStats): Promise<string> {
   return `${location.origin}/#d=${await encodePayload(stats, deflate)}`
 }
 
-/** Reads `#d=` from the current URL. The fragment never reaches any server. */
-export async function statsFromHash(): Promise<LoopedStats | null> {
-  const m = location.hash.match(/[#&]d=([^&]+)/)
+/** Finds a `#d=` payload anywhere in a URL or pasted text and decodes it locally. */
+export async function statsFromLink(text: string): Promise<LoopedStats | null> {
+  const m = text.match(/[#&]d=([A-Za-z0-9._-]+)/)
   if (!m || m[1].length > MAX_PAYLOAD_CHARS) return null
   return decodePayload(m[1], inflate)
 }
+
+/** The fragment never reaches any server. */
+export const statsFromHash = () => statsFromLink(location.hash)

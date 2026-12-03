@@ -147,7 +147,8 @@ function pickArchetype(s: LoopedStats, i: Omit<Insights, 'archetype'>): Archetyp
       name: 'The Context Courier',
       blurb: 'Starts a fresh chat every time. Re-explains everything. Every. Time.',
       enemy: 'Context windows',
-      score: ratio(s.sessions, Math.max(1, s.activeDays)) / 2.2,
+      // Heavy ChatGPT users average 3–5 chats a day; only well beyond that is a habit worth a card.
+      score: ratio(s.sessions, Math.max(1, s.activeDays)) / 5,
     },
   ]
   const ranked = c.map((x, idx) => ({ ...x, no: idx + 1 })).sort((a, b) => b.score - a.score)
