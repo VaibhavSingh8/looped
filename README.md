@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="560" alt="LOOPED" />
+  <img src="assets/logo.svg" width="560" alt="LOOPED" />
 </p>
 
 <h3 align="center"><i>the year you became the middleware.</i></h3>
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/cards.png" width="860" alt="Six sample LOOPED cards: cover, 4,812 agent edits approved, 23% human, a corporate-speak translation, The Human Middleware archetype, and an annual payslip" />
+  <img src="assets/cards.png" width="860" alt="Six sample LOOPED cards: cover, 4,812 agent edits approved, 23% human, a corporate-speak translation, The Human Middleware archetype, and an annual payslip" />
 </p>
 <p align="center"><sub>Sample cards with made-up numbers. Yours are built from your own year.</sub></p>
 
@@ -181,7 +181,7 @@ npm run dev            # http://localhost:5173
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Web app with hot reload. Every card in its final frame: `/gallery.html` |
+| `npm run dev` | Web app with hot reload. Every card in its final frame: `/dev/gallery.html` |
 | `npm test` | Privacy-critical unit tests (redaction, parsers, share links) |
 | `npm run typecheck` | TypeScript for the web app and the CLI |
 | `npm run build` | Static site → `apps/web/dist`, CLI → `packages/cli/dist` |
@@ -192,7 +192,7 @@ npm run dev            # http://localhost:5173
 packages/core   the stats contract, redaction, parsers, share links (no dependencies)
 packages/cli    npx looped
 apps/web        Vite + React static site: landing, four ways in, story, share
-docs/assets     README art (drawn from code)
+assets/         README art (drawn from code by apps/web/scripts/brand.mjs)
 ```
 
 **Design system: "Xerox Rave."** Photocopier grain, halftone dots, misregistered print, rubber stamps and receipts. Anton, Space Mono and Instrument Serif; toner `#0D0D0D`, paper `#EEEAE0`, highlighter `#E4FF3D`, pink `#FF3EA5`, blue `#2B3BFF`, orange `#FF6A1A`.
