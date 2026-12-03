@@ -4,3 +4,8 @@ dist
 *.local
 .wrangler
 dist-gallery
+
+# Agent context: local only (solo builder)
+AGENTS.md
+CLAUDE.md
+.claude/
