@@ -13,5 +13,5 @@
     "types": ["vite/client"],
     "paths": { "@looped/core": ["../../packages/core/src/index.ts"] }
   },
-  "include": ["src", "../../packages/core/src"]
+  "include": ["src", "dev", "../../packages/core/src"]
 }

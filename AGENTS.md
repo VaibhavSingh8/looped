@@ -31,7 +31,7 @@ apps/web        Vite + React 19 + motion. Static build → Cloudflare Pages.
   lib/            derive.ts (insights + archetypes), prompts.ts, share.ts, exportWorker.ts
   story/          cards.tsx (the deck), StoryPlayer, ShareSheet, exportCard (PNG), primitives
   landing/        Landing, the four ways in (sheets.tsx, Quiz.tsx), Privacy
-  dev/gallery.tsx every card in its final frame, for design QA (not shipped)
+  dev/            card gallery: every card in its final frame, for design QA (not shipped)
 ```
 
 ## Four ways in → one shape
@@ -42,7 +42,7 @@ All produce `LoopedStats`. Cards only read `Insights` from `derive(stats)`. Add 
 ## Commands
 
 ```
-npm run dev         web app on :5173 (gallery at /gallery.html)
+npm run dev         web app on :5173 (gallery at /dev/gallery.html)
 npm test            core unit tests (vitest)
 npm run typecheck   web + cli
 npm run build       static site → apps/web/dist, CLI → packages/cli/dist
@@ -67,6 +67,7 @@ Cards size everything in `cqw` so they scale and export at 1080×1920. New cards
 - Never use "Wrapped" (Spotify's brand) or other companies' logos/trademarks in product copy or images. Naming products to say what LOOPED works with is fine. No ® on LOOPED: it isn't registered.
 - Copy lives next to the card that uses it; keep jokes kind — roast habits, never identities.
 - Don't add a dependency for something 20 lines can do.
+- Folder structure: one `assets/` at the repo root (README/repo images); `apps/web/public/` only for files the site serves; dev-only tooling in `apps/web/dev/`; build scripts in `<package>/scripts/`. Before adding a folder, check whether one already does that job. No new top-level folders without a reason.
 - Tests only where a silent bug would leak data or break links: redaction, parsers, sanitising, share encoding (`packages/core/test`). No UI/component/snapshot tests: check visuals in the gallery instead.
 - Core logic (parsers, redaction) is test-first: write the tiny fixture + expected counts, then the code.
 - Commit per feature (`feat(core): …`, `feat(web): …`, `fix(cli): …`), one PR per phase.

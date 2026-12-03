@@ -1,12 +1,12 @@
 // Regenerates every image drawn from code. Run after design changes: npm run brand -w @looped/web
 //   apps/web/public/og.png   social preview (1200×630)
-//   docs/assets/logo.svg     README wordmark
-//   docs/assets/cards.png    README sample cards (fictional "sample" stats)
+//   assets/logo.svg          README wordmark
+//   assets/cards.png         README sample cards (fictional "sample" stats)
 import { mkdir, writeFile } from 'node:fs/promises'
 import { barcode, C, disp, h, halftone, misreg, mono, serif, toPng, toSvg } from './brand-kit.mjs'
 
 const out = (p) => new URL(`../${p}`, import.meta.url)
-const docsAssets = new URL('../../../docs/assets/', import.meta.url)
+const repoAssets = new URL('../../../assets/', import.meta.url)
 
 /* ── social preview ── */
 const miniCard = (rotate, left, top, bg, children) =>
@@ -145,8 +145,8 @@ const sheet = h('div', { width: W * 3 + gap * 4, height: H * 2 + gap * 3, displa
   row([translation, archetype, receipt]),
 ])
 
-await mkdir(docsAssets, { recursive: true })
+await mkdir(repoAssets, { recursive: true })
 await writeFile(out('public/og.png'), await toPng(og, 1200, 630))
-await writeFile(new URL('logo.svg', docsAssets), await toSvg(logo, 900, 280))
-await writeFile(new URL('cards.png', docsAssets), await toPng(sheet, W * 3 + gap * 4, H * 2 + gap * 3))
-console.log('wrote public/og.png, docs/assets/logo.svg, docs/assets/cards.png')
+await writeFile(new URL('logo.svg', repoAssets), await toSvg(logo, 900, 280))
+await writeFile(new URL('cards.png', repoAssets), await toPng(sheet, W * 3 + gap * 4, H * 2 + gap * 3))
+console.log('wrote apps/web/public/og.png, assets/logo.svg, assets/cards.png')
