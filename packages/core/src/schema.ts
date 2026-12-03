@@ -24,7 +24,6 @@ export interface LoopedStats {
   /** true when numbers come from logs/exports, false when estimated (AI snitch / quiz). */
   measured: boolean
 
-  // — activity —
   prompts: number
   sessions: number
   activeDays: number
@@ -36,14 +35,12 @@ export interface LoopedStats {
   /** 12 buckets, January = 0. */
   months: number[]
 
-  // — agents —
   tokens: number
   agentEdits: number
   toolCalls: number
   agentsSpawned: number
   topModel?: string
 
-  // — you, the human —
   phrases: Phrase[]
   please: number
   thanks: number
@@ -53,7 +50,6 @@ export interface LoopedStats {
   caps: number
   avgWords: number
 
-  // — self-reported (quiz / snitch) —
   aiSharePct?: number
   diffsReadPct?: number
   meetingsPerWeek?: number

@@ -3,8 +3,6 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import type { Accumulator } from '@looped/core'
 
-/* Readers for local agent logs. They stream line by line and hand only events to the Accumulator. */
-
 type Json = Record<string, any>
 
 function* walk(dir: string, depth = 0): Generator<string> {

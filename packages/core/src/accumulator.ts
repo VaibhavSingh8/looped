@@ -44,7 +44,6 @@ export class Accumulator {
     this.sources.add(s)
   }
 
-  /** A message the human typed. Returns false if it was skipped. */
   prompt(ts: Date | undefined, text: string, sessionId: string): boolean {
     if (!this.inYear(ts) || looksMachineMade(text)) return false
     this.prompts++

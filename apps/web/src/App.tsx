@@ -28,7 +28,6 @@ const safeSession = {
 export function App() {
   const [view, setView] = useState<View>(() => (location.pathname.startsWith('/privacy') ? { kind: 'privacy' } : { kind: 'landing' }))
 
-  // Story links: #d=… (from the CLI, a friend, or a refresh).
   const loadHash = useCallback(async () => {
     if (!location.hash.includes('d=')) return
     const stats = await statsFromHash()

@@ -1,4 +1,3 @@
-/** Text signals + the redaction rules that decide what may ever appear on a card. */
 import { COMMON_WORDS } from './words'
 
 const SWEAR = /\b(fuck\w*|shit\w*|wtf|damn\w*|crap|bullshit|ffs|omfg|bloody hell)\b/gi

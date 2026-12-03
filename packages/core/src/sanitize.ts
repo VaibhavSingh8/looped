@@ -44,7 +44,6 @@ function handle(v: unknown): string | undefined {
   return h || undefined
 }
 
-/** One short line, no links / emails / long numbers. */
 export function safeLine(v: unknown, max = 140): string | undefined {
   if (typeof v !== 'string') return undefined
   const t = v.replace(/\s+/g, ' ').trim()

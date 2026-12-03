@@ -4,7 +4,6 @@
 @import '@fontsource/instrument-serif/400.css';
 @import '@fontsource/instrument-serif/400-italic.css';
 
-/* ─── Xerox Rave tokens ─── */
 :root {
   --toner: #0d0d0d;
   --toner-2: #1a1a1a;
@@ -34,7 +33,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 ::selection { background: var(--hi); color: var(--toner); }
 
-/* ─── shared type ─── */
 .disp { font-family: var(--display); text-transform: uppercase; line-height: 0.86; letter-spacing: -0.01em; font-weight: 400; }
 .serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -46,7 +44,6 @@ a { color: inherit; }
 }
 .grainy.dark::after { mix-blend-mode: screen; filter: invert(1); opacity: 0.12; }
 
-/* ─── buttons ─── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   border: 2px solid var(--toner); background: var(--hi); color: var(--toner);
@@ -62,7 +59,6 @@ a { color: inherit; }
 .btn.small { padding: 9px 14px; font-size: 12px; box-shadow: 3px 3px 0 var(--pink); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-/* ─── landing ─── */
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-size: 12px; }
 .nav .logo { font-family: var(--display); font-size: 24px; color: var(--hi); letter-spacing: 0.01em; }
@@ -107,7 +103,6 @@ a { color: inherit; }
 .trust span { font-size: 13px; line-height: 1.55; color: rgba(238, 234, 224, 0.78); }
 .foot { padding: 40px 0 60px; font-size: 12px; color: rgba(238, 234, 224, 0.55); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 
-/* ─── panels / sheets ─── */
 .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(13, 13, 13, 0.72); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; }
 .sheet {
   width: min(620px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--paper); color: var(--toner);
@@ -137,7 +132,6 @@ textarea.paste {
 .drop.over { background: var(--hi); }
 .drop b { font-family: var(--display); font-size: 30px; text-transform: uppercase; font-weight: 400; display: block; }
 
-/* quiz */
 .q { font-family: var(--display); text-transform: uppercase; font-size: 40px; line-height: 0.95; margin: 6px 0 18px; }
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .opt {
@@ -150,7 +144,6 @@ textarea.paste {
 .qbar { height: 6px; background: rgba(13,13,13,0.12); border-radius: 9px; overflow: hidden; margin-bottom: 18px; }
 .qbar i { display: block; height: 100%; background: var(--pink); }
 
-/* ─── story player ─── */
 .player { position: fixed; inset: 0; background: #050505; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; }
 .frame {
   position: relative; height: min(calc(100dvh - 92px), 860px); aspect-ratio: 9 / 16; max-width: 100%;
@@ -190,10 +183,8 @@ textarea.paste {
 .receipt .r { display: flex; justify-content: space-between; gap: 2cqw; }
 .receipt .rule { border-top: 0.4cqw dashed; margin: 2.2cqw 0; }
 
-/* export container sits off-screen */
 .export-stage { position: fixed; left: -20000px; top: 0; width: 360px; pointer-events: none; }
 
-/* ─── responsive ─── */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-bottom: 40px; }
   .fan { height: 420px; }

@@ -20,7 +20,6 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
 
   const go = useCallback((d: number) => setIdx((x) => Math.min(deck.length - 1, Math.max(0, x + d))), [deck.length])
 
-  // progress + auto-advance
   const elapsed = useRef(0)
   useEffect(() => {
     elapsed.current = 0

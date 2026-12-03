@@ -47,7 +47,6 @@ function useCopy(): [string | null, (key: string, text: string) => void] {
 
 type Props = { profession: Profession; onStats: (s: LoopedStats) => void; onClose: () => void }
 
-/* ─── 1. AI snitch ─── */
 export function SnitchSheet({ profession, onStats, onClose }: Props) {
   const prompt = snitchPrompt(profession)
   const [copied, copy] = useCopy()
@@ -97,7 +96,6 @@ export function SnitchSheet({ profession, onStats, onClose }: Props) {
   )
 }
 
-/* ─── 2. Hand it to your agent ─── */
 export function AgentSheet({ profession, onStats, onClose }: Props) {
   const [copied, copy] = useCopy()
   const [text, setText] = useState('')
@@ -150,7 +148,6 @@ export function AgentSheet({ profession, onStats, onClose }: Props) {
   )
 }
 
-/* ─── 3. Drop your export ─── */
 export function ZipSheet({ profession, onStats, onClose }: Props) {
   const [over, setOver] = useState(false)
   const [status, setStatus] = useState<string | null>(null)

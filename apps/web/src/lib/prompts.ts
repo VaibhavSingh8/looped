@@ -6,7 +6,6 @@ const WORK: Record<Profession, string> = {
   designer: 'images, mockups, copy or design ideas you generated for me',
 }
 
-/** The "let your AI snitch" prompt. Opens pre-filled in ChatGPT / Claude. */
 export function snitchPrompt(profession: Profession, year = new Date().getFullYear()): string {
   return `I'm making my LOOPED — a funny "Wrapped"-style recap of how I worked with AI in ${year}.
 
@@ -51,7 +50,6 @@ export function agentCommand(profession: Profession) {
   return `npx -y looped@latest --as ${profession}`
 }
 
-/** For people who live in Claude Code / Codex / Cursor: hand the job to the agent. */
 export function agentPrompt(profession: Profession) {
   return `Get me my LOOPED (my AI work year in review). Run this in my terminal:
 

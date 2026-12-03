@@ -51,9 +51,30 @@ function help() {
 const fmt = (n: number) =>
   n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : n.toLocaleString('en-US')
 
+/** Only https (or http on localhost) — never file:, javascript: or anything a shell could misread. */
+function siteUrl(raw: string): string {
+  let u: URL
+  try {
+    u = new URL(raw)
+  } catch {
+    throw new Error(`--url must be a full URL, got "${raw}"`)
+  }
+  const local = u.hostname === 'localhost' || u.hostname === '127.0.0.1'
+  if (u.protocol !== 'https:' && !(local && u.protocol === 'http:')) throw new Error('--url must use https')
+  return u.origin
+}
+
 function openUrl(url: string) {
-  const cmd = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'cmd' : 'xdg-open'
-  const a = process.platform === 'win32' ? ['/c', 'start', '""', url.replace(/&/g, '^&')] : [url]
+  if (process.platform === 'win32') {
+    // `start` goes through cmd; our URL is origin + base64url fragment, but escape metacharacters anyway.
+    const safe = url.replace(/[&|<>^%]/g, (c) => `^${c}`)
+    spawnDetached('cmd', ['/c', 'start', '""', safe])
+  } else {
+    spawnDetached(process.platform === 'darwin' ? 'open' : 'xdg-open', [url])
+  }
+}
+
+function spawnDetached(cmd: string, a: string[]) {
   try {
     spawn(cmd, a, { stdio: 'ignore', detached: true }).unref()
   } catch {
@@ -96,7 +117,7 @@ async function main() {
     return
   }
 
-  const site = (opt('url') ?? __SITE_URL__).replace(/\/$/, '')
+  const site = siteUrl(opt('url') ?? __SITE_URL__)
   const link = `${site}/#d=${await encodePayload(stats, (b) => deflateRawSync(b))}`
   const rows: [string, string][] = [
     ['prompts you typed', fmt(stats.prompts)],

@@ -41,7 +41,6 @@ function Meta({ n, label, i, right }: { n: number; label: string; i: Insights; r
 const t = (mode: Mode, truth: ReactNode, linkedin: ReactNode) => (mode === 'linkedin' ? linkedin : truth)
 const fs = (cqw: number, extra?: CSSProperties): CSSProperties => ({ fontSize: `${cqw}cqw`, ...extra })
 
-/* ───────────────────────── 01 COVER ───────────────────────── */
 function Cover({ i }: CardProps) {
   const { s } = i
   return (
@@ -84,7 +83,6 @@ function Cover({ i }: CardProps) {
   )
 }
 
-/* ───────────────────────── 02 PROMPTS ───────────────────────── */
 function Prompts({ i, mode, n }: CardProps) {
   const { s } = i
   return (
@@ -131,7 +129,6 @@ function Prompts({ i, mode, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 03 TOKENS ───────────────────────── */
 const WAR_AND_PEACE = 780_000
 function Tokens({ i, mode, n }: CardProps) {
   const { s } = i
@@ -175,7 +172,6 @@ function Tokens({ i, mode, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 04 EDITS ───────────────────────── */
 const EDITS: Record<Profession, { pre: string; noun: string; read: (p: number) => string; stamp: ReactNode }> = {
   engineer: {
     pre: 'You approved',
@@ -243,7 +239,6 @@ function Edits({ i, mode, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 05 TOP PROMPTS / STYLE ───────────────────────── */
 function TopPrompts({ i, n }: CardProps) {
   const { s } = i
   const [first, ...rest] = s.phrases
@@ -321,7 +316,6 @@ function PromptStyle({ i, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 06 CLOCK ───────────────────────── */
 function Clock({ i, mode, n }: CardProps) {
   const { s } = i
   const max = Math.max(1, ...s.hours)
@@ -372,7 +366,6 @@ function Bar({ pct, hot, delay }: { pct: number; hot: boolean; delay: number }) 
   )
 }
 
-/* ───────────────────────── 07 MANNERS ───────────────────────── */
 const VERDICT_LINE = {
   SPARED: "When the machines rise, you'll be kept as a pet.",
   'UNDER REVIEW': "The machines haven't decided about you yet.",
@@ -421,7 +414,6 @@ function Manners({ i, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 08 HUMANITY ───────────────────────── */
 function Humanity({ i, mode, n }: CardProps) {
   const pct = mode === 'linkedin' ? 100 : i.humanPct
   return (
@@ -462,7 +454,6 @@ function Humanity({ i, mode, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 09 TRUTH vs LINKEDIN ───────────────────────── */
 function translation(i: Insights): { truth: string; post: string; tags: string } {
   const { s } = i
   if (s.profession === 'designer')
@@ -528,7 +519,6 @@ function Translation({ i, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 10 ARCHETYPE ───────────────────────── */
 const GLYPH: Record<string, string> = {
   middleware: '</>',
   gambler: '✓✓✓',
@@ -597,7 +587,6 @@ function ArchetypeCard({ i, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 11 ROAST ───────────────────────── */
 function Roast({ i, n }: CardProps) {
   return (
     <div className="in">
@@ -619,7 +608,6 @@ function Roast({ i, n }: CardProps) {
   )
 }
 
-/* ───────────────────────── 12 RECEIPT ───────────────────────── */
 function Receipt({ i }: CardProps) {
   const { s } = i
   const rows: [string, string][] = (
@@ -678,7 +666,6 @@ function Receipt({ i }: CardProps) {
   )
 }
 
-/* ───────────────────────── 13 OUTRO ───────────────────────── */
 function Outro({ i }: CardProps) {
   return (
     <>
@@ -707,7 +694,6 @@ function Outro({ i }: CardProps) {
   )
 }
 
-/* ───────────────────────── deck ───────────────────────── */
 export function buildDeck(i: Insights): DeckCard[] {
   const { s } = i
   const deck: (DeckCard | false)[] = [

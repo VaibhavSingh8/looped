@@ -21,7 +21,6 @@ export function fromBase64Url(s: string): Uint8Array {
   return out
 }
 
-/** Drops zero / empty fields so links stay short. */
 export function compact(stats: LoopedStats): Record<string, unknown> {
   const out: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(stats)) {

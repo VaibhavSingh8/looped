@@ -67,7 +67,6 @@ export function parseClaudeExport(conversations: unknown, acc: Accumulator): num
   return acc.promptCount - before
 }
 
-/** Tells the two export shapes apart. */
 export function detectExport(conversations: unknown): 'chatgpt' | 'claude' | null {
   if (!Array.isArray(conversations) || conversations.length === 0) return null
   const first = conversations[0] as Json
