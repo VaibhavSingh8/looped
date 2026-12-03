@@ -87,4 +87,4 @@ Run `privacy-auditor` on any change touching parsers, share, CLI or network. Run
 
 ## Roadmap
 
-See `docs/ROADMAP.md`.
+Maintainer notes (roadmap, deploy steps) live in `notes/`, which is gitignored and local only. Never commit them.

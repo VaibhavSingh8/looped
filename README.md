@@ -164,7 +164,7 @@ Full details: the privacy page on the site ([source](apps/web/src/landing/Privac
 
 **Are the numbers real?** From your logs or export, yes. The snitch and the quiz are estimates, and those cards say **est.**
 
-**Which tools does the CLI support?** Claude Code and Codex today. Cursor, Gemini CLI and Copilot are on the [roadmap](docs/ROADMAP.md).
+**Which tools does the CLI support?** Claude Code and Codex today. Cursor, Gemini CLI and Copilot are next.
 
 **What does it cost?** Nothing. There are no AI calls on our side; your own AI does the snitching.
 
@@ -192,12 +192,10 @@ npm run dev            # http://localhost:5173
 packages/core   the stats contract, redaction, parsers, share links (no dependencies)
 packages/cli    npx looped
 apps/web        Vite + React static site: landing, four ways in, story, share
-docs/           roadmap, deploy guide, README art
+docs/assets     README art (drawn from code)
 ```
 
 **Design system: "Xerox Rave."** Photocopier grain, halftone dots, misregistered print, rubber stamps and receipts. Anton, Space Mono and Instrument Serif; toner `#0D0D0D`, paper `#EEEAE0`, highlighter `#E4FF3D`, pink `#FF3EA5`, blue `#2B3BFF`, orange `#FF6A1A`.
-
-Deploying: [docs/DEPLOY.md](docs/DEPLOY.md) · Plan: [docs/ROADMAP.md](docs/ROADMAP.md)
 
 ## Contributing
 
