@@ -1,0 +1,28 @@
+name: publish-cli
+
+# Tag a release with: git tag cli-v0.1.0 && git push origin cli-v0.1.0
+on:
+  push:
+    tags: ['cli-v*']
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm test
+      - run: npm publish -w looped
+        env:
+          LOOPED_SITE_URL: ${{ vars.LOOPED_SITE_URL }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

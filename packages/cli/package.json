@@ -1,16 +1,41 @@
 {
   "name": "looped",
   "version": "0.1.0",
-  "description": "LOOPED — Work Wrapped for the AI era. Reads your local Claude Code + Codex logs. Uploads nothing.",
+  "description": "LOOPED \u2014 Work Wrapped for the AI era. Reads your local Claude Code + Codex logs. Uploads nothing.",
   "type": "module",
-  "bin": { "looped": "dist/looped.mjs" },
-  "files": ["dist"],
+  "bin": {
+    "looped": "dist/looped.mjs"
+  },
+  "files": [
+    "dist"
+  ],
   "license": "MIT",
-  "engines": { "node": ">=18" },
-  "keywords": ["wrapped", "claude-code", "codex", "year-in-review", "ai"],
+  "author": "Vaibhav Singh",
+  "homepage": "https://github.com/VaibhavSingh8/looped#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VaibhavSingh8/looped.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/VaibhavSingh8/looped/issues",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "wrapped",
+    "claude-code",
+    "codex",
+    "year-in-review",
+    "ai"
+  ],
   "scripts": {
     "build": "node build.mjs",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "prepublishOnly": "node -e \"if(!process.env.LOOPED_SITE_URL)throw new Error('Set LOOPED_SITE_URL to the production site before publishing')\" && npm run build"
   },
-  "devDependencies": {}
+  "devDependencies": {},
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }
