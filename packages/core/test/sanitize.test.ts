@@ -32,6 +32,8 @@ describe('sanitizeStats', () => {
   it('safeLine drops links and long numbers', () => {
     expect(safeLine('call me at 5551234')).toBeUndefined()
     expect(safeLine('go to www.site')).toBeUndefined()
+    expect(safeLine('go to evilcom.io now')).toBeUndefined()
+    expect(safeLine('visit evil dot com')).toBeUndefined()
     expect(safeLine('kind roast')).toBe('kind roast')
   })
 })

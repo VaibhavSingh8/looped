@@ -6,6 +6,12 @@ describe('safePhrase (redaction)', () => {
     expect(safePhrase('Fix it!')).toBe('fix it')
     expect(safePhrase('  no.   not like that. ')).toBe('no. not like that')
     expect(safePhrase('continue')).toBe('continue')
+    expect(safePhrase("don't do that")).toBe("don't do that")
+  })
+
+  it('accepts every phrase the quiz offers', async () => {
+    for (const p of ['fix it', 'no. not like that', 'why is this broken', 'make the tests pass', 'make it more strategic', 'turn this into a prd', 'sound less like ai', 'more minimal', 'less corporate', 'make it feel premium', 'make it pop'])
+      expect(safePhrase(p), p).not.toBeNull()
   })
 
   it.each([
@@ -19,6 +25,10 @@ describe('safePhrase (redaction)', () => {
     ['code', 'x = y;'],
     ['key prefix', 'use sk-abc'],
     ['no letters', '???'],
+    ['a name', 'Sarah'],
+    ['a company', 'Acme'],
+    ['a project', 'Project Phoenix'],
+    ['a vendor in a sentence', 'fix the Stripe webhook'],
   ])('drops %s', (_, input) => {
     expect(safePhrase(input)).toBeNull()
   })

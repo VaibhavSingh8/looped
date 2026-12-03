@@ -48,7 +48,7 @@ function handle(v: unknown): string | undefined {
 export function safeLine(v: unknown, max = 140): string | undefined {
   if (typeof v !== 'string') return undefined
   const t = v.replace(/\s+/g, ' ').trim()
-  if (!t || /https?:|www\.|\S+@\S+|\d{4,}/i.test(t)) return undefined
+  if (!t || /https?:|www\.|\S+@\S+|\d{4,}|\b[\w-]+\s*(\.|\bdot\b)\s*[a-z]{2,}\b/i.test(t)) return undefined
   return t.length > max ? t.slice(0, max - 1).trimEnd() + '…' : t
 }
 

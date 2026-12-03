@@ -8,7 +8,8 @@ const DURATION = 7000
 
 export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owner: boolean; onExit: () => void }) {
   const i = useMemo(() => derive(stats), [stats])
-  const deck = useMemo(() => buildDeck(i), [i])
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
+  const deck = useMemo(() => buildDeck(i).filter((c) => !hidden.has(c.id)), [i, hidden])
   const [idx, setIdx] = useState(0)
   const [mode, setMode] = useState<Mode>('truth')
   const [held, setHeld] = useState(false)
@@ -54,7 +55,9 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
     return () => window.removeEventListener('keydown', onKey)
   }, [go, onExit, sharing])
 
-  const card = deck[idx]
+  const card = deck[Math.min(idx, deck.length - 1)]
+  const hideable = owner && card.id !== 'cover' && card.id !== 'outro'
+  const hideCard = () => setHidden((h) => new Set(h).add(card.id))
   const holdTimer = useRef<number>(0)
   const down = () => {
     holdTimer.current = window.setTimeout(() => setHeld(true), 220)
@@ -111,6 +114,11 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
             LinkedIn
           </button>
         </div>
+        {hideable && (
+          <button className="btn ghost small" onClick={hideCard} title="Remove this card from your story and your images">
+            Hide card
+          </button>
+        )}
         <button className="btn small" onClick={() => setSharing(true)}>
           Share
         </button>

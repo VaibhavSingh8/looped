@@ -1,4 +1,5 @@
 /** Text signals + the redaction rules that decide what may ever appear on a card. */
+import { COMMON_WORDS } from './words'
 
 const SWEAR = /\b(fuck\w*|shit\w*|wtf|damn\w*|crap|bullshit|ffs|omfg|bloody hell)\b/gi
 const PLEASE = /\b(please|pls|plz)\b/i
@@ -69,5 +70,8 @@ export function safePhrase(text: string): string | null {
   if (UNSAFE.some((re) => re.test(t))) return null
   const norm = t.toLowerCase().replace(/[!?.,…]+$/g, '').trim()
   if (!norm || !/[a-z]/.test(norm)) return null
+  // Allowlist, not blocklist: names, companies and project words never make it onto a card.
+  const words = norm.split(' ').map((w) => w.replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, ''))
+  if (!words.every((w) => w === '' || COMMON_WORDS.has(w))) return null
   return norm
 }

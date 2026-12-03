@@ -34,8 +34,9 @@ export function App() {
     const stats = await statsFromHash()
     if (!stats) return
     // The CLI appends &me=1 when it opens your own story; we strip it so copied links don't carry it.
-    const fromCli = /[#&]me=1/.test(location.hash)
-    if (fromCli) history.replaceState(null, '', `/${location.hash.replace(/&me=1/, '')}`)
+    const flagged = /[#&]me=1/.test(location.hash)
+    const fromCli = flagged && !document.referrer
+    if (flagged) history.replaceState(null, '', `/${location.hash.replace(/&me=1/, '')}`)
     const owner = fromCli || safeSession.get(OWNER_KEY) === location.hash
     if (owner) safeSession.set(OWNER_KEY, location.hash)
     setView({ kind: 'story', stats, owner })

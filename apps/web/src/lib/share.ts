@@ -1,12 +1,31 @@
 import { decodePayload, encodePayload, type LoopedStats } from '@looped/core'
 
-async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
-  const out = new Blob([bytes as BlobPart]).stream().pipeThrough(stream)
-  return new Uint8Array(await new Response(out).arrayBuffer())
+/** Share payloads are tiny; anything bigger is a mistake or a decompression bomb. */
+const MAX_PAYLOAD_CHARS = 8_000
+const MAX_INFLATED_BYTES = 64_000
+
+async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream, limit = Infinity): Promise<Uint8Array> {
+  const reader = new Blob([bytes as BlobPart]).stream().pipeThrough(stream).getReader()
+  const chunks: Uint8Array[] = []
+  let size = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    size += value.length
+    if (size > limit) {
+      await reader.cancel()
+      throw new Error('payload too large')
+    }
+    chunks.push(value)
+  }
+  const out = new Uint8Array(size)
+  let at = 0
+  for (const c of chunks) (out.set(c, at), (at += c.length))
+  return out
 }
 
 const deflate = (b: Uint8Array) => pipe(b, new CompressionStream('deflate-raw'))
-const inflate = (b: Uint8Array) => pipe(b, new DecompressionStream('deflate-raw'))
+const inflate = (b: Uint8Array) => pipe(b, new DecompressionStream('deflate-raw'), MAX_INFLATED_BYTES)
 
 export async function shareUrl(stats: LoopedStats): Promise<string> {
   return `${location.origin}/#d=${await encodePayload(stats, deflate)}`
@@ -15,5 +34,6 @@ export async function shareUrl(stats: LoopedStats): Promise<string> {
 /** Reads `#d=` from the current URL. The fragment never reaches any server. */
 export async function statsFromHash(): Promise<LoopedStats | null> {
   const m = location.hash.match(/[#&]d=([^&]+)/)
-  return m ? decodePayload(m[1], inflate) : null
+  if (!m || m[1].length > MAX_PAYLOAD_CHARS) return null
+  return decodePayload(m[1], inflate)
 }
