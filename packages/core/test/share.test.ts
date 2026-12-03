@@ -7,12 +7,12 @@ describe('share payload', () => {
   it('round-trips through the #fragment format', async () => {
     const acc = new Accumulator(2026)
     for (let k = 0; k < 4; k++) acc.prompt(new Date(`2026-05-0${k + 1}T09:00:00`), 'continue', 's')
-    const stats = { ...acc.build('engineer'), handle: 'vaibhav' }
+    const stats = { ...acc.build('engineer'), handle: 'sample' }
     const payload = await encodePayload(stats, (b) => deflateRawSync(b))
     expect(payload.startsWith('1.')).toBe(true)
     expect(payload).toMatch(/^[\w.-]+$/)
     const back = await decodePayload(payload, (b) => inflateRawSync(b))
-    expect(back).toMatchObject({ prompts: 4, handle: 'vaibhav', phrases: [{ text: 'continue', count: 4 }] })
+    expect(back).toMatchObject({ prompts: 4, handle: 'sample', phrases: [{ text: 'continue', count: 4 }] })
   })
 
   it('keeps a 0% self-reported answer (0 is an answer, not missing)', async () => {

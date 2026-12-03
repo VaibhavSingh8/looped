@@ -5,7 +5,5 @@ dist
 .wrangler
 dist-gallery
 
-# Agent context: local only (solo builder)
-AGENTS.md
-CLAUDE.md
-.claude/
+# Machine-specific agent settings
+.claude/settings.local.json
