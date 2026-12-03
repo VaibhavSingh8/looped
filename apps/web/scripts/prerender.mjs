@@ -1,13 +1,13 @@
 // Bakes the landing + privacy pages into static HTML so crawlers and link scrapers see real content.
 // Story pages are never prerendered: stats live in the URL fragment and must stay un-indexable.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { readFile, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = `${root}dist`
 const ssrOut = `${root}dist-ssr`
-const site = process.env.LOOPED_SITE_URL?.replace(/\/$/, '')
+const site = process.env.LOOPED_SITE_URL ? new URL(process.env.LOOPED_SITE_URL).origin : undefined
 
 await build({ root, logLevel: 'warn', build: { ssr: 'src/prerender.tsx', outDir: ssrOut, emptyOutDir: true } })
 const { render } = await import(pathToFileURL(`${ssrOut}/prerender.js`).href)
@@ -15,14 +15,14 @@ const shell = await readFile(`${dist}/index.html`, 'utf8')
 
 const pages = [
   { path: '/', file: 'index.html', title: null },
-  { path: '/privacy', file: 'privacy/index.html', title: 'Privacy — LOOPED' },
+  // privacy.html (not privacy/index.html): Pages serves it at /privacy without a trailing-slash redirect.
+  { path: '/privacy', file: 'privacy.html', title: 'Privacy — LOOPED' },
 ]
 
 for (const page of pages) {
   let html = shell.replace('<div id="root"></div>', `<div id="root">${render(page.path)}</div>`)
   if (page.title) html = html.replace(/<title>.*?<\/title>/, `<title>${page.title}</title>`)
   html = html.replace('</head>', `${headTags(page.path)}\n  </head>`)
-  await mkdir(`${dist}/${page.file.replace(/[^/]+$/, '')}`, { recursive: true })
   await writeFile(`${dist}/${page.file}`, html)
 }
 

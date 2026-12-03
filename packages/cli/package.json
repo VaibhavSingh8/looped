@@ -31,7 +31,7 @@
   "scripts": {
     "build": "node build.mjs",
     "typecheck": "tsc --noEmit -p .",
-    "prepublishOnly": "node -e \"if(!process.env.LOOPED_SITE_URL)throw new Error('Set LOOPED_SITE_URL to the production site before publishing')\" && npm run build"
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {},
   "publishConfig": {

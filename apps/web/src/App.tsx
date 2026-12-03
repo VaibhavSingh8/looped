@@ -8,6 +8,7 @@ import { shareUrl, statsFromHash } from './lib/share'
 type View = { kind: 'landing' } | { kind: 'privacy' } | { kind: 'story'; stats: LoopedStats; owner: boolean; key: number }
 
 const OWNER_KEY = 'looped:owner-hash'
+const endBoot = () => document.documentElement.classList.remove('story-boot')
 const safeSession = {
   get: (k: string) => {
     try {
@@ -29,9 +30,9 @@ export function App() {
   const [view, setView] = useState<View>(() => (location.pathname.startsWith('/privacy') ? { kind: 'privacy' } : { kind: 'landing' }))
 
   const loadHash = useCallback(async () => {
-    if (!location.hash.includes('d=')) return
+    if (!location.hash.includes('d=')) return endBoot()
     const stats = await statsFromHash()
-    if (!stats) return
+    if (!stats) return endBoot()
     // The CLI appends &me=1 when it opens your own story; we strip it so copied links don't carry it.
     const flagged = /[#&]me=1/.test(location.hash)
     const fromCli = flagged && !document.referrer
@@ -64,6 +65,7 @@ export function App() {
   }
 
   const home = () => {
+    endBoot()
     history.pushState(null, '', '/')
     setView({ kind: 'landing' })
   }
