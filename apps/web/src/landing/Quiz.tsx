@@ -99,7 +99,7 @@ function build(p: Profession, a: Answers): LoopedStats {
   s.measured = false
   s.prompts = prompts
   s.activeDays = activeDays
-  s.sessions = Math.round(activeDays * Math.max(1, perDay / 8))
+  s.sessions = Math.round(activeDays * Math.min(4, Math.max(1, perDay / 15)))
   s.longestStreak = daysWk >= 7 ? 60 : daysWk === 6 ? 24 : daysWk === 5 ? 5 : 2
   s.hours = s.hours.map((_, h) => {
     const d = Math.min(Math.abs(h - hour), 24 - Math.abs(h - hour))
@@ -109,7 +109,7 @@ function build(p: Profession, a: Answers): LoopedStats {
   s.months = s.months.map((_, m) => Math.round((prompts / 12) * (0.6 + m * 0.07)))
   const m = String(a.manners ?? 'neutral')
   s.please = Math.round(prompts * (m === 'polite' ? 0.35 : m === 'neutral' ? 0.05 : 0.01))
-  s.thanks = Math.round(prompts * (m === 'polite' ? 0.22 : 0.03))
+  s.thanks = Math.round(prompts * (m === 'polite' ? 0.22 : m === 'neutral' ? 0.03 : 0.005))
   s.sorry = Math.round(prompts * (m === 'polite' ? 0.03 : 0.002))
   s.swears = Math.round(prompts * (m === 'rage' ? 0.12 : m === 'bossy' ? 0.02 : 0.002))
   s.caps = Math.round(prompts * (m === 'rage' ? 0.1 : 0.005))

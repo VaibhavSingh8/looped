@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { parseSnitchText, type LoopedStats, type Profession } from '@looped/core'
 import { agentCommand, agentPrompt, chatgptUrl, claudeUrl, snitchPrompt } from '../lib/prompts'
 import type { WorkerIn, WorkerOut } from '../lib/exportWorker'
+import { statsFromLink } from '../lib/share'
 
 export function Sheet({ title, lead, onClose, children }: { title: string; lead: string; onClose: () => void; children: ReactNode }) {
   useEffect(() => {
@@ -101,13 +102,8 @@ export function AgentSheet({ profession, onStats, onClose }: Props) {
   const [text, setText] = useState('')
   const [err, setErr] = useState<string | null>(null)
   const cmd = agentCommand(profession)
-  const go = () => {
-    const m = text.match(/#d=([A-Za-z0-9._-]+)/)
-    if (m) {
-      location.hash = `d=${m[1]}`
-      return
-    }
-    const s = parseSnitchText(text)
+  const go = async () => {
+    const s = (await statsFromLink(text)) ?? parseSnitchText(text)
     if (!s) return setErr('Paste the link it printed (the one with #d=) or the JSON from --json.')
     onStats(s)
   }

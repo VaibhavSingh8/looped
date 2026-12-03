@@ -41,6 +41,28 @@ function Meta({ n, label, i, right }: { n: number; label: string; i: Insights; r
 const t = (mode: Mode, truth: ReactNode, linkedin: ReactNode) => (mode === 'linkedin' ? linkedin : truth)
 const fs = (cqw: number, extra?: CSSProperties): CSSProperties => ({ fontSize: `${cqw}cqw`, ...extra })
 
+/** Sized by character count so 3–7 glyphs always fit the card width. */
+function BigNumber({ value, format = big, max = 40, color, shadow }: { value: number; format?: (n: number) => string; max?: number; color?: string; shadow?: string }) {
+  const size = Math.min(max, 140 / Math.max(3, format(value).length))
+  return (
+    <div className="disp num" style={fs(size, { color, textShadow: shadow ? `0.04em 0.03em 0 ${shadow}` : undefined })}>
+      <CountUp value={value} format={format} />
+    </div>
+  )
+}
+
+/** Balanced wrapping likes to split at hyphens ("ACCEPT- / ALL"); keep hyphenated words whole. */
+const keepHyphens = (text: string) =>
+  text.split(' ').flatMap((w, k) => [k > 0 ? ' ' : '', w.includes('-') ? <span key={k} style={{ whiteSpace: 'nowrap' }}>{w}</span> : w])
+
+const Label = ({ children, delay = 0, color }: { children: ReactNode; delay?: number; color?: string }) => (
+  <Rise delay={delay}>
+    <div className="disp" style={fs(11, { color })}>
+      {children}
+    </div>
+  </Rise>
+)
+
 function Cover({ i }: CardProps) {
   const { s } = i
   return (
@@ -57,7 +79,7 @@ function Cover({ i }: CardProps) {
           ))}
         </div>
         <Rise delay={0.1} style={{ marginTop: 'auto' }}>
-          <div className="disp misreg" style={fs(37, { color: C.hi })}>
+          <div className="disp misreg" style={fs(37, { color: C.hi, lineHeight: 0.86 })}>
             LOOP
             <br />
             ED
@@ -88,27 +110,23 @@ function Prompts({ i, mode, n }: CardProps) {
   return (
     <div className="in">
       <Meta n={n} label="Input" i={i} />
-      <Rise delay={0.05}>
-        <div className="disp" style={fs(11, { marginTop: '12cqw' })}>{t(mode, 'You typed', 'You led')}</div>
-      </Rise>
-      <div className="disp" style={fs(s.prompts >= 1e5 ? 30 : 36, { lineHeight: 0.9, marginTop: '3cqw', textShadow: '0.04em 0.03em 0 var(--pink)' })}>
-        <CountUp value={s.prompts} />
+      <div className="mid">
+        <Label delay={0.05}>{t(mode, 'You typed', 'You led')}</Label>
+        <BigNumber value={s.prompts} shadow="var(--pink)" />
+        <Label delay={0.3}>{t(mode, 'prompts.', 'AI conversations.')}</Label>
+        <Rise delay={0.9}>
+          <div className="serif" style={fs(8, { marginTop: '6cqw' })}>
+            {t(
+              mode,
+              <>
+                Across {big(s.sessions)} sessions on {s.activeDays} days. That's <span className="hl">~{i.perDay}</span> a day.
+              </>,
+              <>Driving cross-functional alignment with {big(s.sessions)} strategic touchpoints. 🚀</>,
+            )}
+          </div>
+        </Rise>
       </div>
-      <Rise delay={0.3}>
-        <div className="disp" style={fs(11, { marginTop: '3cqw' })}>{t(mode, 'prompts.', 'AI conversations.')}</div>
-      </Rise>
-      <Rise delay={0.9}>
-        <div className="serif" style={fs(8, { lineHeight: 1.05, marginTop: '7cqw' })}>
-          {t(
-            mode,
-            <>
-              Across {big(s.sessions)} sessions on {s.activeDays} days. That's <span className="hl">~{i.perDay}</span> a day.
-            </>,
-            <>Driving cross-functional alignment with {big(s.sessions)} strategic touchpoints. 🚀</>,
-          )}
-        </div>
-      </Rise>
-      <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'flex-end' }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <Slam delay={1.5} style={fs(4.6, { color: C.blue })}>
           {i.perDay > 30 ? (
             <>
@@ -138,17 +156,13 @@ function Tokens({ i, mode, n }: CardProps) {
       <Halftone color={C.pink} style={{ left: '-30cqw', top: '30cqw', width: '110cqw', height: '110cqw', ...fadeMask(10, 65) }} />
       <div className="in" style={{ color: '#fff' }}>
         <Meta n={n} label="Fuel" i={i} />
-        <Rise>
-          <div className="disp" style={fs(11, { marginTop: '12cqw' })}>{t(mode, 'You burned', 'You invested')}</div>
-        </Rise>
-        <div className="disp" style={fs(40, { color: C.hi, lineHeight: 0.9, marginTop: '2cqw' })}>
-          <CountUp value={s.tokens} />
+        <div className="mid">
+          <Label>{t(mode, 'You burned', 'You invested')}</Label>
+          <BigNumber value={s.tokens} color={C.hi} />
+          <Label delay={0.3}>tokens.</Label>
         </div>
-        <Rise delay={0.3}>
-          <div className="disp" style={fs(11, { marginTop: '2cqw' })}>tokens.</div>
-        </Rise>
-        <Rise delay={0.9} style={{ marginTop: 'auto' }}>
-          <div className="serif" style={fs(8, { lineHeight: 1.05 })}>
+        <Rise delay={0.9}>
+          <div className="serif" style={fs(8)}>
             {t(
               mode,
               copies >= 1 ? (
@@ -216,21 +230,17 @@ function Edits({ i, mode, n }: CardProps) {
   return (
     <div className="in">
       <Meta n={n} label="Approvals" i={i} />
-      <Rise>
-        <div className="disp" style={fs(11, { marginTop: '12cqw' })}>{t(mode, e.pre, 'You shipped')}</div>
-      </Rise>
-      <div className="disp" style={fs(36, { lineHeight: 0.9, marginTop: '3cqw', textShadow: '0.04em 0.03em 0 var(--blue)', color: C.toner })}>
-        <CountUp value={s.agentEdits} />
+      <div className="mid">
+        <Label>{t(mode, e.pre, 'You shipped')}</Label>
+        <BigNumber value={s.agentEdits} shadow="var(--blue)" />
+        <Label delay={0.3}>{t(mode, e.noun, 'AI-augmented deliverables.')}</Label>
+        <Rise delay={0.9}>
+          <div className="serif" style={fs(8.4, { marginTop: '6cqw' })}>
+            {t(mode, e.read(i.diffsReadPct), 'Every single one reviewed with rigour and care.')}
+          </div>
+        </Rise>
       </div>
-      <Rise delay={0.3}>
-        <div className="disp" style={fs(11, { marginTop: '3cqw' })}>{t(mode, e.noun, 'AI-augmented deliverables.')}</div>
-      </Rise>
-      <Rise delay={0.9}>
-        <div className="serif" style={fs(8.4, { lineHeight: 1.05, marginTop: '7cqw' })}>
-          {t(mode, e.read(i.diffsReadPct), 'Every single one reviewed with rigour and care.')}
-        </div>
-      </Rise>
-      <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'flex-end' }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <Slam delay={1.5} style={fs(5, { color: C.blue })}>
           {t(mode, e.stamp, <>#Craftsmanship</>)}
         </Slam>
@@ -248,27 +258,27 @@ function TopPrompts({ i, n }: CardProps) {
       <Halftone color={C.orange} style={{ right: '-28cqw', top: '8cqw', width: '80cqw', height: '80cqw', ...fadeMask(10, 65), opacity: 0.8 }} />
       <div className="in">
         <Meta n={n} label="On repeat" i={i} />
-        <Rise>
-          <div className="disp" style={fs(11, { marginTop: '10cqw' })}>
+        <div className="mid">
+          <Label>
             Your top prompts
             <br />
             of {s.year}
-          </div>
-        </Rise>
-        <Rise delay={0.35}>
-          <div style={{ marginTop: '7cqw', display: 'flex', alignItems: 'baseline', gap: '3cqw' }}>
-            <span className="disp" style={fs(16, { color: C.pink })}>
-              #1
-            </span>
-            <span className="serif" style={fs(13, { lineHeight: 0.95 })}>
-              “{first.text}”
-            </span>
-          </div>
-          <div className="mono" style={fs(3.2, { marginTop: '1.5cqw' })}>
-            typed {big(first.count)} times
-          </div>
-        </Rise>
-        <div style={{ marginTop: 'auto', display: 'grid', gap: '3cqw' }}>
+          </Label>
+          <Rise delay={0.35}>
+            <div style={{ marginTop: '6cqw', display: 'flex', alignItems: 'baseline', gap: '3cqw' }}>
+              <span className="disp" style={fs(16, { color: C.pink })}>
+                #1
+              </span>
+              <span className="serif" style={fs(13, { lineHeight: 0.95 })}>
+                “{first.text}”
+              </span>
+            </div>
+            <div className="mono" style={fs(3.2, { marginTop: '2.5cqw' })}>
+              typed {big(first.count)} times
+            </div>
+          </Rise>
+        </div>
+        <div style={{ display: 'grid', gap: '3cqw' }}>
           {rest.map((p, k) => (
             <Rise key={p.text} delay={0.7 + k * 0.12}>
               <div className="mono" style={fs(3.3, { display: 'flex', justifyContent: 'space-between', marginBottom: '1cqw' })}>
@@ -295,21 +305,17 @@ function PromptStyle({ i, n }: CardProps) {
       <Halftone color={C.orange} style={{ right: '-28cqw', top: '8cqw', width: '80cqw', height: '80cqw', ...fadeMask(10, 65), opacity: 0.8 }} />
       <div className="in">
         <Meta n={n} label="Prompt style" i={i} />
-        <Rise>
-          <div className="disp" style={fs(11, { marginTop: '12cqw' })}>
+        <div className="mid">
+          <Label>
             Your prompts
             <br />
             averaged
-          </div>
-        </Rise>
-        <div className="disp" style={fs(56, { lineHeight: 0.85, color: C.pink, marginTop: '2cqw' })}>
-          <CountUp value={w} />
+          </Label>
+          <BigNumber value={w} max={52} color={C.pink} />
+          <Label delay={0.3}>words.</Label>
         </div>
-        <Rise delay={0.3}>
-          <div className="disp" style={fs(11)}>words.</div>
-        </Rise>
-        <Rise delay={0.9} style={{ marginTop: 'auto' }}>
-          <div className="serif" style={fs(9, { lineHeight: 1 })}>{verdict}</div>
+        <Rise delay={0.9}>
+          <div className="serif" style={fs(9)}>{verdict}</div>
         </Rise>
       </div>
     </>
@@ -391,7 +397,7 @@ function Manners({ i, n }: CardProps) {
           clearance
         </div>
       </Rise>
-      <div style={{ marginTop: '8cqw', display: 'grid', gap: '3cqw' }}>
+      <div className="mid" style={{ display: 'grid', gap: '3cqw' }}>
         {rows.map(([k, v], idx) => (
           <Rise key={k} delay={0.3 + idx * 0.1}>
             <div className="mono" style={fs(3.4, { display: 'flex', justifyContent: 'space-between', marginBottom: '1cqw' })}>
@@ -402,7 +408,7 @@ function Manners({ i, n }: CardProps) {
           </Rise>
         ))}
       </div>
-      <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '3cqw' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '3cqw' }}>
         <Rise delay={1.2}>
           <div className="serif" style={fs(6.4, { lineHeight: 1.02, maxWidth: '46cqw' })}>{VERDICT_LINE[i.verdict]}</div>
         </Rise>
@@ -423,16 +429,12 @@ function Humanity({ i, mode, n }: CardProps) {
       <Halftone color={C.blue} style={{ left: '-25cqw', top: '22cqw', width: '80cqw', height: '80cqw', opacity: 0.5, ...fadeMask(10, 68) }} />
       <div className="in">
         <Meta n={n} label="Humanity index" i={i} right={<span>Self-assessed</span>} />
-        <Rise>
-          <div className="disp" style={fs(11, { marginTop: '12cqw' })}>Your work was</div>
-        </Rise>
-        <div className="disp" style={fs(46, { color: C.blue, lineHeight: 0.9, marginTop: '3cqw' })}>
-          <CountUp value={pct} format={percent} />
+        <div className="mid">
+          <Label>Your work was</Label>
+          <BigNumber value={pct} format={percent} max={44} color={C.blue} />
+          <Label delay={0.4}>{t(mode, 'human.*', 'human-led.*')}</Label>
         </div>
-        <Rise delay={0.4}>
-          <div className="disp" style={fs(11, { marginTop: '2cqw' })}>{t(mode, 'human.*', 'human-led.*')}</div>
-        </Rise>
-        <div style={{ marginTop: 'auto', display: 'grid', gap: '3cqw' }}>
+        <div style={{ display: 'grid', gap: '3cqw' }}>
           <Rise delay={0.8}>
             <div className="mono" style={fs(3.4, { display: 'flex', justifyContent: 'space-between', marginBottom: '1cqw' })}>
               <span>You</span>
@@ -500,7 +502,7 @@ function Translation({ i, n }: CardProps) {
           What actually happened
         </div>
         <Rise delay={0.2}>
-          <div className="disp" style={fs(12, { marginTop: '2cqw' })}>{x.truth}</div>
+          <div className="disp" style={fs(11.5, { marginTop: '2.5cqw' })}>{x.truth}</div>
         </Rise>
         <div style={{ marginTop: 'auto', color: '#fff' }}>
           <div className="mono" style={fs(3.2, { opacity: 0.75 })}>
@@ -564,9 +566,9 @@ function ArchetypeCard({ i, n }: CardProps) {
             </div>
           </div>
           <div className="disp" style={fs(a.name.length > 20 ? 10.5 : 12.5, { marginTop: '2cqw' })}>
-            {a.name}
+            {keepHyphens(a.name)}
           </div>
-          <div className="serif" style={fs(5.4, { marginTop: '1.6cqw', lineHeight: 1.05 })}>
+          <div className="serif" style={fs(5.4, { marginTop: '2.8cqw' })}>
             {a.blurb}
           </div>
           <div style={{ marginTop: 'auto', display: 'grid', gap: '1.8cqw', paddingTop: '3cqw' }}>
@@ -679,9 +681,13 @@ function Outro({ i }: CardProps) {
           <span>{i.s.year}</span>
         </div>
         <Rise delay={0.1} style={{ marginTop: 'auto' }}>
-          <div className="serif" style={fs(9, { lineHeight: 1 })}>That was your year in the loop,</div>
-          <div className="disp misreg" style={fs(15, { color: C.hi, marginTop: '2cqw' })}>
-            {i.archetype.name}.
+          <div className="serif" style={fs(9)}>
+            That was your year
+            <br />
+            in the loop,
+          </div>
+          <div className="disp misreg" style={fs(14, { color: C.hi, marginTop: '3cqw' })}>
+            {keepHyphens(`${i.archetype.name}.`)}
           </div>
         </Rise>
         <Rise delay={0.5}>
