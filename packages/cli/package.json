@@ -1,7 +1,7 @@
 {
   "name": "looped",
   "version": "0.1.0",
-  "description": "LOOPED \u2014 Work Wrapped for the AI era. Reads your local Claude Code + Codex logs. Uploads nothing.",
+  "description": "LOOPED \u2014 your work year in review for the AI era. Reads your local Claude Code + Codex logs. Uploads nothing.",
   "type": "module",
   "bin": {
     "looped": "dist/looped.mjs"

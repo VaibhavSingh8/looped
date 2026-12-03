@@ -1,6 +1,6 @@
 # LOOPED — agent guide
 
-LOOPED is a "Wrapped"-style work year-in-review for the AI era ("the year you became the middleware").
+LOOPED is a work year-in-review for the AI era ("the year you became the middleware").
 Audience: engineers, PMs, designers. Solo side project, built to go viral. Tone: roast with a warm ending.
 
 ## The one rule: nothing leaves the user's device
@@ -64,6 +64,7 @@ Cards size everything in `cqw` so they scale and export at 1080×1920. New cards
 - Core stays dependency-free and framework-free.
 - No raw text in state that outlives a parser call.
 - Comments explain *why* (a privacy reason, a format quirk, a non-obvious trade-off), never *what*. No section banners, no restating the code.
+- Never use "Wrapped" (Spotify's brand) or other companies' logos/trademarks in product copy or images. Naming products to say what LOOPED works with is fine. No ® on LOOPED: it isn't registered.
 - Copy lives next to the card that uses it; keep jokes kind — roast habits, never identities.
 - Don't add a dependency for something 20 lines can do.
 - Tests only where a silent bug would leak data or break links: redaction, parsers, sanitising, share encoding (`packages/core/test`). No UI/component/snapshot tests: check visuals in the gallery instead.

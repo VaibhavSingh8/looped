@@ -7,7 +7,7 @@ const WORK: Record<Profession, string> = {
 }
 
 export function snitchPrompt(profession: Profession, year = new Date().getFullYear()): string {
-  return `I'm making my LOOPED — a funny "Wrapped"-style recap of how I worked with AI in ${year}.
+  return `I'm making my LOOPED — a funny year-in-review recap of how I worked with AI in ${year}.
 
 Use what you know about me: your memory and our past chats this year (search them if you can). Rough honest estimates are fine. Do NOT include any names, company names, project names, links or private details.
 

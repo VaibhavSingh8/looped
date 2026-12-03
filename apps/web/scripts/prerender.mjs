@@ -42,7 +42,7 @@ function headTags(path) {
     '@type': 'WebApplication',
     name: 'LOOPED',
     url: `${site}/`,
-    description: 'Work Wrapped for the AI era. Turn your year of prompting into a story. Runs in your browser; your data never leaves your device.',
+    description: 'Your work year in review for the AI era. Turn your year of prompting into a story. Runs in your browser; your data never leaves your device.',
     applicationCategory: 'EntertainmentApplication',
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

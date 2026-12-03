@@ -50,7 +50,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats) => v
             <h1 className="disp misreg">Looped.</h1>
             <div className="serif tag">the year you became the middleware.</div>
             <p>
-              You didn't write the code. You didn't write the doc. You approved it, re-prompted it, and pasted it somewhere else. Your work Wrapped for the AI era: built from your AI history, roasted with love, and it never leaves your device.
+              You didn't write the code. You didn't write the doc. You approved it, re-prompted it, and pasted it somewhere else. Your work year in review for the AI era: built from your AI history, roasted with love, and it never leaves your device.
             </p>
             <div className="ctas">
               <button className="btn" onClick={scrollToStart}>

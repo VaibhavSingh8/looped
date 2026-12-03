@@ -633,7 +633,7 @@ function Receipt({ i }: CardProps) {
   return (
     <div className="in" style={{ padding: '9cqw 8cqw' }}>
       <div className="receipt" style={{ flex: 1, padding: '8cqw 6cqw', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ textAlign: 'center', fontWeight: 700, fontSize: '4.4cqw' }}>LOOPED® Annual Payslip</div>
+        <div style={{ textAlign: 'center', fontWeight: 700, fontSize: '4.4cqw' }}>LOOPED Annual Payslip</div>
         <div style={{ textAlign: 'center', opacity: 0.6 }}>
           FY{s.year} · {s.handle ? `@${s.handle}` : PROFESSION_LABEL[s.profession]}
         </div>
