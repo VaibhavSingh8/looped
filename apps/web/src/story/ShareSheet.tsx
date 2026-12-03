@@ -1,0 +1,89 @@
+import { useState } from 'react'
+import type { LoopedStats } from '@looped/core'
+import type { Insights } from '../lib/derive'
+import { shareUrl } from '../lib/share'
+import type { DeckCard, Mode } from './cards'
+
+export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckCard[]; idx: number; mode: Mode; owner: boolean; onClose: () => void }) {
+  const { stats, i, deck, idx, mode, owner, onClose } = props
+  const [busy, setBusy] = useState<string | null>(null)
+  const [msg, setMsg] = useState<string | null>(null)
+  const home = location.origin
+  const text = `I got LOOPED: apparently I'm "${i.archetype.name}" and my work was ${i.humanPct}% human. Find out what your AI year says about you →`
+
+  async function save(which: 'current' | 'archetype' | 'receipt') {
+    const n = which === 'current' ? idx : deck.findIndex((c) => c.id === which)
+    const card = deck[n]
+    if (!card) return
+    setBusy(which)
+    setMsg(null)
+    try {
+      // Loaded on demand: the image renderer is the heaviest dependency and most visitors never need it.
+      const { exportCard, downloadBlob } = await import('./exportCard')
+      const blob = await exportCard(card, i, mode, n + 1)
+      const file = new File([blob], `looped-${card.id}.png`, { type: 'image/png' })
+      if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+        await navigator.share({ files: [file], text })
+      } else {
+        downloadBlob(blob, file.name)
+        setMsg('Saved. Post it as an image: it travels further than links do.')
+      }
+    } catch (e) {
+      if ((e as Error)?.name !== 'AbortError') setMsg("Couldn't make the image. Try a screenshot!")
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  async function copyLink() {
+    const url = await shareUrl(stats)
+    await navigator.clipboard.writeText(url)
+    setMsg('Story link copied. Anyone with it can see these stats. Nothing is stored on our side.')
+  }
+
+  async function copyText() {
+    await navigator.clipboard.writeText(`${text} ${home}`)
+    setMsg('Caption copied.')
+  }
+
+  return (
+    <div className="overlay" onClick={onClose}>
+      <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Share">
+        <button className="close" onClick={onClose} aria-label="Close">
+          ✕
+        </button>
+        <h3>Spread the loop</h3>
+        <p className="lead">Images get made right here in your browser. Post them anywhere.</p>
+        <div style={{ display: 'grid', gap: 10 }}>
+          <button className="btn" disabled={!!busy} onClick={() => save('current')}>
+            {busy === 'current' ? 'Printing…' : `Save this card (${deck[idx].label})`}
+          </button>
+          <button className="btn dark" disabled={!!busy} onClick={() => save('archetype')}>
+            {busy === 'archetype' ? 'Printing…' : 'Save my archetype card'}
+          </button>
+          <button className="btn dark" disabled={!!busy} onClick={() => save('receipt')}>
+            {busy === 'receipt' ? 'Printing…' : 'Save my payslip'}
+          </button>
+        </div>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
+          <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(home)}`}>
+            Post on X
+          </a>
+          <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(home)}`}>
+            LinkedIn
+          </a>
+          <button className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} onClick={copyText}>
+            Copy caption
+          </button>
+          {owner && (
+            <button className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} onClick={copyLink}>
+              Copy my story link
+            </button>
+          )}
+        </div>
+        {msg && <p className="note" style={{ opacity: 1, fontWeight: 700 }}>{msg}</p>}
+        <p className="note">Tip: on LinkedIn, upload the image and paste the caption. The X and LinkedIn buttons share the homepage, not your stats.</p>
+      </div>
+    </div>
+  )
+}
