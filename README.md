@@ -170,7 +170,7 @@ Full details: the privacy page on the site ([source](apps/web/src/landing/Privac
 
 ## Run it locally
 
-Requires **Node 26** (see `.node-version`) and **pnpm** (`npm i -g pnpm`; it switches to the repo's pinned version on its own).
+Requires **Node 26** (see `.node-version`) and **pnpm** ([install](https://pnpm.io/installation)). It switches to the repo's pinned version on its own.
 
 ```sh
 git clone https://github.com/VaibhavSingh8/looped.git
