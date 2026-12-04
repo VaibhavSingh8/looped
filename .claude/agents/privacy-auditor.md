@@ -16,4 +16,4 @@ Check, citing file:line for each finding:
 6. Export zips: only `conversations*.json` is opened.
 7. Storage: no stats or raw text in localStorage/IndexedDB/cookies (sessionStorage of the fragment hash is fine).
 
-Run `npm test` and report the result. End with a verdict: PASS, or FAIL with the exact fixes needed.
+Run `pnpm test` and report the result. End with a verdict: PASS, or FAIL with the exact fixes needed.

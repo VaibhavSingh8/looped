@@ -32,7 +32,11 @@
     "typecheck": "tsc --noEmit -p .",
     "prepublishOnly": "node build.mjs"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "esbuild": "0.28.2",
+    "typescript": "catalog:"
+  },
   "publishConfig": {
     "access": "public",
     "provenance": true

@@ -170,23 +170,23 @@ Full details: the privacy page on the site ([source](apps/web/src/landing/Privac
 
 ## Run it locally
 
-Requires **Node 22+**.
+Requires **Node 26** (see `.node-version`) and **pnpm** (`npm i -g pnpm`; it switches to the repo's pinned version on its own).
 
 ```sh
 git clone https://github.com/VaibhavSingh8/looped.git
 cd looped
-npm install
-npm run dev            # http://localhost:5173
+pnpm install
+pnpm dev               # http://localhost:5173
 ```
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Web app with hot reload. Every card in its final frame: `/dev/gallery.html` |
-| `npm test` | Privacy-critical unit tests (redaction, parsers, share links) |
-| `npm run typecheck` | TypeScript for the web app and the CLI |
-| `npm run build` | Static site → `apps/web/dist`, CLI → `packages/cli/dist` |
-| `npm run cli -- --no-open` | Run the CLI against your own logs |
-| `npm run brand -w @looped/web` | Regenerate the social image and README art from code |
+| `pnpm dev` | Web app with hot reload. Every card in its final frame: `/dev/gallery.html` |
+| `pnpm test` | Privacy-critical unit tests (redaction, parsers, share links) |
+| `pnpm typecheck` | TypeScript for the web app and the CLI |
+| `pnpm build` | Static site → `apps/web/dist`, CLI → `packages/cli/dist` |
+| `pnpm cli --no-open` | Run the CLI against your own logs |
+| `pnpm -F @looped/web brand` | Regenerate the social image and README art from code |
 
 ```
 packages/core   the stats contract, redaction, parsers, share links (no dependencies)
