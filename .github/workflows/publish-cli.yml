@@ -15,18 +15,19 @@ jobs:
     environment: npm
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           check-latest: true
-          cache: npm
+          cache: pnpm
           registry-url: https://registry.npmjs.org
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
       - name: Tag matches package version
         run: test "${GITHUB_REF_NAME#cli-v}" = "$(node -p "require('./packages/cli/package.json').version")"
-      - run: npm test
-      - run: npm run typecheck
-      - run: npm publish -w looped
+      - run: pnpm test
+      - run: pnpm typecheck
+      - run: pnpm -F looped publish --no-git-checks --provenance
         env:
           LOOPED_SITE_URL: ${{ vars.LOOPED_SITE_URL }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

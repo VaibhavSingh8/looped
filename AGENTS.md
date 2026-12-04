@@ -42,11 +42,11 @@ All produce `LoopedStats`. Cards only read `Insights` from `derive(stats)`. Add 
 ## Commands
 
 ```
-npm run dev         web app on :5173 (gallery at /dev/gallery.html)
-npm test            core unit tests (vitest)
-npm run typecheck   web + cli
-npm run build       static site → apps/web/dist, CLI → packages/cli/dist
-npm run cli -- --no-open     run the CLI on your own logs
+pnpm dev            web app on :5173 (gallery at /dev/gallery.html)
+pnpm test           core unit tests (vitest)
+pnpm typecheck      web + cli
+pnpm build          static site → apps/web/dist, CLI → packages/cli/dist
+pnpm cli --no-open  run the CLI on your own logs
 ```
 
 Set `LOOPED_SITE_URL` when building the CLI for release (defaults to localhost).
@@ -66,7 +66,8 @@ Cards size everything in `cqw` so they scale and export at 1080×1920. New cards
 - Comments explain *why* (a privacy reason, a format quirk, a non-obvious trade-off), never *what*. No section banners, no restating the code.
 - Never use "Wrapped" (Spotify's brand) or other companies' logos/trademarks in product copy or images. Naming products to say what LOOPED works with is fine. No ® on LOOPED: it isn't registered.
 - Copy lives next to the card that uses it; keep jokes kind — roast habits, never identities.
-- Don't add a dependency for something 20 lines can do.
+- Don't add a dependency for something 20 lines can do. Pin exact versions; shared ones (TypeScript, Node types) go in the `catalog:` in `pnpm-workspace.yaml`.
+- pnpm's supply-chain guards in `pnpm-workspace.yaml` stay on: versions under 7 days old are refused, and only allowlisted packages (`allowBuilds`) may run install scripts. Don't bypass them without discussing.
 - Folder structure: one `assets/` at the repo root (README/repo images); `apps/web/public/` only for files the site serves; dev-only tooling in `apps/web/dev/`; build scripts in `<package>/scripts/`. Before adding a folder, check whether one already does that job. No new top-level folders without a reason.
 - Tests only where a silent bug would leak data or break links: redaction, parsers, sanitising, share encoding (`packages/core/test`). No UI/component/snapshot tests: check visuals in the gallery instead.
 - Core logic (parsers, redaction) is test-first: write the tiny fixture + expected counts, then the code.

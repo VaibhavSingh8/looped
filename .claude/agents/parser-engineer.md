@@ -14,7 +14,7 @@ Rules:
 - Only count messages the human typed. Skip tool results, sidechains/subagents and injected system text (`looksMachineMade`).
 - Deduplicate usage that is logged more than once per message.
 - Add the new `Source` to `SOURCES` + `SOURCE_LABEL` in `schema.ts`.
-- Write a vitest in `packages/core/test/` with a tiny synthetic fixture (never real user data). Run `npm test` and `npm run typecheck`.
+- Write a vitest in `packages/core/test/` with a tiny synthetic fixture (never real user data). Run `pnpm test` and `pnpm typecheck`.
 - No network calls, no new runtime dependencies in core or the CLI.
 
 Report: the source's file format as you found it, what you count, what you skip, and test results.

@@ -1,23 +1,14 @@
 {
-  "name": "looped",
+  "name": "looped-monorepo",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "packageManager": "pnpm@12.22.0",
   "scripts": {
-    "dev": "npm run dev -w @looped/web",
-    "build": "npm run build -w @looped/web && npm run build -w looped",
-    "test": "vitest run",
-    "typecheck": "npm run typecheck -w @looped/web && npm run typecheck -w looped",
-    "gallery": "npm run dev -w @looped/web -- --open /dev/gallery.html",
-    "cli": "npm run build -w looped && node packages/cli/dist/looped.mjs"
-  },
-  "devDependencies": {
-    "@types/node": "26.6.11",
-    "esbuild": "0.28.2",
-    "typescript": "7.0.2",
-    "vitest": "5.1.2"
+    "dev": "pnpm -F @looped/web dev",
+    "build": "pnpm -F @looped/web build && pnpm -F looped build",
+    "test": "pnpm -F @looped/core test",
+    "typecheck": "pnpm -F @looped/web typecheck && pnpm -F looped typecheck",
+    "gallery": "pnpm -F @looped/web dev --open /dev/gallery.html",
+    "cli": "pnpm -F looped build && node packages/cli/dist/looped.mjs"
   }
 }

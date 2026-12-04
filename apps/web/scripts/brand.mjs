@@ -1,4 +1,4 @@
-// Regenerates every image drawn from code. Run after design changes: npm run brand -w @looped/web
+// Regenerates every image drawn from code. Run after design changes: pnpm -F @looped/web brand
 //   apps/web/public/og.png   social preview (1200×630)
 //   assets/logo.svg          README wordmark
 //   assets/cards.png         README sample cards (fictional "sample" stats)
