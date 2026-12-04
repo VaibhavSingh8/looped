@@ -22,4 +22,4 @@ npx looped --year 2026
 
 Not using Claude Code or Codex? Use the AI snitch or your ChatGPT/Claude export on the website.
 
-MIT · [source](https://github.com/VaibhavSingh8/looped)
+MIT · [source](https://github.com/whyvaibhavv/looped)

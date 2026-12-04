@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VaibhavSingh8/looped/actions/workflows/ci.yml"><img src="https://github.com/VaibhavSingh8/looped/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/whyvaibhavv/looped/actions/workflows/ci.yml"><img src="https://github.com/whyvaibhavv/looped/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/your_data-stays_on_your_device-E4FF3D?labelColor=0D0D0D" alt="Your data stays on your device" />
   <img src="https://img.shields.io/badge/license-MIT-FF3EA5?labelColor=0D0D0D" alt="MIT license" />
 </p>
@@ -173,7 +173,7 @@ Full details: the privacy page on the site ([source](apps/web/src/landing/Privac
 Requires **Node 26** (see `.node-version`) and **pnpm** ([install](https://pnpm.io/installation)). It switches to the repo's pinned version on its own.
 
 ```sh
-git clone https://github.com/VaibhavSingh8/looped.git
+git clone https://github.com/whyvaibhavv/looped.git
 cd looped
 pnpm install
 pnpm dev               # http://localhost:5173

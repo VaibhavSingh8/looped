@@ -11,13 +11,13 @@
   ],
   "license": "MIT",
   "author": "Vaibhav Singh",
-  "homepage": "https://github.com/VaibhavSingh8/looped#readme",
+  "homepage": "https://github.com/whyvaibhavv/looped#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/VaibhavSingh8/looped.git",
+    "url": "git+https://github.com/whyvaibhavv/looped.git",
     "directory": "packages/cli"
   },
-  "bugs": "https://github.com/VaibhavSingh8/looped/issues",
+  "bugs": "https://github.com/whyvaibhavv/looped/issues",
   "engines": {
     "node": ">=22"
   },
