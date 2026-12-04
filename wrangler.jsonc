@@ -6,5 +6,7 @@
     "directory": "./apps/web/dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
-  }
+  },
+  // Lets every PR branch get its own stable preview URL (wrangler preview).
+  "previews": {}
 }
