@@ -27,7 +27,7 @@ packages/core   Pure TS, no deps. The stats contract every way-in produces.
   parsers/        ChatGPT + Claude.ai export parsers (pure functions)
   test/           vitest for privacy-critical logic only — run before every commit
 packages/cli    `npx looped` — reads ~/.claude/projects + ~/.codex/sessions. esbuild bundles core in.
-apps/web        Vite + React 19 + motion. Static build → Cloudflare Pages.
+apps/web        Vite + React 19 + motion. Static build → Cloudflare Workers static assets (wrangler.jsonc).
   lib/            derive.ts (insights + archetypes), prompts.ts, share.ts, exportWorker.ts
   story/          cards.tsx (the deck), StoryPlayer, ShareSheet, exportCard (PNG), primitives
   landing/        Landing, the four ways in (sheets.tsx, Quiz.tsx), Privacy
