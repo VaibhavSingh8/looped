@@ -150,7 +150,12 @@ textarea.paste {
   position: relative; height: min(calc(100dvh - 92px), 860px); aspect-ratio: 9 / 16; max-width: 100%;
   border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none;
 }
-.bars { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; z-index: 20; }
+.bars { position: absolute; top: 10px; left: 10px; right: 46px; display: flex; gap: 4px; z-index: 20; }
+/* Instagram-style speaker at the end of the progress row; difference blend keeps it visible on every card. */
+.mute {
+  position: absolute; top: 0; right: 4px; z-index: 21; width: 40px; height: 30px; padding: 0; border: 0; background: transparent;
+  display: grid; place-items: center; color: #fff; mix-blend-mode: difference;
+}
 .bars span { flex: 1; height: 3px; border-radius: 3px; background: rgba(128, 128, 128, 0.35); overflow: hidden; }
 .bars i { display: block; height: 100%; background: rgba(255, 255, 255, 0.9); mix-blend-mode: difference; }
 .tap { position: absolute; top: 0; bottom: 0; z-index: 15; background: transparent; border: 0; }
@@ -213,7 +218,6 @@ textarea.paste {
   .chrome { gap: 6px; flex-wrap: nowrap; }
   .chrome .btn.small { padding: 8px 10px; font-size: 11px; box-shadow: 2px 2px 0 var(--pink); }
   .chrome .icon { width: 36px; height: 36px; padding: 0; }
-  .chrome .wide { display: none; }
   .toggle button { padding: 7px 9px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

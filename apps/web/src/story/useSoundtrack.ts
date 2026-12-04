@@ -1,14 +1,29 @@
 import { useCallback, useEffect, useState } from 'react'
-import { createSoundtrack, type Energy, type Soundtrack } from '../lib/soundtrack'
+import { createSoundtrack, type Section, type Soundtrack } from '../lib/soundtrack'
 
 const PREF_KEY = 'looped:sound'
-const ENERGY: Record<string, Energy> = { cover: 1, outro: 1, roast: 3, receipt: 3 }
+const SECTION: Record<string, Section> = {
+  cover: 'intro',
+  prompts: 'groove',
+  tokens: 'groove',
+  edits: 'groove',
+  top: 'lift',
+  style: 'lift',
+  clock: 'lift',
+  manners: 'lift',
+  human: 'build',
+  translation: 'build',
+  archetype: 'drop',
+  roast: 'peak',
+  receipt: 'peak',
+  outro: 'outro',
+}
 
 const readPref = () => {
   try {
-    return localStorage.getItem(PREF_KEY) === 'on'
+    return localStorage.getItem(PREF_KEY) !== 'off'
   } catch {
-    return false
+    return true
   }
 }
 const writePref = (on: boolean) => {
@@ -19,39 +34,35 @@ const writePref = (on: boolean) => {
   }
 }
 
-/** Sound is opt-in. A remembered "on" still waits for a tap, because browsers block audio until one. */
+/** On by default; a mute is remembered. Browsers hold the audio until the visitor's first tap. */
 export function useSoundtrack(cardId: string, paused: boolean) {
   const [on, setOn] = useState(readPref)
   const [track, setTrack] = useState<Soundtrack | null>(null)
 
   useEffect(() => {
-    if (!on || track) return
-    const start = () => setTrack(createSoundtrack())
-    window.addEventListener('pointerdown', start, { once: true })
-    window.addEventListener('keydown', start, { once: true })
+    if (!on) return
+    const t = createSoundtrack()
+    setTrack(t)
     return () => {
-      window.removeEventListener('pointerdown', start)
-      window.removeEventListener('keydown', start)
+      t.close()
+      setTrack(null)
     }
-  }, [on, track])
-
-  useEffect(() => () => track?.close(), [track])
+  }, [on])
 
   useEffect(() => {
     if (!track) return
     track.chunk()
-    if (cardId === 'archetype') track.drop()
-    else track.setEnergy(ENERGY[cardId] ?? 2)
+    track.setSection(SECTION[cardId] ?? 'groove')
   }, [track, cardId])
 
   useEffect(() => track?.duck(paused), [track, paused])
 
   const toggle = useCallback(() => {
-    const next = !on
-    setOn(next)
-    writePref(next)
-    setTrack(next ? createSoundtrack() : null)
-  }, [on])
+    setOn((was) => {
+      writePref(!was)
+      return !was
+    })
+  }, [])
 
   return { on, toggle }
 }

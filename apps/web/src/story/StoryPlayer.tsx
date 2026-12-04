@@ -67,6 +67,9 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
       )}
       <div className="frame" style={{ background: card.bg }}>
         <ProgressBars count={deck.length} idx={idx} paused={held || sharing || last} onDone={() => go(1)} />
+        <button className="mute" onClick={sound.toggle} aria-label={sound.on ? 'Mute music' : 'Play music'} aria-pressed={sound.on}>
+          <SpeakerIcon on={sound.on} />
+        </button>
         <div key={`${card.id}-${mode}`} style={{ position: 'absolute', inset: 0 }}>
           <Slide card={card} i={i} mode={mode} n={idx + 1} />
         </div>
@@ -96,9 +99,6 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
         <button className="btn ghost small icon" onClick={onExit} aria-label="Close">
           ✕
         </button>
-        <button className={`btn small icon${sound.on ? '' : ' ghost'}`} onClick={sound.toggle} aria-label="Sound" aria-pressed={sound.on} title={sound.on ? 'Sound on' : 'Sound off'}>
-          <SpeakerIcon on={sound.on} />
-        </button>
         <div className="toggle" role="group" aria-label="Translation mode">
           <button aria-pressed={mode === 'truth'} onClick={() => setMode('truth')}>
             Truth
@@ -109,7 +109,7 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
         </div>
         {hideable && (
           <button className="btn ghost small" onClick={() => setHidden((h) => new Set(h).add(card.id))} title="Remove this card from your story, your images and your story link">
-            Hide<span className="wide"> card</span>
+            Hide card
           </button>
         )}
         <button className="btn small" onClick={() => setSharing(true)}>
@@ -167,7 +167,7 @@ function ProgressBars({ count, idx, paused, onDone }: { count: number; idx: numb
 
 function SpeakerIcon({ on }: { on: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />
       {on ? <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
     </svg>
