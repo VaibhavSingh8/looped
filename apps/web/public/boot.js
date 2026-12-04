@@ -8,7 +8,7 @@ else if (location.pathname === '/' && !matchMedia('(prefers-reduced-motion: redu
       sessionStorage.setItem('looped:intro', '1')
       html.classList.add('intro')
       // If styles arrive late the class is already gone, so slow connections simply skip the intro.
-      setTimeout(() => html.classList.remove('intro'), 2400)
+      setTimeout(() => html.classList.remove('intro'), 4000)
     }
   } catch {}
 }

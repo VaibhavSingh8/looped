@@ -197,18 +197,18 @@ textarea.paste {
 html.intro body::before {
   content: ''; position: fixed; inset: 0 0 auto; height: 24vh; z-index: 40; pointer-events: none; mix-blend-mode: screen;
   background: linear-gradient(to bottom, transparent 55%, rgba(228, 255, 61, 0.1) 82%, rgba(255, 255, 255, 0.35) 94%, var(--hi) 97%, transparent);
-  animation: scan 760ms cubic-bezier(0.5, 0, 0.3, 1) both;
+  animation: scan 1300ms cubic-bezier(0.45, 0, 0.3, 1) both;
 }
-html.intro .nav { animation: fade 320ms ease-out both; }
-html.intro .hero .kicker { animation: rise 360ms 60ms ease-out both; }
-html.intro .hero h1 { animation: print 420ms 120ms cubic-bezier(0.3, 0, 0.2, 1) both, misreg-in 720ms 120ms steps(1, end) both; }
-html.intro .hero .tag { animation: rise 420ms 430ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-html.intro .hero p { animation: rise 420ms 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-html.intro .hero .ctas { animation: rise 420ms 610ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-html.intro .fan > div { animation: deal 640ms cubic-bezier(0.2, 1.25, 0.4, 1) both; }
-html.intro .fan > div:nth-child(1) { animation-delay: 340ms; }
-html.intro .fan > div:nth-child(2) { animation-delay: 460ms; }
-html.intro .fan > div:nth-child(3) { animation-delay: 580ms; }
+html.intro .nav { animation: fade 500ms ease-out both; }
+html.intro .hero .kicker { animation: rise 500ms 120ms ease-out both; }
+html.intro .hero h1 { animation: print 700ms 220ms cubic-bezier(0.3, 0, 0.2, 1) both, misreg-in 1200ms 220ms steps(1, end) both; }
+html.intro .hero .tag { animation: rise 600ms 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.intro .hero p { animation: rise 600ms 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.intro .hero .ctas { animation: rise 600ms 1040ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.intro .fan > div { animation: deal 900ms cubic-bezier(0.2, 1.25, 0.4, 1) both; }
+html.intro .fan > div:nth-child(1) { animation-delay: 620ms; }
+html.intro .fan > div:nth-child(2) { animation-delay: 820ms; }
+html.intro .fan > div:nth-child(3) { animation-delay: 1020ms; }
 @keyframes scan { from { transform: translateY(-26vh); } 85% { opacity: 1; } to { transform: translateY(104vh); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; translate: 0 14px; } }
