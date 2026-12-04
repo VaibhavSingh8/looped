@@ -19,7 +19,7 @@
   },
   "bugs": "https://github.com/VaibhavSingh8/looped/issues",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "keywords": [
     "wrapped",
