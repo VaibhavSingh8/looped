@@ -15,7 +15,7 @@ const shell = await readFile(`${dist}/index.html`, 'utf8')
 
 const pages = [
   { path: '/', file: 'index.html', title: null },
-  // privacy.html (not privacy/index.html): Pages serves it at /privacy without a trailing-slash redirect.
+  // privacy.html (not privacy/index.html): Cloudflare serves it at /privacy without a trailing-slash redirect.
   { path: '/privacy', file: 'privacy.html', title: 'Privacy — LOOPED' },
 ]
 
