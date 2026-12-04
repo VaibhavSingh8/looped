@@ -65,7 +65,9 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
             <div className="fan">
               {sample.pick.map((c, k) => (
                 <button key={c.id} aria-label={`Open the sample story at the ${c.label.toLowerCase()} card`} onClick={() => onStats(demoStats(profession), c.id)}>
-                  <CardFrame card={c} i={sample.i} mode="truth" n={k + 1} />
+                  <span className="lift">
+                    <CardFrame card={c} i={sample.i} mode="truth" n={k + 1} />
+                  </span>
                 </button>
               ))}
             </div>
