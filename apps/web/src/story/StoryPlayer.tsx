@@ -3,6 +3,7 @@ import type { LoopedStats } from '@looped/core'
 import { derive } from '../lib/derive'
 import { buildDeck, CardFrame, type DeckCard, type Mode } from './cards'
 import { ShareSheet } from './ShareSheet'
+import { useSoundtrack } from './useSoundtrack'
 
 const DURATION = 7000
 const HOLD_MS = 220
@@ -20,6 +21,7 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
   const [held, setHeld] = useState(false)
   const [sharing, setSharing] = useState(false)
   const last = idx === deck.length - 1
+  const sound = useSoundtrack(card.id, held || sharing)
 
   const go = useCallback((d: number) => setIdx((x) => Math.min(deck.length - 1, Math.max(0, Math.min(x, deck.length - 1) + d))), [deck.length])
 
@@ -91,8 +93,11 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
         )}
       </div>
       <div className="chrome mono">
-        <button className="btn ghost small" onClick={onExit} aria-label="Close">
+        <button className="btn ghost small icon" onClick={onExit} aria-label="Close">
           ✕
+        </button>
+        <button className={`btn small icon${sound.on ? '' : ' ghost'}`} onClick={sound.toggle} aria-label="Sound" aria-pressed={sound.on} title={sound.on ? 'Sound on' : 'Sound off'}>
+          <SpeakerIcon on={sound.on} />
         </button>
         <div className="toggle" role="group" aria-label="Translation mode">
           <button aria-pressed={mode === 'truth'} onClick={() => setMode('truth')}>
@@ -104,7 +109,7 @@ export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owne
         </div>
         {hideable && (
           <button className="btn ghost small" onClick={() => setHidden((h) => new Set(h).add(card.id))} title="Remove this card from your story, your images and your story link">
-            Hide card
+            Hide<span className="wide"> card</span>
           </button>
         )}
         <button className="btn small" onClick={() => setSharing(true)}>
@@ -157,6 +162,15 @@ function ProgressBars({ count, idx, paused, onDone }: { count: number; idx: numb
         </span>
       ))}
     </div>
+  )
+}
+
+function SpeakerIcon({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />
+      {on ? <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
+    </svg>
   )
 }
 

@@ -157,7 +157,8 @@ textarea.paste {
 .tap.prev { left: 0; width: 30%; }
 .tap.next { right: 0; width: 70%; }
 .chrome { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; width: min(100%, 520px); }
-.chrome [aria-label='Close'] { width: 40px; height: 40px; padding: 0; flex: none; }
+.chrome > * { flex: none; white-space: nowrap; }
+.chrome .icon { width: 40px; height: 40px; padding: 0; }
 .toggle { display: inline-flex; border: 2px solid var(--paper); border-radius: 99px; overflow: hidden; font-size: 11px; font-weight: 700; }
 .toggle button { border: 0; background: transparent; padding: 8px 12px; text-transform: uppercase; letter-spacing: 0.05em; }
 .toggle button[aria-pressed='true'] { background: var(--paper); color: var(--toner); }
@@ -211,7 +212,8 @@ textarea.paste {
   .frame { height: auto; width: 100%; }
   .chrome { gap: 6px; flex-wrap: nowrap; }
   .chrome .btn.small { padding: 8px 10px; font-size: 11px; box-shadow: 2px 2px 0 var(--pink); }
-  .chrome [aria-label='Close'] { width: 36px; height: 36px; padding: 0; }
+  .chrome .icon { width: 36px; height: 36px; padding: 0; }
+  .chrome .wide { display: none; }
   .toggle button { padding: 7px 9px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
