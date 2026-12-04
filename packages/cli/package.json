@@ -1,7 +1,7 @@
 {
   "name": "looped",
   "version": "0.1.0",
-  "description": "LOOPED \u2014 your work year in review for the AI era. Reads your local Claude Code + Codex logs. Uploads nothing.",
+  "description": "LOOPED — your work year in review for the AI era. Reads your local Claude Code + Codex logs. Uploads nothing.",
   "type": "module",
   "bin": {
     "looped": "dist/looped.mjs"
@@ -22,7 +22,6 @@
     "node": ">=22"
   },
   "keywords": [
-    "wrapped",
     "claude-code",
     "codex",
     "year-in-review",
@@ -31,7 +30,7 @@
   "scripts": {
     "build": "node build.mjs",
     "typecheck": "tsc --noEmit -p .",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "node build.mjs"
   },
   "devDependencies": {},
   "publishConfig": {
