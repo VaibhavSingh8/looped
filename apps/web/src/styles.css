@@ -193,6 +193,36 @@ textarea.paste {
 
 .export-stage { position: fixed; left: -20000px; top: 0; width: 360px; pointer-events: none; }
 
+/* Landing intro: a photocopier pass. boot.js adds .intro once per session; nothing waits on it. */
+html.intro body::before {
+  content: ''; position: fixed; inset: 0 0 auto; height: 24vh; z-index: 40; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(to bottom, transparent 55%, rgba(228, 255, 61, 0.1) 82%, rgba(255, 255, 255, 0.35) 94%, var(--hi) 97%, transparent);
+  animation: scan 760ms cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+html.intro .nav { animation: fade 320ms ease-out both; }
+html.intro .hero .kicker { animation: rise 360ms 60ms ease-out both; }
+html.intro .hero h1 { animation: print 420ms 120ms cubic-bezier(0.3, 0, 0.2, 1) both, misreg-in 720ms 120ms steps(1, end) both; }
+html.intro .hero .tag { animation: rise 420ms 430ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.intro .hero p { animation: rise 420ms 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.intro .hero .ctas { animation: rise 420ms 610ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.intro .fan > div { animation: deal 640ms cubic-bezier(0.2, 1.25, 0.4, 1) both; }
+html.intro .fan > div:nth-child(1) { animation-delay: 340ms; }
+html.intro .fan > div:nth-child(2) { animation-delay: 460ms; }
+html.intro .fan > div:nth-child(3) { animation-delay: 580ms; }
+@keyframes scan { from { transform: translateY(-26vh); } 85% { opacity: 1; } to { transform: translateY(104vh); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes deal { from { opacity: 0; translate: 0 90px; scale: 0.92; } }
+@keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20%); } }
+/* Stepped, so the colour plates snap into register like a copier, not a smooth tween. */
+@keyframes misreg-in {
+  0% { text-shadow: 0.22em 0.12em 0 var(--pink), -0.18em -0.1em 0 var(--blue); }
+  30% { text-shadow: -0.07em 0.05em 0 var(--pink), 0.09em -0.04em 0 var(--blue); }
+  55% { text-shadow: 0.09em 0.02em 0 var(--pink), -0.06em -0.05em 0 var(--blue); }
+  78% { text-shadow: 0.03em 0.045em 0 var(--pink), -0.035em -0.015em 0 var(--blue); }
+  100% { text-shadow: 0.045em 0.03em 0 var(--pink), -0.025em -0.02em 0 var(--blue); }
+}
+
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-bottom: 40px; }
   .fan { height: 420px; }
