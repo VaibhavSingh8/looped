@@ -24,7 +24,7 @@ await build({
   bundle: true,
   platform: 'node',
   format: 'esm',
-  target: 'node18',
+  target: 'node22',
   banner: { js: '#!/usr/bin/env node' },
   define: { __SITE_URL__: JSON.stringify(site), __VERSION__: JSON.stringify(pkg.version) },
   alias: { '@looped/core': '../core/src/index.ts' },
