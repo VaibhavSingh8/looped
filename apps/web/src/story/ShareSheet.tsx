@@ -2,13 +2,14 @@ import { useState } from 'react'
 import type { LoopedStats } from '@looped/core'
 import type { Insights } from '../lib/derive'
 import { shareUrl } from '../lib/share'
+import { siteOrigin } from '../lib/site'
 import type { DeckCard, Mode } from './cards'
 
 export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckCard[]; idx: number; mode: Mode; owner: boolean; onClose: () => void }) {
   const { stats, i, deck, idx, mode, owner, onClose } = props
   const [busy, setBusy] = useState<string | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
-  const home = location.origin
+  const home = siteOrigin()
   const text = `I got LOOPED: apparently I'm "${i.archetype.name}" and my work was ${i.humanPct}% human. Find out what your AI year says about you →`
 
   async function save(which: 'current' | 'archetype' | 'receipt') {
