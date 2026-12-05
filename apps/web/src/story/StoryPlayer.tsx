@@ -9,11 +9,11 @@ const HOLD_MS = 220
 /** rAF stops in background tabs; cap each tick so returning to the tab doesn't skip a card. */
 const MAX_TICK_MS = 100
 
-export function StoryPlayer({ stats, owner, onExit }: { stats: LoopedStats; owner: boolean; onExit: () => void }) {
+export function StoryPlayer({ stats, owner, start, onExit }: { stats: LoopedStats; owner: boolean; start?: string; onExit: () => void }) {
   const i = useMemo(() => derive(stats), [stats])
   const [hidden, setHidden] = useState<ReadonlySet<string>>(() => new Set(stats.hidden))
   const deck = useMemo(() => buildDeck(i).filter((c) => !hidden.has(c.id)), [i, hidden])
-  const [rawIdx, setIdx] = useState(0)
+  const [rawIdx, setIdx] = useState(() => Math.max(0, deck.findIndex((c) => c.id === start)))
   const idx = Math.min(rawIdx, deck.length - 1)
   const card = deck[idx]
   const [mode, setMode] = useState<Mode>('truth')

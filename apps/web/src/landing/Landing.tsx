@@ -17,7 +17,7 @@ const METHODS: { id: Method; title: string; line: string; time: string; tag?: st
   { id: 'quiz', title: 'Confess manually', line: 'No AI history? Eight questions. Brutal honesty encouraged.', time: '60 sec', bg: 'var(--orange)', fg: 'var(--toner)' },
 ]
 
-export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats) => void; onPrivacy: () => void }) {
+export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, start?: string) => void; onPrivacy: () => void }) {
   const [profession, setProfession] = useState<Profession>('engineer')
   const [handle, setHandle] = useState('')
   const [open, setOpen] = useState<Method | null>(null)
@@ -62,11 +62,13 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats) => v
             </div>
           </div>
           <StillContext.Provider value={true}>
-            <div className="fan" aria-hidden>
+            <div className="fan">
               {sample.pick.map((c, k) => (
-                <div key={c.id}>
-                  <CardFrame card={c} i={sample.i} mode="truth" n={k + 1} />
-                </div>
+                <button key={c.id} aria-label={`Open the sample story at the ${c.label.toLowerCase()} card`} onClick={() => onStats(demoStats(profession), c.id)}>
+                  <span className="lift">
+                    <CardFrame card={c} i={sample.i} mode="truth" n={k + 1} />
+                  </span>
+                </button>
               ))}
             </div>
           </StillContext.Provider>
