@@ -178,6 +178,9 @@ textarea.paste {
   position: absolute; top: 0; right: 4px; z-index: 21; width: 40px; height: 30px; padding: 0; border: 0; background: transparent;
   display: grid; place-items: center; color: #fff; mix-blend-mode: difference;
 }
+/* Audio is held until a tap: a muted speaker that gently pulses says "tap me for sound". */
+.mute.waiting svg { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { scale: 1.25; } }
 .bars span { flex: 1; height: 3px; border-radius: 3px; background: rgba(128, 128, 128, 0.35); overflow: hidden; }
 .bars i { display: block; height: 100%; background: rgba(255, 255, 255, 0.9); mix-blend-mode: difference; }
 .tap { position: absolute; top: 0; bottom: 0; z-index: 15; background: transparent; border: 0; }
