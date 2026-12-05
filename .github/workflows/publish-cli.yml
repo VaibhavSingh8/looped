@@ -27,7 +27,7 @@ jobs:
         run: test "${GITHUB_REF_NAME#cli-v}" = "$(node -p "require('./packages/cli/package.json').version")"
       - run: pnpm test
       - run: pnpm typecheck
-      - run: pnpm -F looped publish --no-git-checks --provenance
+      - run: pnpm -F @whyvaibhavv/looped publish --no-git-checks --provenance
         env:
           LOOPED_SITE_URL: ${{ vars.LOOPED_SITE_URL }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

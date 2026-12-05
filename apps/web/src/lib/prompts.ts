@@ -38,7 +38,7 @@ export function chatgptUrl(prompt: string) {
 export const CLAUDE_NEW_CHAT = 'https://claude.ai/new'
 
 export function agentCommand(job?: string) {
-  return `npx -y looped@latest${job ? ` --as "${job}"` : ''}`
+  return `npx -y @whyvaibhavv/looped@latest${job ? ` --as "${job}"` : ''}`
 }
 
 export function agentPrompt(job?: string) {

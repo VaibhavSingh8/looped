@@ -58,13 +58,13 @@ Open **[looped.whyvaibhavv.com](https://looped.whyvaibhavv.com)**. Optionally pi
 Paste this into Claude Code, Codex, Cursor or any agent with a terminal:
 
 ```text
-Get me my LOOPED. Run `npx -y looped@latest` in my terminal and tell me the top 3 numbers it prints.
+Get me my LOOPED. Run `npx -y @whyvaibhavv/looped@latest` in my terminal and tell me the top 3 numbers it prints.
 ```
 
 Or run it yourself:
 
 ```console
-$ npx looped
+$ npx @whyvaibhavv/looped
 
   LOOPED '26 · reading your logs locally…
   ──────────────────────────────────────
@@ -148,14 +148,14 @@ Every card has a **Truth / LinkedIn** toggle, can be **hidden** before sharing, 
 LOOPED is built so that we *can't* see your data.
 
 - **No server, no database, no accounts, no cookies.** The site is static files.
-- **Parsing happens on your device:** in your browser (export zips, pasted replies, quiz) or in your terminal (`npx looped`).
+- **Parsing happens on your device:** in your browser (export zips, pasted replies, quiz) or in your terminal (`npx @whyvaibhavv/looped`).
 - **Cards only ever show counts** and short phrases you repeated 3+ times, built only from common words. Names, project names, file paths, links, emails and long numbers never make it onto a card.
 - **Share links keep stats after the `#`**, which browsers never send to any server.
 - **The site is locked down.** Its Content-Security-Policy blocks it from sending data to any other server.
 
 **Check it yourself:**
 1. Load the site, **turn off your wifi**, then make your LOOPED, even from an export zip, and save a card. It still works.
-2. Run `npx looped --json` to see every byte that goes into your link.
+2. Run `npx @whyvaibhavv/looped --json` to see every byte that goes into your link.
 3. Read the code. The parsers are in [`packages/core`](packages/core/src/parsers) and the CLI is [two files](packages/cli/src).
 
 Full details: the privacy page on the site ([source](apps/web/src/landing/Privacy.tsx)).
@@ -194,7 +194,7 @@ pnpm dev               # http://localhost:5173
 
 ```
 packages/core   the stats contract, redaction, parsers, share links (no dependencies)
-packages/cli    npx looped
+packages/cli    npx @whyvaibhavv/looped
 apps/web        Vite + React static site: landing, four ways in, story, share
 assets/         README art (drawn from code by apps/web/scripts/brand.mjs)
 ```

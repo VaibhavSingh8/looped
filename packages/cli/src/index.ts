@@ -6,7 +6,7 @@ import { Accumulator, encodePayload, jobLabel, PROFESSIONS, professionFor } from
 import { readClaudeCode, readCodex, readCursor } from './logs'
 
 /*
- * npx looped
+ * npx @whyvaibhavv/looped
  * Reads your local Claude Code, Codex + Cursor logs, counts things, and opens your story.
  * This file makes zero network requests. Your stats travel only in the link's #fragment,
  * which browsers never send to any server.
@@ -33,7 +33,7 @@ function help() {
   console.log(`
   ${c.hi(c.bold('LOOPED'))} ${c.dim('— the year you became the middleware')}
 
-  Usage: npx looped [options]
+  Usage: npx @whyvaibhavv/looped [options]
 
     --as <job>                    what you do, e.g. "teacher" (default: engineer)
     --year <yyyy>                 which year (default: this year)

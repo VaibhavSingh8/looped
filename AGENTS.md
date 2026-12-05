@@ -26,7 +26,7 @@ packages/core   Pure TS, no deps. The stats contract every way-in produces.
   share.ts        #fragment encode/decode (codec injected per platform)
   parsers/        ChatGPT + Claude.ai export parsers (pure functions)
   test/           vitest for privacy-critical logic only — run before every commit
-packages/cli    `npx looped` — reads ~/.claude/projects, ~/.codex/sessions + Cursor's state.vscdb (node:sqlite). esbuild bundles core in.
+packages/cli    `npx @whyvaibhavv/looped` — reads ~/.claude/projects, ~/.codex/sessions + Cursor's state.vscdb (node:sqlite). esbuild bundles core in.
 apps/web        Vite + React 19 + motion. Static build → Cloudflare Workers static assets (wrangler.jsonc).
   lib/            derive.ts (insights + archetypes), prompts.ts, share.ts, exportWorker.ts
   story/          cards.tsx (the deck), StoryPlayer, ShareSheet, exportCard (PNG), primitives
