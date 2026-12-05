@@ -1,4 +1,5 @@
 import { decodePayload, encodePayload, type LoopedStats } from '@looped/core'
+import { siteOrigin } from './site'
 
 /** Share payloads are tiny; anything bigger is a mistake or a decompression bomb. */
 const MAX_PAYLOAD_CHARS = 8_000
@@ -28,7 +29,7 @@ const deflate = (b: Uint8Array) => pipe(b, new CompressionStream('deflate-raw'))
 const inflate = (b: Uint8Array) => pipe(b, new DecompressionStream('deflate-raw'), MAX_INFLATED_BYTES)
 
 export async function shareUrl(stats: LoopedStats): Promise<string> {
-  return `${location.origin}/#d=${await encodePayload(stats, deflate)}`
+  return `${siteOrigin()}/#d=${await encodePayload(stats, deflate)}`
 }
 
 /** Finds a `#d=` payload anywhere in a URL or pasted text and decodes it locally. */

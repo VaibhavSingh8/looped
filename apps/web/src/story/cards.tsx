@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { PROFESSION_LABEL, SOURCE_LABEL, type Profession } from '@looped/core'
+import { siteHost } from '../lib/site'
 import type { Insights } from '../lib/derive'
 import { big, hourLabel, pad2, WEEKDAY } from '../lib/format'
 import { CountUp, fadeMask, Fill, Halftone, Rise, Slam } from './primitives'
@@ -631,7 +632,7 @@ function Receipt({ i }: CardProps) {
     .filter(([, v]) => v > 0)
     .map(([k, v]) => [k, big(v)])
   rows.push(['Humanity', `${i.humanPct}%`])
-  const host = typeof location !== 'undefined' ? location.host : 'looped'
+  const host = siteHost()
   return (
     <div className="in" style={{ padding: '9cqw 8cqw' }}>
       <div className="receipt" style={{ flex: 1, padding: '8cqw 6cqw', display: 'flex', flexDirection: 'column' }}>
