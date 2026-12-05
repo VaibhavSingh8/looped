@@ -1,9 +1,9 @@
-# looped
+# @whyvaibhavv/looped
 
 **The year you became the middleware.** Your AI work year, as a story you can share.
 
 ```sh
-npx looped
+npx @whyvaibhavv/looped
 ```
 
 Reads your local **Claude Code** (`~/.claude/projects`), **Codex** (`~/.codex/sessions`) and **Cursor** (its local chat database, Node 22.13+) logs, counts what you did this year, and opens your LOOPED story in the browser.
@@ -13,12 +13,12 @@ Reads your local **Claude Code** (`~/.claude/projects`), **Codex** (`~/.codex/se
 - **Redacted.** Only counts and short phrases you repeated 3+ times. No project names, paths, links or code.
 
 ```sh
-npx looped --as pm           # engineer | pm | designer
-npx looped --name yourhandle # printed on your cards
-npx looped --json            # see exactly what goes into the link
-npx looped --no-open         # just print the link
-npx looped --year 2026
-npx looped --cursor-db <path> # non-default Cursor state.vscdb
+npx @whyvaibhavv/looped --as "teacher"    # any job: tunes the jokes
+npx @whyvaibhavv/looped --name yourhandle # printed on your cards
+npx @whyvaibhavv/looped --json            # see exactly what goes into the link
+npx @whyvaibhavv/looped --no-open         # just print the link
+npx @whyvaibhavv/looped --year 2026
+npx @whyvaibhavv/looped --cursor-db <path> # non-default Cursor state.vscdb
 ```
 
 Not using Claude Code, Codex or Cursor? Use the AI snitch or your ChatGPT/Claude export on the website.

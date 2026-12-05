@@ -5,10 +5,10 @@
   "packageManager": "pnpm@12.22.0",
   "scripts": {
     "dev": "pnpm -F @looped/web dev",
-    "build": "pnpm -F @looped/web build && pnpm -F looped build",
+    "build": "pnpm -F @looped/web build && pnpm -F @whyvaibhavv/looped build",
     "test": "pnpm -F @looped/core test",
-    "typecheck": "pnpm -F @looped/web typecheck && pnpm -F looped typecheck",
+    "typecheck": "pnpm -F @looped/web typecheck && pnpm -F @whyvaibhavv/looped typecheck",
     "gallery": "pnpm -F @looped/web dev --open /dev/gallery.html",
-    "cli": "pnpm -F looped build && node packages/cli/dist/looped.mjs"
+    "cli": "pnpm -F @whyvaibhavv/looped build && node packages/cli/dist/looped.mjs"
   }
 }
