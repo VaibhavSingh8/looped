@@ -3,6 +3,7 @@ import type { LoopedStats } from '@looped/core'
 import { Landing } from './landing/Landing'
 import { Privacy } from './landing/Privacy'
 import { StoryPlayer } from './story/StoryPlayer'
+import { count } from './lib/count'
 import { shareUrl, statsFromHash } from './lib/share'
 
 type View = { kind: 'landing' } | { kind: 'privacy' } | { kind: 'story'; stats: LoopedStats; owner: boolean; key: number; start?: string }
@@ -39,6 +40,8 @@ export function App() {
     if (flagged) history.replaceState(null, '', `/${location.hash.replace(/&me=1/, '')}`)
     const owner = fromCli || safeSession.get(OWNER_KEY) === location.hash
     if (owner) safeSession.set(OWNER_KEY, location.hash)
+    if (fromCli) count('created-agent')
+    else if (!owner) count('viewed')
     setView({ kind: 'story', stats, owner, key: Date.now() })
   }, [])
 

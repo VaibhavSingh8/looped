@@ -19,7 +19,7 @@ export function Privacy({ onBack }: { onBack: () => void }) {
 
       <H>The short version</H>
       <P>
-        LOOPED runs entirely on your device. There's no account, no database and no server that receives your files, prompts or stats. We couldn't read them if we wanted to.
+        LOOPED runs entirely on your device. There's no account and no server that receives your files, prompts or stats. We couldn't read them if we wanted to.
       </P>
 
       <H>What each way in touches</H>
@@ -48,7 +48,7 @@ export function Privacy({ onBack }: { onBack: () => void }) {
 
       <H>Analytics &amp; cookies</H>
       <P>
-        No cookies, no tracking pixels, no ad networks. We may count anonymous page views with cookieless analytics. The site's security policy blocks it from sending data to any other server.
+        No cookies, no tracking pixels, no ad networks. When a story gets made, a shared story gets opened or someone views the sample, the site sends one anonymous +1 to our own server so we know how many exist. That request carries the event name and nothing else: never your stats, and we don't store your IP or any ID, only daily totals. The site's security policy blocks it from sending data to any other server.
       </P>
 
       <H>Work stuff</H>
