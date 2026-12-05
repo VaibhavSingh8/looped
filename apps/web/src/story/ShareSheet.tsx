@@ -108,9 +108,15 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
   // The prefilled-text link only fills the post on LinkedIn's website. On phones the app opens instead
   // (its share-offsite link lands on a login page in the browser), so the caption goes on the clipboard.
   const onPhone = matchMedia('(pointer: coarse)').matches
+  // On phones the card buttons open the share sheet with image + caption, so "Save" would undersell them.
+  const verb = onPhone && navigator.canShare?.({ files: [new File([], 'card.png', { type: 'image/png' })] }) ? 'Share' : 'Save'
   const shareToLinkedIn = () => {
     navigator.clipboard?.writeText(`${text} ${home}`).catch(() => {})
-    setMsg(onPhone ? 'Caption copied. In LinkedIn, tap Start a post and paste.' : 'Caption copied too, in case LinkedIn drops it. Just paste.')
+    setMsg(
+      onPhone
+        ? `Caption copied. In LinkedIn, tap Start a post and paste.${verb === 'Share' ? ' Want the card in your post too? Use Share my archetype card and pick LinkedIn.' : ''}`
+        : 'Caption copied too, in case LinkedIn drops it. Just paste.',
+    )
   }
   const copyLink = async () => copy(await shareUrl(stats), 'Story link copied. Anyone with it can see these stats. Nothing is stored on our side.')
   const copyText = () => copy(`${text} ${home}`, 'Caption copied.')
@@ -126,17 +132,17 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
         <div style={{ display: 'grid', gap: 10 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 10 }}>
             <button className="btn" disabled={!!busy} onClick={() => save('current')}>
-              {busy === 'current' ? 'Printing…' : `Save this card (${deck[idx].label})`}
+              {busy === 'current' ? 'Printing…' : `${verb} this card (${deck[idx].label})`}
             </button>
             <button className="btn" disabled={!!busy} onClick={copyImage}>
               {busy === 'copy' ? 'Copying…' : 'Copy image'}
             </button>
           </div>
           <button className="btn dark" disabled={!!busy} onClick={() => save('archetype')}>
-            {busy === 'archetype' ? 'Printing…' : 'Save my archetype card'}
+            {busy === 'archetype' ? 'Printing…' : `${verb} my archetype card`}
           </button>
           <button className="btn dark" disabled={!!busy} onClick={() => save('receipt')}>
-            {busy === 'receipt' ? 'Printing…' : 'Save my payslip'}
+            {busy === 'receipt' ? 'Printing…' : `${verb} my payslip`}
           </button>
           {prepared ? (
             <button className="btn" onClick={shareAll}>
