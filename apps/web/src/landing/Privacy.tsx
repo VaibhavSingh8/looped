@@ -27,7 +27,7 @@ export function Privacy({ onBack }: { onBack: () => void }) {
         <b>AI snitch:</b> we open ChatGPT or Claude in a new tab with a pre-written question. Your AI's reply is pasted back into this page and parsed in your browser. That conversation happens between you and your AI provider, under their privacy terms.
       </P>
       <P>
-        <b>Hand it to your agent / npx looped:</b> the command line tool reads <code>~/.claude/projects</code> and <code>~/.codex/sessions</code> on your machine, counts things, and makes zero network requests. It's open source.
+        <b>Hand it to your agent / npx looped:</b> the command line tool reads <code>~/.claude/projects</code>, <code>~/.codex/sessions</code> and Cursor's local chat database on your machine, counts things, and makes zero network requests. It's open source.
       </P>
       <P>
         <b>Export zip:</b> unzipped in your browser. We only open <code>conversations.json</code>. Account files (with your email, phone and so on) are never read.

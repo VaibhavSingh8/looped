@@ -6,7 +6,7 @@
 npx looped
 ```
 
-Reads your local **Claude Code** (`~/.claude/projects`) and **Codex** (`~/.codex/sessions`) logs, counts what you did this year, and opens your LOOPED story in the browser.
+Reads your local **Claude Code** (`~/.claude/projects`), **Codex** (`~/.codex/sessions`) and **Cursor** (its local chat database, Node 22.13+) logs, counts what you did this year, and opens your LOOPED story in the browser.
 
 - **Zero network requests.** The CLI only reads files and opens your browser.
 - **Nothing is uploaded.** Your stats travel in the link after `#`, which browsers never send to a server.
@@ -18,8 +18,9 @@ npx looped --name yourhandle # printed on your cards
 npx looped --json            # see exactly what goes into the link
 npx looped --no-open         # just print the link
 npx looped --year 2026
+npx looped --cursor-db <path> # non-default Cursor state.vscdb
 ```
 
-Not using Claude Code or Codex? Use the AI snitch or your ChatGPT/Claude export on the website.
+Not using Claude Code, Codex or Cursor? Use the AI snitch or your ChatGPT/Claude export on the website.
 
 MIT · [source](https://github.com/whyvaibhavv/looped)

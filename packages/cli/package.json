@@ -1,7 +1,7 @@
 {
   "name": "looped",
   "version": "0.1.0",
-  "description": "LOOPED — your work year in review for the AI era. Reads your local Claude Code + Codex logs. Uploads nothing.",
+  "description": "LOOPED — your work year in review for the AI era. Reads your local Claude Code, Codex + Cursor logs. Uploads nothing.",
   "type": "module",
   "bin": {
     "looped": "dist/looped.mjs"
@@ -19,11 +19,12 @@
   },
   "bugs": "https://github.com/whyvaibhavv/looped/issues",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "keywords": [
     "claude-code",
     "codex",
+    "cursor",
     "year-in-review",
     "ai"
   ],

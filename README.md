@@ -81,7 +81,7 @@ $ npx looped
   https://…/#d=1.…
 ```
 
-It reads `~/.claude/projects` and `~/.codex/sessions`, makes **zero network requests**, and opens your story in the browser.
+It reads `~/.claude/projects`, `~/.codex/sessions` and Cursor's local chat database (Node 22.13+), makes **zero network requests**, and opens your story in the browser.
 
 | Flag | What it does |
 |---|---|
@@ -164,7 +164,7 @@ Full details: the privacy page on the site ([source](apps/web/src/landing/Privac
 
 **Are the numbers real?** From your logs or export, yes. The snitch and the quiz are estimates, and those cards say **est.**
 
-**Which tools does the CLI support?** Claude Code and Codex today. Cursor, Gemini CLI and Copilot are next.
+**Which tools does the CLI support?** Claude Code, Codex and Cursor today. Gemini CLI and Copilot are next.
 
 **What does it cost?** Nothing. There are no AI calls on our side; your own AI does the snitching.
 

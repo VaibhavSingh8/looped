@@ -1,7 +1,7 @@
 import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
-import type { Accumulator } from '@looped/core'
+import { parseCursor, type Accumulator } from '@looped/core'
 
 type Json = Record<string, any>
 
@@ -121,4 +121,50 @@ export async function readCodex(root: string, acc: Accumulator): Promise<number>
   }
   if (files) acc.source('codex')
   return files
+}
+
+/**
+ * Cursor's globalStorage/state.vscdb. node:sqlite is loaded lazily so older Node just skips Cursor.
+ * Rows are streamed one at a time and the database is opened read-only, so it is never modified.
+ * If Cursor isn't running, SQLite may still create its usual -wal/-shm sidecar files next to it
+ * (Cursor makes the same files itself); `immutable` would avoid that but can misread a live DB.
+ */
+export async function readCursor(dbPath: string, acc: Accumulator): Promise<number> {
+  if (!existsSync(dbPath)) return 0
+  let DatabaseSync: typeof import('node:sqlite').DatabaseSync
+  try {
+    // node:sqlite prints an ExperimentalWarning on some Node versions; hide only that one.
+    const emit = process.emitWarning
+    process.emitWarning = ((w: unknown, ...rest: unknown[]) => {
+      const type = typeof rest[0] === 'string' ? rest[0] : (rest[0] as { type?: string } | undefined)?.type
+      if (type === 'ExperimentalWarning' && /sqlite/i.test(String(w))) return
+      return (emit as (...a: unknown[]) => void).call(process, w, ...rest)
+    }) as typeof process.emitWarning
+    try {
+      ;({ DatabaseSync } = await import('node:sqlite'))
+    } finally {
+      process.emitWarning = emit
+    }
+  } catch {
+    return 0
+  }
+  let db: InstanceType<typeof DatabaseSync> | undefined
+  try {
+    db = new DatabaseSync(dbPath, { readOnly: true })
+    // ';' sorts right after ':', which gives an index-friendly prefix range.
+    const composers = db.prepare("select value from cursorDiskKV where key >= 'composerData:' and key < 'composerData;'")
+    const bubbles = db.prepare("select key, value from cursorDiskKV where key >= 'bubbleId:' and key < 'bubbleId;'")
+    const text = (v: unknown) => (typeof v === 'string' ? v : v instanceof Uint8Array ? Buffer.from(v).toString('utf8') : '')
+    function* composerValues() {
+      for (const r of composers.iterate()) yield text(r.value)
+    }
+    function* bubbleRows() {
+      for (const r of bubbles.iterate()) yield { key: text(r.key), value: text(r.value) }
+    }
+    return parseCursor(composerValues(), bubbleRows(), acc)
+  } catch {
+    return 0
+  } finally {
+    db?.close()
+  }
 }
