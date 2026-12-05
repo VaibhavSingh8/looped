@@ -147,7 +147,7 @@ Every card has a **Truth / LinkedIn** toggle, can be **hidden** before sharing, 
 
 LOOPED is built so that we *can't* see your data.
 
-- **No accounts, no cookies, no tracking.** The site is static files. The only server code is an anonymous story counter: when a story is made or opened, the page sends a +1 with just the event name, and we keep daily totals. Never your stats, never an IP or ID ([source](apps/web/worker/index.ts)).
+- **No accounts, no cookies, no tracking.** The site is static files plus one tiny anonymous counter: when a story is made, a shared story is opened or the sample is viewed, the page sends a +1 with just the event name, and we keep daily totals. Never your stats, never an IP or ID ([source](apps/web/worker/index.ts)).
 - **Parsing happens on your device:** in your browser (export zips, pasted replies, quiz) or in your terminal (`npx @whyvaibhavv/looped`).
 - **Cards only ever show counts** and short phrases you repeated 3+ times, built only from common words. Names, project names, file paths, links, emails and long numbers never make it onto a card.
 - **Share links keep stats after the `#`**, which browsers never send to any server.

@@ -7,7 +7,7 @@ Audience: anyone who works with AI; the jokes are tuned for engineers, PMs, desi
 
 Every feature must keep this true. If a change would send user data anywhere, stop and ask.
 
-- No accounts, no cookies. The web app is a static site. The only server code is the anonymous story counter in `apps/web/worker`: requests carry an event name only, and it stores daily totals per event. Never send stats, text, IDs or anything about the person to it, and never store IPs or user agents.
+- No accounts, no cookies. The web app is a static site. The only server code is the anonymous story counter in `apps/web/worker`: requests carry an event name only, and it stores daily totals per event. Never send stats, text, IDs or anything about the person to it, and never store IPs or user agents. `apps/web/src/lib/count.ts` is the one allowed `fetch` on the site; it sends a fixed event name and nothing else.
 - Raw prompts / file paths / project names never leave the parser. Only counts and **redacted short phrases** (see `packages/core/src/text.ts → safePhrase`) can reach a card.
 - Phrases must repeat ≥ 3 times before they can appear (`PHRASE_MIN_REPEATS`).
 - Share links carry stats only in the URL **fragment** (`#d=…`), which browsers never send to servers.

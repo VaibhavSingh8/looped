@@ -152,7 +152,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
             </div>
             <div>
               <b>Locked down</b>
-              <span>The site can't send your data anywhere, even if it tried. The only thing it sends is an anonymous +1 when a story gets made, so we know how many exist. The CLI makes zero network requests. The code is{' '}
+              <span>The site is blocked from sending anything to any other server. The only thing it sends to ours is an anonymous +1 when a story is made, a shared story is opened or the sample is viewed, so we know how many exist. Never your stats. The CLI makes zero network requests. The code is{' '}
                 <a href={REPO_URL} target="_blank" rel="noreferrer">
                   open source
                 </a>
