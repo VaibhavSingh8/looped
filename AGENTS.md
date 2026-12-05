@@ -7,7 +7,7 @@ Audience: anyone who works with AI; the jokes are tuned for engineers, PMs, desi
 
 Every feature must keep this true. If a change would send user data anywhere, stop and ask.
 
-- No server, no database, no accounts. The web app is a static site.
+- No accounts, no cookies. The web app is a static site. The only server code is the anonymous story counter in `apps/web/worker`: requests carry an event name only, and it stores daily totals per event. Never send stats, text, IDs or anything about the person to it, and never store IPs or user agents.
 - Raw prompts / file paths / project names never leave the parser. Only counts and **redacted short phrases** (see `packages/core/src/text.ts → safePhrase`) can reach a card.
 - Phrases must repeat ≥ 3 times before they can appear (`PHRASE_MIN_REPEATS`).
 - Share links carry stats only in the URL **fragment** (`#d=…`), which browsers never send to servers.
@@ -28,6 +28,7 @@ packages/core   Pure TS, no deps. The stats contract every way-in produces.
   test/           vitest for privacy-critical logic only — run before every commit
 packages/cli    `npx @whyvaibhavv/looped` — reads ~/.claude/projects, ~/.codex/sessions + Cursor's state.vscdb (node:sqlite). esbuild bundles core in.
 apps/web        Vite + React 19 + motion. Static build → Cloudflare Workers static assets (wrangler.jsonc).
+  worker/         the anonymous story counter (Durable Object, /api/hit/* and /api/stats). Nothing else runs server-side.
   lib/            derive.ts (insights + archetypes), prompts.ts, share.ts, exportWorker.ts
   story/          cards.tsx (the deck), StoryPlayer, ShareSheet, exportCard (PNG), primitives
   landing/        Landing, the four ways in (sheets.tsx, Quiz.tsx), Privacy

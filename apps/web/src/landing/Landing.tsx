@@ -4,6 +4,7 @@ import { demoStats } from '../lib/demo'
 import { derive } from '../lib/derive'
 import { buildDeck, CardFrame } from '../story/cards'
 import { StillContext } from '../story/primitives'
+import { count, createdEvent } from '../lib/count'
 import { REPO_URL } from '../lib/site'
 import { QuizSheet } from './Quiz'
 import { AgentSheet, SnitchSheet, ZipSheet } from './sheets'
@@ -34,6 +35,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
   }, [])
 
   const finish = (s: LoopedStats) => {
+    count(createdEvent(s))
     const h = handle.replace(/^@/, '').trim().slice(0, 24)
     onStats({ ...s, ...(job && { job, profession }), handle: h || s.handle })
   }
@@ -65,7 +67,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
               <button className="btn" onClick={scrollToStart}>
                 Get looped →
               </button>
-              <button className="btn ghost" onClick={() => onStats(demoStats())}>
+              <button className="btn ghost" onClick={() => (count('sample'), onStats(demoStats()))}>
                 See a sample
               </button>
             </div>
@@ -73,7 +75,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
           <StillContext.Provider value={true}>
             <div className="fan">
               {sample.pick.map((c, k) => (
-                <button key={c.id} aria-label={`Open the sample story at the ${c.label.toLowerCase()} card`} onClick={() => onStats(demoStats(), c.id)}>
+                <button key={c.id} aria-label={`Open the sample story at the ${c.label.toLowerCase()} card`} onClick={() => (count('sample'), onStats(demoStats(), c.id))}>
                   <span className="lift">
                     <CardFrame card={c} i={sample.i} mode="truth" n={k + 1} />
                   </span>
@@ -150,7 +152,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
             </div>
             <div>
               <b>Locked down</b>
-              <span>The site is blocked from sending data anywhere, even if it tried. The CLI makes zero network requests. The code is{' '}
+              <span>The site can't send your data anywhere, even if it tried. The only thing it sends is an anonymous +1 when a story gets made, so we know how many exist. The CLI makes zero network requests. The code is{' '}
                 <a href={REPO_URL} target="_blank" rel="noreferrer">
                   open source
                 </a>
