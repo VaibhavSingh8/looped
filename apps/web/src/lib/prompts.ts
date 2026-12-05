@@ -33,9 +33,9 @@ export function chatgptUrl(prompt: string) {
   return `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`
 }
 
-export function claudeUrl(prompt: string) {
-  return `https://claude.ai/new?q=${encodeURIComponent(prompt)}`
-}
+// Claude puts a red "use caution" banner on any prompt prefilled from a link (?q=), which scares
+// people off a harmless prompt. So we copy the prompt and open a blank chat instead.
+export const CLAUDE_NEW_CHAT = 'https://claude.ai/new'
 
 export function agentCommand(job?: string) {
   return `npx -y looped@latest${job ? ` --as "${job}"` : ''}`
