@@ -7,6 +7,10 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   },
+  // Cloudflare creates the DNS record and HTTPS certificate for this hostname on deploy.
+  "routes": [{ "pattern": "looped.whyvaibhavv.com", "custom_domain": true }],
+  // Keeps the old workers.dev links working, and PR previews live on that subdomain.
+  "workers_dev": true,
   // Lets every PR branch get its own stable preview URL (wrangler preview).
   "previews": {}
 }
