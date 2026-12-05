@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { PROFESSIONS, type LoopedStats, type Profession } from '@looped/core'
+import { jobLabel, professionFor, type LoopedStats } from '@looped/core'
 import { demoStats } from '../lib/demo'
 import { derive } from '../lib/derive'
 import { buildDeck, CardFrame } from '../story/cards'
@@ -8,7 +8,6 @@ import { QuizSheet } from './Quiz'
 import { AgentSheet, SnitchSheet, ZipSheet } from './sheets'
 
 type Method = 'snitch' | 'agent' | 'zip' | 'quiz'
-const PROF_LABEL: Record<Profession, string> = { engineer: 'Engineer', pm: 'Product manager', designer: 'Designer' }
 
 const METHODS: { id: Method; title: string; line: string; time: string; tag?: string; bg: string; fg: string }[] = [
   { id: 'snitch', title: 'Let your AI snitch', line: 'One click opens ChatGPT or Claude with the question ready. It confesses for you.', time: '30 sec', tag: 'Easiest', bg: 'var(--hi)', fg: 'var(--toner)' },
@@ -18,20 +17,22 @@ const METHODS: { id: Method; title: string; line: string; time: string; tag?: st
 ]
 
 export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, start?: string) => void; onPrivacy: () => void }) {
-  const [profession, setProfession] = useState<Profession>('engineer')
+  const [jobText, setJobText] = useState('')
   const [handle, setHandle] = useState('')
   const [open, setOpen] = useState<Method | null>(null)
 
+  const job = jobLabel(jobText)
+  const profession = professionFor(job)
   const sample = useMemo(() => {
-    const i = derive(demoStats(profession))
+    const i = derive(demoStats())
     const deck = buildDeck(i)
     const pick = ['cover', 'archetype', 'receipt'].map((id) => deck.find((c) => c.id === id)!).filter(Boolean)
     return { i, pick }
-  }, [profession])
+  }, [])
 
   const finish = (s: LoopedStats) => {
     const h = handle.replace(/^@/, '').trim().slice(0, 24)
-    onStats({ ...s, profession: s.sources.includes('ai-snitch') || s.sources.includes('quiz') ? s.profession : profession, handle: h || s.handle })
+    onStats({ ...s, ...(job && { job, profession }), handle: h || s.handle })
   }
   const close = () => setOpen(null)
   const scrollToStart = () => document.getElementById('start')?.scrollIntoView({ behavior: 'smooth' })
@@ -46,7 +47,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
 
         <section className="hero">
           <div>
-            <div className="mono kicker">Developers · PMs · Designers</div>
+            <div className="mono kicker">For anyone who works with AI</div>
             <h1 className="disp misreg">Looped.</h1>
             <div className="serif tag">the year you became the middleware.</div>
             <p>
@@ -56,7 +57,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
               <button className="btn" onClick={scrollToStart}>
                 Get looped →
               </button>
-              <button className="btn ghost" onClick={() => onStats(demoStats(profession))}>
+              <button className="btn ghost" onClick={() => onStats(demoStats())}>
                 See a sample
               </button>
             </div>
@@ -64,7 +65,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
           <StillContext.Provider value={true}>
             <div className="fan">
               {sample.pick.map((c, k) => (
-                <button key={c.id} aria-label={`Open the sample story at the ${c.label.toLowerCase()} card`} onClick={() => onStats(demoStats(profession), c.id)}>
+                <button key={c.id} aria-label={`Open the sample story at the ${c.label.toLowerCase()} card`} onClick={() => onStats(demoStats(), c.id)}>
                   <span className="lift">
                     <CardFrame card={c} i={sample.i} mode="truth" n={k + 1} />
                   </span>
@@ -75,19 +76,24 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
         </section>
 
         <section className="section" id="start">
-          <div className="mono kicker">Step 1 · Who are you</div>
+          <div className="mono kicker">Step 1 · Who are you (optional)</div>
           <h2>Clock in.</h2>
-          <p className="sub">We tune the jokes to your job.</p>
-          <div className="prof" role="group" aria-label="Profession">
-            {PROFESSIONS.map((p) => (
-              <button key={p} className="chip" aria-pressed={profession === p} onClick={() => setProfession(p)}>
-                {PROF_LABEL[p]}
-              </button>
-            ))}
+          <p className="sub">Tell us what you do and we'll tune the jokes to it. Skip it and you still get roasted.</p>
+          <div className="prof">
+            <input
+              className="chip"
+              style={{ textTransform: 'none', minWidth: 290, outline: 'none' }}
+              placeholder="What do you do? (optional)"
+              aria-label="What do you do (optional)"
+              value={jobText}
+              maxLength={24}
+              onChange={(e) => setJobText(e.target.value)}
+            />
             <input
               className="chip"
               style={{ textTransform: 'none', minWidth: 220, outline: 'none' }}
               placeholder="@name for your cards (optional)"
+              aria-label="Name for your cards (optional)"
               value={handle}
               maxLength={25}
               onChange={(e) => setHandle(e.target.value)}
@@ -142,8 +148,8 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
         </footer>
       </div>
 
-      {open === 'snitch' && <SnitchSheet profession={profession} onStats={finish} onClose={close} />}
-      {open === 'agent' && <AgentSheet profession={profession} onStats={finish} onClose={close} />}
+      {open === 'snitch' && <SnitchSheet onStats={finish} onClose={close} />}
+      {open === 'agent' && <AgentSheet job={job} onStats={finish} onClose={close} />}
       {open === 'zip' && <ZipSheet profession={profession} onStats={finish} onClose={close} />}
       {open === 'quiz' && <QuizSheet profession={profession} onStats={finish} onClose={close} />}
     </div>

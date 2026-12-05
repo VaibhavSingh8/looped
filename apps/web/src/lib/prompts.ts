@@ -1,12 +1,4 @@
-import type { Profession } from '@looped/core'
-
-const WORK: Record<Profession, string> = {
-  engineer: 'code changes, files or fixes you produced for me',
-  pm: 'docs, specs, emails or plans you drafted for me',
-  designer: 'images, mockups, copy or design ideas you generated for me',
-}
-
-export function snitchPrompt(profession: Profession, year = new Date().getFullYear()): string {
+export function snitchPrompt(year = new Date().getFullYear()): string {
   return `I'm making my LOOPED — a funny year-in-review recap of how I worked with AI in ${year}.
 
 Use what you know about me: your memory and our past chats this year (search them if you can). Rough honest estimates are fine. Do NOT include any names, company names, project names, links or private details.
@@ -15,7 +7,6 @@ Reply with ONLY this JSON in a code block, filled in with numbers:
 
 {
   "looped": 1,
-  "profession": "${profession}",
   "prompts": 0,
   "conversations": 0,
   "active_days": 0,
@@ -35,7 +26,7 @@ Reply with ONLY this JSON in a code block, filled in with numbers:
   "roast": ""
 }
 
-Field notes: prompts = messages I sent you this year. peak_hour = 0-23. ai_share_pct = how much of my actual work you think you did. drafts_written_for_you = ${WORK[profession]}. no_count = times I told you "no" or that you were wrong. top_phrases = up to 5 of my most repeated short messages (max 5 words each, nothing identifying). roast = one savage-but-kind sentence about how I work with AI, max 20 words, no names.`
+Field notes: prompts = messages I sent you this year. peak_hour = 0-23. ai_share_pct = how much of my actual work you think you did. drafts_written_for_you = code, docs, emails, designs or anything else you produced for me. no_count = times I told you "no" or that you were wrong. top_phrases = up to 5 of my most repeated short messages (max 5 words each, nothing identifying). roast = one savage-but-kind sentence about how I work with AI, max 20 words, no names.`
 }
 
 export function chatgptUrl(prompt: string) {
@@ -46,14 +37,14 @@ export function claudeUrl(prompt: string) {
   return `https://claude.ai/new?q=${encodeURIComponent(prompt)}`
 }
 
-export function agentCommand(profession: Profession) {
-  return `npx -y looped@latest --as ${profession}`
+export function agentCommand(job?: string) {
+  return `npx -y looped@latest${job ? ` --as "${job}"` : ''}`
 }
 
-export function agentPrompt(profession: Profession) {
+export function agentPrompt(job?: string) {
   return `Get me my LOOPED (my AI work year in review). Run this in my terminal:
 
-${agentCommand(profession)}
+${agentCommand(job)}
 
 It reads my local Claude Code and Codex logs, uploads nothing, and opens a link in my browser. Then just tell me the top 3 numbers it printed.`
 }

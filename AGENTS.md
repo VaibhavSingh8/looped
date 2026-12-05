@@ -1,7 +1,7 @@
 # LOOPED — agent guide
 
 LOOPED is a work year-in-review for the AI era ("the year you became the middleware").
-Audience: engineers, PMs, designers. Solo side project, built to go viral. Tone: roast with a warm ending.
+Audience: anyone who works with AI; the jokes are tuned for engineers, PMs, designers, plus a generic "other", picked from whatever job the user types (optional). Solo side project, built to go viral. Tone: roast with a warm ending.
 
 ## The one rule: nothing leaves the user's device
 

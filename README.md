@@ -5,7 +5,7 @@
 <h3 align="center"><i>the year you became the middleware.</i></h3>
 
 <p align="center">
-  Your work year in review for the AI era — for developers, PMs and designers.<br/>
+  Your work year in review for the AI era — for anyone who works with AI.<br/>
   Built from your AI history. Roasted with love. <b>Nothing leaves your device.</b>
 </p>
 
@@ -37,7 +37,7 @@ LOOPED turns that year into a story of 13 cards you can tap through and share: h
 
 ## Get yours
 
-Pick a profession (engineer, PM, designer), then pick one of four ways in:
+Optionally type what you do and a name for your cards, then pick one of four ways in:
 
 | | Way in | Takes | Numbers |
 |---|---|---|---|
@@ -85,7 +85,7 @@ It reads `~/.claude/projects` and `~/.codex/sessions`, makes **zero network requ
 
 | Flag | What it does |
 |---|---|
-| `--as engineer\|pm\|designer` | Tune the jokes to your job (default: engineer) |
+| `--as <job>` | Tune the jokes to your job (default: engineer) |
 | `--name <handle>` | Print a name on your cards |
 | `--year <yyyy>` | Pick a year (default: this year) |
 | `--json` | Show exactly what goes into your link |

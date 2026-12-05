@@ -16,10 +16,11 @@ const PHRASES: Record<Profession, string[]> = {
   engineer: ['fix it', 'no. not like that', 'continue', 'why is this broken', 'try again', 'make the tests pass'],
   pm: ['make it more strategic', 'shorter', 'tldr', 'turn this into a prd', 'sound less like ai', 'try again'],
   designer: ['make it pop', 'more minimal', 'try again', 'less corporate', 'make it feel premium', 'no. not like that'],
+  other: ['make it shorter', 'sound more human', 'try again', 'explain it simply', 'make it more professional', 'no. not like that'],
 }
 
 function questions(p: Profession): Question[] {
-  const work = p === 'engineer' ? 'code' : p === 'pm' ? 'docs & specs' : 'designs'
+  const work = { engineer: 'code', pm: 'docs & specs', designer: 'designs', other: 'work' }[p]
   return [
     { id: 'ai', q: `How much of your ${work} did AI actually do this year?`, kind: 'range', min: 0, max: 100, step: 5, suffix: '%', init: 60 },
     {

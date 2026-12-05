@@ -48,8 +48,8 @@ function useCopy(): [string | null, (key: string, text: string) => void] {
 
 type Props = { profession: Profession; onStats: (s: LoopedStats) => void; onClose: () => void }
 
-export function SnitchSheet({ profession, onStats, onClose }: Props) {
-  const prompt = snitchPrompt(profession)
+export function SnitchSheet({ onStats, onClose }: Omit<Props, 'profession'>) {
+  const prompt = snitchPrompt()
   const [copied, copy] = useCopy()
   const [text, setText] = useState('')
   const [err, setErr] = useState<string | null>(null)
@@ -97,11 +97,11 @@ export function SnitchSheet({ profession, onStats, onClose }: Props) {
   )
 }
 
-export function AgentSheet({ profession, onStats, onClose }: Props) {
+export function AgentSheet({ job, onStats, onClose }: Omit<Props, 'profession'> & { job?: string }) {
   const [copied, copy] = useCopy()
   const [text, setText] = useState('')
   const [err, setErr] = useState<string | null>(null)
-  const cmd = agentCommand(profession)
+  const cmd = agentCommand(job)
   const go = async () => {
     const s = (await statsFromLink(text)) ?? parseSnitchText(text)
     if (!s) return setErr('Paste the link it printed (the one with #d=) or the JSON from --json.')
@@ -111,9 +111,9 @@ export function AgentSheet({ profession, onStats, onClose }: Props) {
     <Sheet title="Hand it to your agent" lead="You've delegated everything else this year. Why stop now? Real numbers, straight from your logs." onClose={onClose}>
       <Step n={1}>
         Paste this into <b>Claude Code, Codex, Cursor</b> or any agent with a terminal:
-        <div className="code">{agentPrompt(profession)}</div>
+        <div className="code">{agentPrompt(job)}</div>
         <div className="row">
-          <button className="btn small" onClick={() => copy('a', agentPrompt(profession))}>
+          <button className="btn small" onClick={() => copy('a', agentPrompt(job))}>
             {copied === 'a' ? 'Copied ✓' : 'Copy prompt'}
           </button>
         </div>
