@@ -73,7 +73,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
           <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(home)}`}>
             Post on X
           </a>
-          <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(home)}`}>
+          <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${text} ${home}`)}`}>
             LinkedIn
           </a>
           <button className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} onClick={copyText}>
@@ -86,7 +86,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
           )}
         </div>
         {msg && <p className="note" style={{ opacity: 1, fontWeight: 700 }}>{msg}</p>}
-        <p className="note">Tip: on LinkedIn, upload the image and paste the caption. The X and LinkedIn buttons share the homepage, not your stats.</p>
+        <p className="note">Tip: save a card first, then attach it to your post. Images travel further than links. The X and LinkedIn buttons share the homepage, not your stats.</p>
       </div>
     </div>
   )
