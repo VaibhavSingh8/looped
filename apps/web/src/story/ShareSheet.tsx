@@ -3,6 +3,7 @@ import type { LoopedStats } from '@looped/core'
 import type { Insights } from '../lib/derive'
 import { shareUrl } from '../lib/share'
 import { siteOrigin } from '../lib/site'
+import { caption } from './caption'
 import type { DeckCard, Mode } from './cards'
 
 export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckCard[]; idx: number; mode: Mode; owner: boolean; onClose: () => void }) {
@@ -11,7 +12,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
   const [msg, setMsg] = useState<string | null>(null)
   const [prepared, setPrepared] = useState<File[] | null>(null)
   const home = siteOrigin()
-  const text = `I got LOOPED: apparently I'm "${i.archetype.name}" and my work was ${i.humanPct}% human. Find out what your AI year says about you →`
+  const text = caption(i)
 
   async function save(which: 'current' | 'archetype' | 'receipt') {
     const n = which === 'current' ? idx : deck.findIndex((c) => c.id === which)
