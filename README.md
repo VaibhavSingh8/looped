@@ -6,7 +6,7 @@
 
 <p align="center">
   Your work year in review for the AI era — for anyone who works with AI.<br/>
-  Built from your AI history. Roasted with love. <b>Nothing leaves your device.</b>
+  Built from your AI history. Roasted with love. <b>Your data never leaves your device.</b>
 </p>
 
 <p align="center">
