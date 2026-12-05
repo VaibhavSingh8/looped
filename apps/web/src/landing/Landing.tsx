@@ -8,6 +8,8 @@ import { QuizSheet } from './Quiz'
 import { AgentSheet, SnitchSheet, ZipSheet } from './sheets'
 
 type Method = 'snitch' | 'agent' | 'zip' | 'quiz'
+// Quick picks only; any typed job works too. Each maps to a joke set via professionFor.
+const JOBS = ['Engineer', 'Designer', 'Product manager', 'Founder', 'Marketing', 'Data analyst', 'Student', 'Writer']
 
 const METHODS: { id: Method; title: string; line: string; time: string; tag?: string; bg: string; fg: string }[] = [
   { id: 'snitch', title: 'Let your AI snitch', line: 'One click opens ChatGPT or Claude with the question ready. It confesses for you.', time: '30 sec', tag: 'Easiest', bg: 'var(--hi)', fg: 'var(--toner)' },
@@ -79,13 +81,20 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
           <div className="mono kicker">Step 1 · Who are you (optional)</div>
           <h2>Clock in.</h2>
           <p className="sub">Tell us what you do and we'll tune the jokes to it. Skip it and you still get roasted.</p>
+          <div className="prof" role="group" aria-label="What do you do (optional)" style={{ marginBottom: 10 }}>
+            {JOBS.map((j) => (
+              <button key={j} className="chip" aria-pressed={jobText === j} onClick={() => setJobText(jobText === j ? '' : j)}>
+                {j}
+              </button>
+            ))}
+          </div>
           <div className="prof">
             <input
               className="chip"
               style={{ textTransform: 'none', minWidth: 290, outline: 'none' }}
-              placeholder="What do you do? (optional)"
-              aria-label="What do you do (optional)"
-              value={jobText}
+              placeholder="Something else? Type it"
+              aria-label="Or type your job (optional)"
+              value={JOBS.includes(jobText) ? '' : jobText}
               maxLength={24}
               onChange={(e) => setJobText(e.target.value)}
             />
