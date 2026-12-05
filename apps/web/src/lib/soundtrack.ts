@@ -14,8 +14,16 @@ export interface Soundtrack {
   /** Mechanical copier "chunk" for a card change. */
   chunk(): void
   duck(on: boolean): void
+  /** True while the browser holds audio until the visitor interacts. */
+  blocked(): boolean
+  onBlockedChange(listener: (blocked: boolean) => void): void
+  /** Must run inside a user gesture (a tap or key press). */
+  resume(): void
   close(): void
 }
+
+// Touch screens only grant audio permission on the end of a tap, mice on the press.
+const UNLOCK_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'] as const
 
 const BPM = 126
 const STEP = 60 / BPM / 4
@@ -86,8 +94,9 @@ export function createSoundtrack(): Soundtrack {
 
   // Without a prior tap the browser starts us suspended; the first tap anywhere unlocks sound.
   const unlock = () => ctx.state === 'suspended' && !document.hidden && ctx.resume()
-  window.addEventListener('pointerdown', unlock)
-  window.addEventListener('keydown', unlock)
+  for (const e of UNLOCK_EVENTS) window.addEventListener(e, unlock)
+  let blockedListener: ((blocked: boolean) => void) | undefined
+  ctx.onstatechange = () => blockedListener?.(ctx.state !== 'running')
   const onVisibility = () => (document.hidden ? ctx.suspend() : ctx.resume())
   document.addEventListener('visibilitychange', onVisibility)
 
@@ -271,10 +280,17 @@ export function createSoundtrack(): Soundtrack {
       ducked = on
       master.gain.setTargetAtTime(level(), ctx.currentTime, 0.08)
     },
+    blocked: () => ctx.state !== 'running',
+    onBlockedChange(listener) {
+      blockedListener = listener
+    },
+    resume() {
+      void ctx.resume()
+    },
     close() {
       window.clearInterval(timer)
-      window.removeEventListener('pointerdown', unlock)
-      window.removeEventListener('keydown', unlock)
+      for (const e of UNLOCK_EVENTS) window.removeEventListener(e, unlock)
+      ctx.onstatechange = null
       document.removeEventListener('visibilitychange', onVisibility)
       ctx.close().catch(() => {})
     },

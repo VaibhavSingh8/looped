@@ -67,8 +67,8 @@ export function StoryPlayer({ stats, owner, start, onExit }: { stats: LoopedStat
       )}
       <div className="frame" style={{ background: card.bg }}>
         <ProgressBars count={deck.length} idx={idx} paused={held || sharing || last} onDone={() => go(1)} />
-        <button className="mute" onClick={sound.toggle} aria-label={sound.on ? 'Mute music' : 'Play music'} aria-pressed={sound.on}>
-          <SpeakerIcon on={sound.on} />
+        <button className={`mute${sound.blocked ? ' waiting' : ''}`} onPointerDown={sound.press} onKeyDown={sound.press} onClick={sound.toggle} aria-label={sound.on && !sound.blocked ? 'Mute music' : 'Play music'} aria-pressed={sound.on && !sound.blocked}>
+          <SpeakerIcon on={sound.on && !sound.blocked} />
         </button>
         <div key={`${card.id}-${mode}`} style={{ position: 'absolute', inset: 0 }}>
           <Slide card={card} i={i} mode={mode} n={idx + 1} />
