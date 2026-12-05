@@ -4,6 +4,7 @@ import { demoStats } from '../lib/demo'
 import { derive } from '../lib/derive'
 import { buildDeck, CardFrame } from '../story/cards'
 import { StillContext } from '../story/primitives'
+import { REPO_URL } from '../lib/site'
 import { QuizSheet } from './Quiz'
 import { AgentSheet, SnitchSheet, ZipSheet } from './sheets'
 
@@ -44,7 +45,12 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
       <div className="wrap">
         <nav className="nav mono">
           <span className="logo">LOOPED</span>
-          <span style={{ opacity: 0.7 }}>Work edition · {new Date().getFullYear()}</span>
+          <span className="nav-links">
+            <span style={{ opacity: 0.7 }}>Work edition · {new Date().getFullYear()}</span>
+            <a href={REPO_URL} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+          </span>
         </nav>
 
         <section className="hero">
@@ -144,16 +150,26 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
             </div>
             <div>
               <b>Locked down</b>
-              <span>The site is blocked from sending data anywhere, even if it tried. The code is open source. The CLI makes zero network requests.</span>
+              <span>The site is blocked from sending data anywhere, even if it tried. The CLI makes zero network requests. The code is{' '}
+                <a href={REPO_URL} target="_blank" rel="noreferrer">
+                  open source
+                </a>
+                : check it yourself.
+              </span>
             </div>
           </div>
         </section>
 
         <footer className="foot mono">
-          <span>LOOPED is an unofficial fan project. Not affiliated with Spotify, OpenAI, Anthropic, or your employer.</span>
-          <a href="/privacy" onClick={(e) => (e.preventDefault(), onPrivacy())}>
-            Privacy →
-          </a>
+          <span>LOOPED is an unofficial fan project. Not affiliated with Spotify, OpenAI, Anthropic, Cursor, or your employer.</span>
+          <span className="nav-links">
+            <a href={REPO_URL} target="_blank" rel="noreferrer">
+              Code &amp; issues on GitHub ↗
+            </a>
+            <a href="/privacy" onClick={(e) => (e.preventDefault(), onPrivacy())}>
+              Privacy →
+            </a>
+          </span>
         </footer>
       </div>
 
