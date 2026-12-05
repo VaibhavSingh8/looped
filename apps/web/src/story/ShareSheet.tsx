@@ -40,6 +40,23 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
     }
   }
 
+  async function copyImage() {
+    const card = deck[idx]
+    setBusy('copy')
+    setMsg(null)
+    try {
+      if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) throw new Error('unsupported')
+      const png = import('./exportCard').then(({ exportCard }) => exportCard(card, i, mode, idx + 1))
+      // Safari keeps the click's permission only if write() starts right away, so it gets a promise of the image.
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
+      setMsg('Image copied. Paste it straight into your post.')
+    } catch {
+      setMsg("Your browser can't copy images. Save the card instead.")
+    } finally {
+      setBusy(null)
+    }
+  }
+
   async function copy(value: string, done: string) {
     try {
       await navigator.clipboard.writeText(value)
@@ -60,9 +77,14 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
         <h3>Spread the loop</h3>
         <p className="lead">Images get made right here in your browser. Post them anywhere.</p>
         <div style={{ display: 'grid', gap: 10 }}>
-          <button className="btn" disabled={!!busy} onClick={() => save('current')}>
-            {busy === 'current' ? 'Printing…' : `Save this card (${deck[idx].label})`}
-          </button>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 10 }}>
+            <button className="btn" disabled={!!busy} onClick={() => save('current')}>
+              {busy === 'current' ? 'Printing…' : `Save this card (${deck[idx].label})`}
+            </button>
+            <button className="btn" disabled={!!busy} onClick={copyImage}>
+              {busy === 'copy' ? 'Copying…' : 'Copy image'}
+            </button>
+          </div>
           <button className="btn dark" disabled={!!busy} onClick={() => save('archetype')}>
             {busy === 'archetype' ? 'Printing…' : 'Save my archetype card'}
           </button>
@@ -87,7 +109,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
           )}
         </div>
         {msg && <p className="note" style={{ opacity: 1, fontWeight: 700 }}>{msg}</p>}
-        <p className="note">Tip: save a card first, then attach it to your post. Images travel further than links. The X and LinkedIn buttons share the homepage, not your stats.</p>
+        <p className="note">Tip: copy or save a card, then attach it to your post. Images travel further than links. The X and LinkedIn buttons share the homepage, not your stats.</p>
       </div>
     </div>
   )
