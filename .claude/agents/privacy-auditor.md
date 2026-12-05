@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: opus
 ---
 
-LOOPED promises: nothing leaves the user's device. You verify that promise on a diff. Do not edit files.
+LOOPED promises: the user's data never leaves their device. You verify that promise on a diff. Do not edit files.
 
 Check, citing file:line for each finding:
 1. Network: any `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `EventSource`, `import()` of a remote URL, `<img src>` with user data, or `http`/`https`/`net` usage in `packages/cli`. The CLI must make zero requests. The one allowed site request is `apps/web/src/lib/count.ts` → `/api/hit/<event>` (apps/web/worker): verify it still sends only a fixed event name, and that the worker stores only daily totals (no IP, UA, ID) with observability off.

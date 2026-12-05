@@ -3,7 +3,7 @@
 LOOPED is a work year-in-review for the AI era ("the year you became the middleware").
 Audience: anyone who works with AI; the jokes are tuned for engineers, PMs, designers, plus a generic "other", picked from whatever job the user types (optional). Solo side project, built to go viral. Tone: roast with a warm ending.
 
-## The one rule: nothing leaves the user's device
+## The one rule: the user's data never leaves their device
 
 Every feature must keep this true. If a change would send user data anywhere, stop and ask.
 

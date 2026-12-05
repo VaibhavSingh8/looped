@@ -140,7 +140,7 @@ export function Landing({ onStats, onPrivacy }: { onStats: (s: LoopedStats, star
         <section className="section">
           <div className="mono kicker">The fine print, in big print</div>
           <h2>Your data stays home.</h2>
-          <p className="sub">No accounts. No database. No upload button, because there's nowhere to upload to.</p>
+          <p className="sub">No accounts. No sign up. No upload button, because there's nowhere to upload your data to.</p>
           <div className="trust">
             <div>
               <b>Airplane-mode test</b>
