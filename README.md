@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://looped.whyvaibhavv.com"><b>looped.whyvaibhavv.com</b></a> ·
   <a href="#get-yours">Get yours</a> ·
   <a href="#whats-in-your-story">What's in it</a> ·
   <a href="#privacy">Privacy</a> ·
@@ -37,7 +38,7 @@ LOOPED turns that year into a story of 13 cards you can tap through and share: h
 
 ## Get yours
 
-Optionally type what you do and a name for your cards, then pick one of four ways in:
+Open **[looped.whyvaibhavv.com](https://looped.whyvaibhavv.com)**. Optionally pick (or type) what you do and add a name for your cards, then choose one of four ways in:
 
 | | Way in | Takes | Numbers |
 |---|---|---|---|
@@ -48,11 +49,11 @@ Optionally type what you do and a name for your cards, then pick one of four way
 
 ### 1. Let your AI snitch (easiest)
 
-1. Click **Open ChatGPT** or **Open Claude**. Your AI opens with the question already typed.
+1. Click **Open ChatGPT** (the question is typed in for you) or **Copy & open Claude** (the question is copied; paste it into the new chat).
 2. Send it. Your AI fills in a small stats block from what it remembers about you. Works best with memory or chat history on.
 3. Paste its reply back into LOOPED. That's it.
 
-### 2. Hand it to your agent (developers)
+### 2. Hand it to your agent (Claude Code, Codex, Cursor)
 
 Paste this into Claude Code, Codex, Cursor or any agent with a terminal:
 
@@ -75,21 +76,22 @@ $ npx looped
   agents spawned                      14
   "please"                           290
   ──────────────────────────────────────
-  sources: claude-code, codex
+  sources: claude-code, codex, cursor
   Nothing was uploaded. Your stats live only in this link:
 
   https://…/#d=1.…
 ```
 
-It reads `~/.claude/projects`, `~/.codex/sessions` and Cursor's local chat database (Node 22.13+), makes **zero network requests**, and opens your story in the browser.
+It reads `~/.claude/projects`, `~/.codex/sessions` and Cursor's local chat database (opened read-only), makes **zero network requests**, and opens your story in the browser. Needs Node 22.13 or newer.
 
 | Flag | What it does |
 |---|---|
-| `--as <job>` | Tune the jokes to your job (default: engineer) |
+| `--as <job>` | Your job, e.g. `--as "teacher"`: tunes the jokes and prints on your cards (default: engineer) |
 | `--name <handle>` | Print a name on your cards |
 | `--year <yyyy>` | Pick a year (default: this year) |
 | `--json` | Show exactly what goes into your link |
 | `--no-open` | Print the link instead of opening it |
+| `--claude-dir`, `--codex-dir`, `--cursor-db` | Point at logs in a non-default place |
 
 ### 3. Drop your export (most accurate)
 
@@ -105,7 +107,7 @@ No AI history? Answer eight questions. Brutal honesty encouraged.
 
 | # | Card | What it says |
 |---|---|---|
-| 01 | **Cover** | Your name, department, and where the data came from |
+| 01 | **Cover** | Your name, job, and where the data came from (or that it's an estimate) |
 | 02 | **Input** | Prompts typed, sessions, prompts per day |
 | 03 | **Fuel** | Tokens burned, in copies of *War and Peace* |
 | 04 | **Approvals** | Agent edits (or AI drafts) approved vs. actually read |
@@ -152,19 +154,21 @@ LOOPED is built so that we *can't* see your data.
 - **The site is locked down.** Its Content-Security-Policy blocks it from sending data to any other server.
 
 **Check it yourself:**
-1. Load the site, **turn off your wifi**, then make your LOOPED. It still works.
+1. Load the site, **turn off your wifi**, then make your LOOPED, even from an export zip, and save a card. It still works.
 2. Run `npx looped --json` to see every byte that goes into your link.
-3. Read the code. The parsers are in [`packages/core`](packages/core/src) and the CLI is [two files](packages/cli/src).
+3. Read the code. The parsers are in [`packages/core`](packages/core/src/parsers) and the CLI is [two files](packages/cli/src).
 
 Full details: the privacy page on the site ([source](apps/web/src/landing/Privacy.tsx)).
 
 ## FAQ
 
-**Is this an official Spotify / OpenAI / Anthropic thing?** No. LOOPED is an unofficial, independent project and isn't affiliated with any of them.
+**Is this an official Spotify / OpenAI / Anthropic / Cursor thing?** No. LOOPED is an unofficial, independent project and isn't affiliated with any of them.
 
-**Are the numbers real?** From your logs or export, yes. The snitch and the quiz are estimates, and those cards say **est.**
+**Are the numbers real?** From your logs or export, yes. The snitch and the quiz are estimates, and every one of those cards says so: **est. · AI's guess** or **est. · quiz answers**.
 
 **Which tools does the CLI support?** Claude Code, Codex and Cursor today. Gemini CLI and Copilot are next.
+
+**Is it only for developers?** No. Anyone who works with AI can use it: the snitch, the export and the quiz need no terminal, and the jokes adapt to whatever job you type.
 
 **What does it cost?** Nothing. There are no AI calls on our side; your own AI does the snitching.
 
