@@ -72,7 +72,7 @@ function Cover({ i }: CardProps) {
       <div className="in" style={{ color: C.paper }}>
         <div className="meta">
           <span>Emp · {s.handle ? `@${s.handle}` : 'You'}</span>
-          <span>Dept / {PROFESSION_LABEL[s.profession]}</span>
+          <span>Dept / {s.job ?? PROFESSION_LABEL[s.profession]}</span>
         </div>
         <div style={{ display: 'flex', gap: '2.2cqw', marginTop: '4cqw' }}>
           {[1, 0, 1, 1, 0, 1, 1].map((f, k) => (
@@ -221,6 +221,18 @@ const EDITS: Record<Profession, { pre: string; noun: string; read: (p: number) =
         Make it
         <br />
         pop
+      </>
+    ),
+  },
+  other: {
+    pre: 'AI wrote',
+    noun: 'things for you.',
+    read: (p) => `You checked ~${p}% before using them.`,
+    stamp: (
+      <>
+        Looks
+        <br />
+        fine?
       </>
     ),
   },
@@ -473,6 +485,12 @@ function translation(i: Insights): { truth: string; post: string; tags: string }
       post: `Leveraged AI to accelerate roadmap velocity across ${big(Math.max(s.sessions, 12))} strategic initiatives.`,
       tags: '#product #leadership',
     }
+  if (s.profession === 'other')
+    return {
+      truth: 'Asked AI to "make it sound more professional". Daily.',
+      post: `Championed AI-driven productivity across ${big(Math.max(s.sessions, 12))} cross-functional workstreams.`,
+      tags: '#productivity #growth',
+    }
   if (s.agentsSpawned >= 3)
     return {
       truth: `Talked to ${s.agentsSpawned} robots. Zero humans.`,
@@ -638,7 +656,7 @@ function Receipt({ i }: CardProps) {
       <div className="receipt" style={{ flex: 1, padding: '8cqw 6cqw', display: 'flex', flexDirection: 'column' }}>
         <div style={{ textAlign: 'center', fontWeight: 700, fontSize: '4.4cqw' }}>LOOPED Annual Payslip</div>
         <div style={{ textAlign: 'center', opacity: 0.6 }}>
-          FY{s.year} · {s.handle ? `@${s.handle}` : PROFESSION_LABEL[s.profession]}
+          FY{s.year} · {s.handle ? `@${s.handle}` : (s.job ?? PROFESSION_LABEL[s.profession])}
         </div>
         <div className="rule" />
         {rows.map(([k, v], idx) => (

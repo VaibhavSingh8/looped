@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { parseSnitchText, type LoopedStats, type Profession } from '@looped/core'
-import { agentCommand, agentPrompt, chatgptUrl, claudeUrl, snitchPrompt } from '../lib/prompts'
+import { agentCommand, agentPrompt, chatgptUrl, CLAUDE_NEW_CHAT, snitchPrompt } from '../lib/prompts'
 import type { WorkerIn, WorkerOut } from '../lib/exportWorker'
 import { statsFromLink } from '../lib/share'
 
@@ -48,11 +48,18 @@ function useCopy(): [string | null, (key: string, text: string) => void] {
 
 type Props = { profession: Profession; onStats: (s: LoopedStats) => void; onClose: () => void }
 
-export function SnitchSheet({ profession, onStats, onClose }: Props) {
-  const prompt = snitchPrompt(profession)
+export function SnitchSheet({ onStats, onClose }: Omit<Props, 'profession'>) {
+  const prompt = snitchPrompt()
   const [copied, copy] = useCopy()
   const [text, setText] = useState('')
   const [err, setErr] = useState<string | null>(null)
+  const [claudeHint, setClaudeHint] = useState<string | null>(null)
+  // The clipboard write starts before the new tab steals focus, so it still succeeds.
+  const openClaude = () =>
+    navigator.clipboard.writeText(prompt).then(
+      () => setClaudeHint('Prompt copied. Paste it into the new Claude chat and send it.'),
+      () => setClaudeHint('Your browser blocked copying. Use "Copy for Gemini / others", then paste it into Claude.'),
+    )
   const go = () => {
     const s = parseSnitchText(text)
     if (!s) return setErr("Couldn't find the JSON in that. Paste the whole reply, code block and all.")
@@ -62,18 +69,19 @@ export function SnitchSheet({ profession, onStats, onClose }: Props) {
   return (
     <Sheet title="Let your AI snitch" lead="Your AI already knows how you work. One click, it confesses on your behalf." onClose={onClose}>
       <Step n={1}>
-        Open your AI with the question already typed in. Works best with memory or chat history turned on.
+        Open your AI with the question ready: ChatGPT gets it typed in, and for Claude we copy it so you just paste. Works best with memory or chat history turned on.
         <div className="row">
           <a className="btn small" href={chatgptUrl(prompt)} target="_blank" rel="noreferrer">
             Open ChatGPT ↗
           </a>
-          <a className="btn small dark" href={claudeUrl(prompt)} target="_blank" rel="noreferrer">
-            Open Claude ↗
+          <a className="btn small dark" href={CLAUDE_NEW_CHAT} target="_blank" rel="noreferrer" onClick={openClaude}>
+            Copy &amp; open Claude ↗
           </a>
           <button className="btn small ghost" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} onClick={() => copy('p', prompt)}>
             {copied === 'p' ? 'Copied ✓' : 'Copy for Gemini / others'}
           </button>
         </div>
+        {claudeHint && <div className="note" style={{ opacity: 1, fontWeight: 700 }}>{claudeHint}</div>}
       </Step>
       <Step n={2}>
         Paste whatever it replies here. Code block, chatter, all of it.
@@ -97,11 +105,11 @@ export function SnitchSheet({ profession, onStats, onClose }: Props) {
   )
 }
 
-export function AgentSheet({ profession, onStats, onClose }: Props) {
+export function AgentSheet({ job, onStats, onClose }: Omit<Props, 'profession'> & { job?: string }) {
   const [copied, copy] = useCopy()
   const [text, setText] = useState('')
   const [err, setErr] = useState<string | null>(null)
-  const cmd = agentCommand(profession)
+  const cmd = agentCommand(job)
   const go = async () => {
     const s = (await statsFromLink(text)) ?? parseSnitchText(text)
     if (!s) return setErr('Paste the link it printed (the one with #d=) or the JSON from --json.')
@@ -111,9 +119,9 @@ export function AgentSheet({ profession, onStats, onClose }: Props) {
     <Sheet title="Hand it to your agent" lead="You've delegated everything else this year. Why stop now? Real numbers, straight from your logs." onClose={onClose}>
       <Step n={1}>
         Paste this into <b>Claude Code, Codex, Cursor</b> or any agent with a terminal:
-        <div className="code">{agentPrompt(profession)}</div>
+        <div className="code">{agentPrompt(job)}</div>
         <div className="row">
-          <button className="btn small" onClick={() => copy('a', agentPrompt(profession))}>
+          <button className="btn small" onClick={() => copy('a', agentPrompt(job))}>
             {copied === 'a' ? 'Copied ✓' : 'Copy prompt'}
           </button>
         </div>

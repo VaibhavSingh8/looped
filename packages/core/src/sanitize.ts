@@ -19,12 +19,15 @@ function arr(v: unknown, len: number): number[] {
   return Array.from({ length: len }, (_, i) => num(a[i], 1e9))
 }
 
-function profession(v: unknown): Profession {
+/** Maps whatever job someone types to the closest joke set. */
+export function professionFor(v: unknown): Profession {
   const s = String(v ?? '').toLowerCase()
   if ((PROFESSIONS as readonly string[]).includes(s)) return s as Profession
-  if (/product|pm|manager/.test(s)) return 'pm'
-  if (/design|ux|ui/.test(s)) return 'designer'
-  return 'engineer'
+  // Word boundaries matter: "development" contains "pm" and "recruiter" contains "ui".
+  if (/product|\bpm\b|manager/.test(s)) return 'pm'
+  if (/design|\bux\b|\bui\b/.test(s)) return 'designer'
+  if (/engineer|develop|program|software|coder|\bdev\b/.test(s)) return 'engineer'
+  return 'other'
 }
 
 function phrases(v: unknown): Phrase[] {
@@ -44,6 +47,14 @@ function handle(v: unknown): string | undefined {
   return h || undefined
 }
 
+/** Letters, digits and a little punctuation only: the job also lands in a shell command the user copies. */
+export function jobLabel(v: unknown): string | undefined {
+  if (typeof v !== 'string') return undefined
+  // A leading "-" would let a job like "--json" double as a CLI flag.
+  const j = v.replace(/[^\p{L}\p{M}\p{N} .&/_-]/gu, '').replace(/\s+/g, ' ').trim().replace(/^-+\s*/, '').slice(0, 24).trim()
+  return j || undefined
+}
+
 export function safeLine(v: unknown, max = 140): string | undefined {
   if (typeof v !== 'string') return undefined
   const t = v.replace(/\s+/g, ' ').trim()
@@ -55,8 +66,9 @@ export function safeLine(v: unknown, max = 140): string | undefined {
 export function sanitizeStats(input: unknown): LoopedStats {
   const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
   const year = num(o.year, 2100, 2020) || new Date().getFullYear()
-  const s = emptyStats(year, profession(o.profession))
+  const s = emptyStats(year, professionFor(o.profession))
   s.handle = handle(o.handle)
+  s.job = jobLabel(o.job)
   s.sources = (Array.isArray(o.sources) ? o.sources : []).filter((x): x is Source =>
     (SOURCES as readonly string[]).includes(String(x)),
   )
@@ -114,7 +126,7 @@ function indexOf(list: string[], v: unknown, fallback: number): number {
 /** The JSON the "AI snitch" prompt asks ChatGPT / Claude to return. */
 export function fromSnitch(input: unknown, year = new Date().getFullYear()): LoopedStats {
   const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
-  const s = emptyStats(year, profession(o.profession))
+  const s = emptyStats(year, professionFor(o.profession))
   s.sources = ['ai-snitch']
   s.measured = false
   s.prompts = num(o.prompts, 1e6)

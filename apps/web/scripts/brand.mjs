@@ -15,7 +15,7 @@ const miniCard = (rotate, left, top, bg, children) =>
 const og = h('div', { width: 1200, height: 630, display: 'flex', position: 'relative', background: C.toner, color: C.paper, overflow: 'hidden' }, [
   halftone(C.pink, { right: -120, bottom: -160, width: 620, height: 620 }, 16),
   h('div', { display: 'flex', flexDirection: 'column', padding: '56px 64px', width: 760, height: 630 }, [
-    h('div', mono(18, { color: C.hi }), 'Year in review · developers · PMs · designers'),
+    h('div', mono(18, { color: C.hi }), 'Year in review · for anyone who works with AI'),
     h('div', { display: 'flex', marginTop: 14 }, [misreg('LOOPED.', disp(200, { lineHeight: 1, height: 200 }))]),
     h('div', serif(52, { marginTop: 26 }), 'the year you became the middleware.'),
     h('div', mono(17, { marginTop: 150, opacity: 0.75 }), 'Your AI year, roasted. Nothing leaves your device.'),

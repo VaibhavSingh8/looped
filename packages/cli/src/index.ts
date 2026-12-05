@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { deflateRawSync } from 'node:zlib'
-import { Accumulator, encodePayload, PROFESSIONS, type Profession } from '@looped/core'
+import { Accumulator, encodePayload, jobLabel, PROFESSIONS, professionFor } from '@looped/core'
 import { readClaudeCode, readCodex } from './logs'
 
 /*
@@ -35,7 +35,7 @@ function help() {
 
   Usage: npx looped [options]
 
-    --as <engineer|pm|designer>   who you are (default: engineer)
+    --as <job>                    what you do, e.g. "teacher" (default: engineer)
     --year <yyyy>                 which year (default: this year)
     --name <handle>               name to print on your cards
     --no-open                     just print the link
@@ -85,8 +85,9 @@ function spawnDetached(cmd: string, a: string[]) {
 async function main() {
   if (flag('help') || flag('h')) return help()
   const year = Number(opt('year')) || new Date().getFullYear()
-  const as = (opt('as') ?? 'engineer').toLowerCase()
-  const profession: Profession = (PROFESSIONS as readonly string[]).includes(as) ? (as as Profession) : 'engineer'
+  // Without --as we assume engineer: everyone running this has coding-agent logs.
+  const as = opt('as')
+  const profession = as ? professionFor(as) : 'engineer'
   const claudeDir =
     opt('claude-dir') ?? join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'projects')
   const codexDir = opt('codex-dir') ?? join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), 'sessions')
@@ -99,6 +100,7 @@ async function main() {
   const stats = acc.build(profession, true)
   const handle = opt('name')
   if (handle) stats.handle = handle.slice(0, 24)
+  if (as && !(PROFESSIONS as readonly string[]).includes(as.toLowerCase())) stats.job = jobLabel(as)
 
   if (flag('json')) {
     console.log(JSON.stringify(stats, null, 2))

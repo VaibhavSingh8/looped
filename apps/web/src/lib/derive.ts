@@ -52,6 +52,7 @@ const NIGHT: Record<Profession, string> = {
   engineer: 'The 2AM Hotfixer',
   pm: 'The Midnight Strategist',
   designer: 'The After-Hours Artist',
+  other: 'The Midnight Overthinker',
 }
 
 interface Candidate {

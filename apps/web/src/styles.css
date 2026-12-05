@@ -193,7 +193,7 @@ textarea.paste {
 /* ─── cards (everything in cqw so they scale + export cleanly) ─── */
 .card { container-type: inline-size; width: 100%; aspect-ratio: 9 / 16; position: relative; overflow: hidden; color: var(--toner); }
 .card .in { position: absolute; inset: 0; padding: 7cqw 6cqw 6cqw; display: flex; flex-direction: column; z-index: 2; }
-.card .meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 3.2cqw; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 2cqw; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1cqw 3cqw; font-family: var(--mono); font-size: 3.2cqw; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 2cqw; }
 .card .est { background: var(--toner); color: var(--hi); padding: 0.4cqw 1.6cqw; border-radius: 9cqw; font-size: 2.7cqw; }
 .halftone { position: absolute; pointer-events: none; z-index: 1; background-image: radial-gradient(circle, var(--c) 34%, transparent 38%); background-size: 2.6cqw 2.6cqw; }
 .stamp {

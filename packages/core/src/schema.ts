@@ -3,7 +3,7 @@
  * Only aggregates live here — never raw prompts, file paths or project names.
  */
 
-export const PROFESSIONS = ['engineer', 'pm', 'designer'] as const
+export const PROFESSIONS = ['engineer', 'pm', 'designer', 'other'] as const
 export type Profession = (typeof PROFESSIONS)[number]
 
 export const SOURCES = ['claude-code', 'codex', 'chatgpt', 'claude', 'ai-snitch', 'quiz'] as const
@@ -20,6 +20,8 @@ export interface LoopedStats {
   profession: Profession
   /** Optional display name the user typed themselves. */
   handle?: string
+  /** Optional job the user typed themselves, printed on the cards. */
+  job?: string
   sources: Source[]
   /** true when numbers come from logs/exports, false when estimated (AI snitch / quiz). */
   measured: boolean
@@ -63,6 +65,7 @@ export const PROFESSION_LABEL: Record<Profession, string> = {
   engineer: 'Engineering',
   pm: 'Product',
   designer: 'Design',
+  other: 'Miscellaneous',
 }
 
 export const SOURCE_LABEL: Record<Source, string> = {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseSnitchText, safeLine, sanitizeStats } from '../src/sanitize'
+import { jobLabel, parseSnitchText, professionFor, safeLine, sanitizeStats } from '../src/sanitize'
 
 describe('parseSnitchText', () => {
   it('pulls JSON out of a chatty, fenced reply and marks it estimated', () => {
@@ -15,6 +15,24 @@ describe('parseSnitchText', () => {
 
   it('returns null when there is no JSON', () => {
     expect(parseSnitchText('I cannot help with that')).toBeNull()
+  })
+})
+
+describe('typed jobs', () => {
+  it('map to the closest joke set, and anything else to "other"', () => {
+    expect(professionFor('Software development')).toBe('engineer')
+    expect(professionFor('UX researcher')).toBe('designer')
+    expect(professionFor('Product Manager')).toBe('pm')
+    expect(professionFor('Recruiter')).toBe('other')
+    expect(professionFor('')).toBe('other')
+  })
+
+  it('keep only characters that are safe inside a quoted shell argument', () => {
+    expect(jobLabel('teacher"; rm -rf ~ `x` $(y)')).toBe('teacher rm -rf x y')
+    expect(jobLabel('UX/UI & research')).toBe('UX/UI & research')
+    expect(jobLabel('--json')).toBe('json')
+    expect(jobLabel('   ')).toBeUndefined()
+    expect(sanitizeStats({ job: 'a'.repeat(60) }).job).toHaveLength(24)
   })
 })
 
