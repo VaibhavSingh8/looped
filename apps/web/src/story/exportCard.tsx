@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
+import { zipSync, type Zippable } from 'fflate'
 import { domToBlob } from 'modern-screenshot'
 import type { Insights } from '../lib/derive'
 import { CardFrame, type DeckCard, type Mode } from './cards'
@@ -43,4 +44,11 @@ export function downloadBlob(blob: Blob, name: string) {
   a.click()
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 2000)
+}
+
+/** One download instead of a dozen. PNGs are already compressed, so the zip just stores them. */
+export async function zipFiles(files: File[]): Promise<Blob> {
+  const entries: Zippable = {}
+  for (const f of files) entries[f.name] = [new Uint8Array(await f.arrayBuffer()), { level: 0 }]
+  return new Blob([zipSync(entries) as BlobPart], { type: 'application/zip' })
 }

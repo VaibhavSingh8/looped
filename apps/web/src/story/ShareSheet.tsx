@@ -9,6 +9,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
   const { stats, i, deck, idx, mode, owner, onClose } = props
   const [busy, setBusy] = useState<string | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
+  const [prepared, setPrepared] = useState<File[] | null>(null)
   const home = siteOrigin()
   const text = `I got LOOPED: apparently I'm "${i.archetype.name}" and my work was ${i.humanPct}% human. Find out what your AI year says about you →`
 
@@ -40,6 +41,61 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
     }
   }
 
+  async function saveAll() {
+    setBusy('all')
+    setMsg(null)
+    setPrepared(null)
+    try {
+      const { exportCard, downloadBlob, zipFiles } = await import('./exportCard')
+      const files: File[] = []
+      for (const [n, card] of deck.entries()) {
+        setMsg(`Printing ${n + 1} of ${deck.length}…`)
+        const blob = await exportCard(card, i, mode, n + 1)
+        files.push(new File([blob], `looped-${String(n + 1).padStart(2, '0')}-${card.id}.png`, { type: 'image/png' }))
+      }
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files })) {
+        // Printing outlives the tap's permission to open the share sheet (iOS), so sharing takes a second tap.
+        setPrepared(files)
+        setMsg(`${files.length} cards ready.`)
+      } else {
+        downloadBlob(await zipFiles(files), 'looped-cards.zip')
+        setMsg(`Saved all ${files.length} cards in one zip.`)
+      }
+    } catch {
+      setMsg("Couldn't make the images. Try saving cards one at a time.")
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  async function shareAll() {
+    if (!prepared) return
+    try {
+      await navigator.share({ files: prepared, text })
+      setPrepared(null)
+      setMsg('Shared. Post them as images: they travel further than links do.')
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setMsg("Your phone wouldn't share them. Save cards one at a time instead.")
+    }
+  }
+
+  async function copyImage() {
+    const card = deck[idx]
+    setBusy('copy')
+    setMsg(null)
+    try {
+      if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) throw new Error('unsupported')
+      const png = import('./exportCard').then(({ exportCard }) => exportCard(card, i, mode, idx + 1))
+      // Safari keeps the click's permission only if write() starts right away, so it gets a promise of the image.
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
+      setMsg('Image copied. Paste it straight into your post.')
+    } catch {
+      setMsg("Your browser can't copy images. Save the card instead.")
+    } finally {
+      setBusy(null)
+    }
+  }
+
   async function copy(value: string, done: string) {
     try {
       await navigator.clipboard.writeText(value)
@@ -60,15 +116,29 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
         <h3>Spread the loop</h3>
         <p className="lead">Images get made right here in your browser. Post them anywhere.</p>
         <div style={{ display: 'grid', gap: 10 }}>
-          <button className="btn" disabled={!!busy} onClick={() => save('current')}>
-            {busy === 'current' ? 'Printing…' : `Save this card (${deck[idx].label})`}
-          </button>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 10 }}>
+            <button className="btn" disabled={!!busy} onClick={() => save('current')}>
+              {busy === 'current' ? 'Printing…' : `Save this card (${deck[idx].label})`}
+            </button>
+            <button className="btn" disabled={!!busy} onClick={copyImage}>
+              {busy === 'copy' ? 'Copying…' : 'Copy image'}
+            </button>
+          </div>
           <button className="btn dark" disabled={!!busy} onClick={() => save('archetype')}>
             {busy === 'archetype' ? 'Printing…' : 'Save my archetype card'}
           </button>
           <button className="btn dark" disabled={!!busy} onClick={() => save('receipt')}>
             {busy === 'receipt' ? 'Printing…' : 'Save my payslip'}
           </button>
+          {prepared ? (
+            <button className="btn" onClick={shareAll}>
+              Share {prepared.length} images
+            </button>
+          ) : (
+            <button className="btn dark" disabled={!!busy} onClick={saveAll}>
+              {busy === 'all' ? 'Printing…' : `Save all ${deck.length} cards`}
+            </button>
+          )}
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
           <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(home)}`}>
@@ -87,7 +157,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
           )}
         </div>
         {msg && <p className="note" style={{ opacity: 1, fontWeight: 700 }}>{msg}</p>}
-        <p className="note">Tip: save a card first, then attach it to your post. Images travel further than links. The X and LinkedIn buttons share the homepage, not your stats.</p>
+        <p className="note">Tip: copy or save a card, then attach it to your post. Images travel further than links. The X and LinkedIn buttons share the homepage, not your stats.</p>
       </div>
     </div>
   )

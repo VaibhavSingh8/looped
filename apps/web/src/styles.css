@@ -131,9 +131,15 @@ html.story-boot #root > :not(.player) { visibility: hidden; }
   width: min(620px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--paper); color: var(--toner);
   border-radius: 18px; padding: 26px; position: relative; box-shadow: 8px 8px 0 var(--pink);
 }
+.sheet-frame {
+  width: min(620px, 100%); max-height: calc(100dvh - 32px); display: flex; overflow: hidden; position: relative;
+  background: var(--paper); color: var(--toner); border-radius: 18px; box-shadow: 8px 8px 0 var(--pink);
+}
+.sheet-frame > .sheet { width: 100%; max-height: none; background: transparent; box-shadow: none; border-radius: 0; }
+.sheet-frame.grainy > .close { z-index: 6; background: var(--paper); }
 .sheet h3 { font-family: var(--display); text-transform: uppercase; font-size: 44px; margin: 0 0 6px; line-height: 0.92; font-weight: 400; }
 .sheet .lead { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.15; margin: 0 0 18px; }
-.sheet .close { position: absolute; top: 14px; right: 14px; border: 2px solid var(--toner); background: transparent; border-radius: 99px; width: 36px; height: 36px; font-weight: 700; }
+.sheet .close, .sheet-frame > .close { position: absolute; top: 14px; right: 14px; border: 2px solid var(--toner); background: transparent; border-radius: 99px; width: 36px; height: 36px; font-weight: 700; }
 .step { display: grid; grid-template-columns: 30px 1fr; gap: 12px; margin: 18px 0; }
 .step .num { width: 30px; height: 30px; border-radius: 99px; background: var(--toner); color: var(--hi); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
 .step .body { font-size: 13px; line-height: 1.55; }

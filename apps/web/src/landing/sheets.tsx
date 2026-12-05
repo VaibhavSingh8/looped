@@ -13,13 +13,16 @@ export function Sheet({ title, lead, onClose, children }: { title: string; lead:
   }, [onClose])
   return (
     <div className="overlay" onClick={onClose}>
-      <div className="sheet grainy" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={title}>
+      {/* The frame carries the grain and the close button; only the inner sheet scrolls, so neither scrolls away. */}
+      <div className="sheet-frame grainy" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={title}>
         <button className="close" onClick={onClose} aria-label="Close">
           ✕
         </button>
-        <h3>{title}</h3>
-        <p className="lead">{lead}</p>
-        {children}
+        <div className="sheet">
+          <h3>{title}</h3>
+          <p className="lead">{lead}</p>
+          {children}
+        </div>
       </div>
     </div>
   )
