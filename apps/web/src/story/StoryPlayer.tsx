@@ -78,6 +78,8 @@ export function StoryPlayer({ stats, owner, start, onExit }: { stats: LoopedStat
             key={side}
             className={`tap ${side}`}
             aria-label={side === 'prev' ? 'Previous' : 'Next'}
+            // Pointer-only zones: the keyboard pages with the arrow keys, so they stay out of the tab order.
+            tabIndex={-1}
             onPointerDown={startHold}
             onPointerUp={() => release(side === 'prev' ? -1 : 1)}
             onPointerLeave={cancelHold}
