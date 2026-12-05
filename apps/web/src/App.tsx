@@ -5,7 +5,7 @@ import { Privacy } from './landing/Privacy'
 import { StoryPlayer } from './story/StoryPlayer'
 import { shareUrl, statsFromHash } from './lib/share'
 
-type View = { kind: 'landing' } | { kind: 'privacy' } | { kind: 'story'; stats: LoopedStats; owner: boolean; key: number }
+type View = { kind: 'landing' } | { kind: 'privacy' } | { kind: 'story'; stats: LoopedStats; owner: boolean; key: number; start?: string }
 
 const OWNER_KEY = 'looped:owner-hash'
 const endBoot = () => document.documentElement.classList.remove('story-boot')
@@ -54,13 +54,13 @@ export function App() {
     }
   }, [loadHash])
 
-  const openStory = async (stats: LoopedStats) => {
+  const openStory = async (stats: LoopedStats, start?: string) => {
     // Keep the story in the URL fragment so refresh works. The fragment is never sent to a server.
     const url = await shareUrl(stats)
     const hash = url.slice(url.indexOf('#'))
     history.replaceState(null, '', `/${hash}`)
     safeSession.set(OWNER_KEY, hash)
-    setView({ kind: 'story', stats, owner: true, key: Date.now() })
+    setView({ kind: 'story', stats, owner: true, key: Date.now(), start })
     window.scrollTo(0, 0)
   }
 
@@ -70,7 +70,7 @@ export function App() {
     setView({ kind: 'landing' })
   }
 
-  if (view.kind === 'story') return <StoryPlayer key={view.key} stats={view.stats} owner={view.owner} onExit={home} />
+  if (view.kind === 'story') return <StoryPlayer key={view.key} stats={view.stats} owner={view.owner} start={view.start} onExit={home} />
   if (view.kind === 'privacy') return <Privacy onBack={home} />
   return (
     <Landing

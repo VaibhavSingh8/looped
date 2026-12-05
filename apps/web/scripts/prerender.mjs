@@ -52,6 +52,10 @@ function headTags(path) {
     `<meta property="og:url" content="${url}" />`,
     // Scrapers (LinkedIn especially) need an absolute image URL.
     `<meta property="og:image" content="${site}/og.png" />`,
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:image:alt" content="LOOPED: the year you became the middleware, with sample story cards" />',
+    '<meta property="og:site_name" content="LOOPED" />',
     `<meta name="twitter:image" content="${site}/og.png" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
   ]
