@@ -31,7 +31,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
       }
       if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
         // iOS drops the user-gesture during the async render and refuses to share; fall back to saving.
-        await navigator.share({ files: [file], text }).catch((e: Error) => {
+        await navigator.share({ files: [file], text: `${text} ${home}` }).catch((e: Error) => {
           if (e.name !== 'AbortError') saved()
         })
       } else saved()
@@ -72,7 +72,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
   async function shareAll() {
     if (!prepared) return
     try {
-      await navigator.share({ files: prepared, text })
+      await navigator.share({ files: prepared, text: `${text} ${home}` })
       setPrepared(null)
       setMsg('Shared. Post them as images: they travel further than links do.')
     } catch (e) {
@@ -105,16 +105,12 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
       setMsg("Your browser blocked copying. Long-press to copy instead: " + value)
     }
   }
-  // The prefilled-text link only works on LinkedIn's website; the phone app swallows it and opens the feed.
-  // Phones get LinkedIn's official share link instead, which the app opens as a new post with our link
-  // attached. It can't carry text, so the caption goes on the clipboard to paste.
+  // The prefilled-text link only fills the post on LinkedIn's website. On phones the app opens instead
+  // (its share-offsite link lands on a login page in the browser), so the caption goes on the clipboard.
   const onPhone = matchMedia('(pointer: coarse)').matches
-  const linkedInHref = onPhone
-    ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(home)}`
-    : `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${text} ${home}`)}`
   const shareToLinkedIn = () => {
     navigator.clipboard?.writeText(`${text} ${home}`).catch(() => {})
-    setMsg(onPhone ? 'Caption copied. Paste it into your LinkedIn post.' : 'Caption copied too, in case LinkedIn drops it. Just paste.')
+    setMsg(onPhone ? 'Caption copied. In LinkedIn, tap Start a post and paste.' : 'Caption copied too, in case LinkedIn drops it. Just paste.')
   }
   const copyLink = async () => copy(await shareUrl(stats), 'Story link copied. Anyone with it can see these stats. Nothing is stored on our side.')
   const copyText = () => copy(`${text} ${home}`, 'Caption copied.')
@@ -156,7 +152,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
           <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(home)}`}>
             Post on X
           </a>
-          <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={linkedInHref} onClick={shareToLinkedIn}>
+          <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${text} ${home}`)}`} onClick={shareToLinkedIn}>
             LinkedIn
           </a>
           <button className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} onClick={copyText}>
