@@ -183,6 +183,8 @@ textarea.paste {
 .tap { position: absolute; top: 0; bottom: 0; z-index: 15; background: transparent; border: 0; }
 .tap.prev { left: 0; width: 30%; }
 .tap.next { right: 0; width: 70%; }
+/* A tap leaves focus here; any later keypress (even Shift) would draw the browser's focus ring. */
+.tap:focus { outline: none; }
 .chrome { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; width: min(100%, 520px); }
 .chrome > * { flex: none; white-space: nowrap; }
 .chrome .icon { width: 40px; height: 40px; padding: 0; }
