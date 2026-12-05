@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import type { LoopedStats } from '@looped/core'
 import type { Insights } from '../lib/derive'
 import { shareUrl } from '../lib/share'
@@ -104,6 +104,16 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
       setMsg("Your browser blocked copying. Long-press to copy instead: " + value)
     }
   }
+  // The prefilled-text link only works on LinkedIn's website; the phone app swallows it and opens the feed.
+  // So phones get the system share sheet (pick LinkedIn there), and everyone gets the caption on the clipboard.
+  const shareToLinkedIn = (e: MouseEvent) => {
+    navigator.clipboard?.writeText(`${text} ${home}`).catch(() => {})
+    setMsg('Caption copied too, in case LinkedIn drops it. Just paste.')
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      e.preventDefault()
+      navigator.share({ text, url: home }).catch(() => {})
+    }
+  }
   const copyLink = async () => copy(await shareUrl(stats), 'Story link copied. Anyone with it can see these stats. Nothing is stored on our side.')
   const copyText = () => copy(`${text} ${home}`, 'Caption copied.')
 
@@ -144,7 +154,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
           <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(home)}`}>
             Post on X
           </a>
-          <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${text} ${home}`)}`}>
+          <a className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} target="_blank" rel="noreferrer" href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${text} ${home}`)}`} onClick={shareToLinkedIn}>
             LinkedIn
           </a>
           <button className="btn ghost small" style={{ color: 'var(--toner)', borderColor: 'var(--toner)' }} onClick={copyText}>
