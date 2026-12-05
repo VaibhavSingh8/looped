@@ -1,8 +1,9 @@
-import { useState, type MouseEvent } from 'react'
+import { useState } from 'react'
 import type { LoopedStats } from '@looped/core'
 import type { Insights } from '../lib/derive'
 import { shareUrl } from '../lib/share'
 import { siteOrigin } from '../lib/site'
+import { caption } from './caption'
 import type { DeckCard, Mode } from './cards'
 
 export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckCard[]; idx: number; mode: Mode; owner: boolean; onClose: () => void }) {
@@ -11,7 +12,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
   const [msg, setMsg] = useState<string | null>(null)
   const [prepared, setPrepared] = useState<File[] | null>(null)
   const home = siteOrigin()
-  const text = `I got LOOPED: apparently I'm "${i.archetype.name}" and my work was ${i.humanPct}% human. Find out what your AI year says about you →`
+  const text = caption(i)
 
   async function save(which: 'current' | 'archetype' | 'receipt') {
     const n = which === 'current' ? idx : deck.findIndex((c) => c.id === which)
@@ -30,7 +31,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
       }
       if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
         // iOS drops the user-gesture during the async render and refuses to share; fall back to saving.
-        await navigator.share({ files: [file], text }).catch((e: Error) => {
+        await navigator.share({ files: [file], text: `${text} ${home}` }).catch((e: Error) => {
           if (e.name !== 'AbortError') saved()
         })
       } else saved()
@@ -71,7 +72,7 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
   async function shareAll() {
     if (!prepared) return
     try {
-      await navigator.share({ files: prepared, text })
+      await navigator.share({ files: prepared, text: `${text} ${home}` })
       setPrepared(null)
       setMsg('Shared. Post them as images: they travel further than links do.')
     } catch (e) {
@@ -104,15 +105,18 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
       setMsg("Your browser blocked copying. Long-press to copy instead: " + value)
     }
   }
-  // The prefilled-text link only works on LinkedIn's website; the phone app swallows it and opens the feed.
-  // So phones get the system share sheet (pick LinkedIn there), and everyone gets the caption on the clipboard.
-  const shareToLinkedIn = (e: MouseEvent) => {
+  // The prefilled-text link only fills the post on LinkedIn's website. On phones the app opens instead
+  // (its share-offsite link lands on a login page in the browser), so the caption goes on the clipboard.
+  const onPhone = matchMedia('(pointer: coarse)').matches
+  // On phones the card buttons open the share sheet with image + caption, so "Save" would undersell them.
+  const verb = onPhone && navigator.canShare?.({ files: [new File([], 'card.png', { type: 'image/png' })] }) ? 'Share' : 'Save'
+  const shareToLinkedIn = () => {
     navigator.clipboard?.writeText(`${text} ${home}`).catch(() => {})
-    setMsg('Caption copied too, in case LinkedIn drops it. Just paste.')
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      e.preventDefault()
-      navigator.share({ text, url: home }).catch(() => {})
-    }
+    setMsg(
+      onPhone
+        ? `Caption copied. In LinkedIn, tap Start a post and paste.${verb === 'Share' ? ' Want the card in your post too? Use Share my archetype card and pick LinkedIn.' : ''}`
+        : 'Caption copied too, in case LinkedIn drops it. Just paste.',
+    )
   }
   const copyLink = async () => copy(await shareUrl(stats), 'Story link copied. Anyone with it can see these stats. Nothing is stored on our side.')
   const copyText = () => copy(`${text} ${home}`, 'Caption copied.')
@@ -128,17 +132,17 @@ export function ShareSheet(props: { stats: LoopedStats; i: Insights; deck: DeckC
         <div style={{ display: 'grid', gap: 10 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 10 }}>
             <button className="btn" disabled={!!busy} onClick={() => save('current')}>
-              {busy === 'current' ? 'Printing…' : `Save this card (${deck[idx].label})`}
+              {busy === 'current' ? 'Printing…' : `${verb} this card (${deck[idx].label})`}
             </button>
             <button className="btn" disabled={!!busy} onClick={copyImage}>
               {busy === 'copy' ? 'Copying…' : 'Copy image'}
             </button>
           </div>
           <button className="btn dark" disabled={!!busy} onClick={() => save('archetype')}>
-            {busy === 'archetype' ? 'Printing…' : 'Save my archetype card'}
+            {busy === 'archetype' ? 'Printing…' : `${verb} my archetype card`}
           </button>
           <button className="btn dark" disabled={!!busy} onClick={() => save('receipt')}>
-            {busy === 'receipt' ? 'Printing…' : 'Save my payslip'}
+            {busy === 'receipt' ? 'Printing…' : `${verb} my payslip`}
           </button>
           {prepared ? (
             <button className="btn" onClick={shareAll}>
