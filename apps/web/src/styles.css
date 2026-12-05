@@ -250,6 +250,14 @@ html.intro .fan > button:nth-child(3) { animation-delay: 1020ms; }
   100% { text-shadow: 0.045em 0.03em 0 var(--pink), -0.025em -0.02em 0 var(--blue); }
 }
 
+/* Up to ~1340px the headline squeezes the fan column, and the tilted payslip (more so when the
+   middle card is hovered and pushes it right) would poke past the viewport, which body clips. */
+@media (min-width: 901px) and (max-width: 1339px) {
+  .fan > button { width: min(270px, 56%); }
+  .fan > button:nth-child(2) { left: 19%; }
+  .fan > button:nth-child(3) { left: 32%; }
+}
+
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-bottom: 40px; }
   .fan { height: 420px; }

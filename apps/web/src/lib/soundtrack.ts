@@ -71,6 +71,7 @@ export function createSoundtrack(): Soundtrack {
 
   const noise = whiteNoise(ctx)
   let section: Section = 'intro'
+  let requested: Section = 'intro'
   let ducked = false
   let count = 0
   let next = ctx.currentTime + 0.06
@@ -91,11 +92,17 @@ export function createSoundtrack(): Soundtrack {
   document.addEventListener('visibilitychange', onVisibility)
 
   function play(step: number, bar: number, t: number) {
+    const beat = step % 4 === 0
+    // Card changes land on the next beat, so the groove carries straight into the new section.
+    if (beat && requested !== section) {
+      const phraseStart = step === 0 && bar % 4 === 0
+      if (has(requested, 'drop', 'peak') && !has(section, 'drop', 'peak') && !phraseStart) crash(t)
+      section = requested
+    }
     const s = section
     const chord = bar % 4
     const phraseEnd = bar % 4 === 3
     const root = ROOTS[chord]
-    const beat = step % 4 === 0
 
     if (step === 0) padChord(t, s, chord)
     if (step === 0 && bar % 4 === 0 && has(s, 'drop', 'peak')) crash(t)
@@ -253,15 +260,7 @@ export function createSoundtrack(): Soundtrack {
 
   return {
     setSection(s) {
-      const dropping = has(s, 'drop', 'peak') && !has(section, 'drop', 'peak')
-      section = s
-      if (!dropping) return
-      // A beat of silence, then the crash lands on the downbeat.
-      const t = ctx.currentTime
-      master.gain.cancelScheduledValues(t)
-      master.gain.setValueAtTime(0.0001, t)
-      master.gain.setValueAtTime(level(), t + STEP * 4)
-      crash(t + STEP * 4)
+      requested = s
     },
     chunk() {
       const t = ctx.currentTime
