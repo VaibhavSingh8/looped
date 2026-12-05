@@ -30,6 +30,7 @@ describe('typed jobs', () => {
   it('keep only characters that are safe inside a quoted shell argument', () => {
     expect(jobLabel('teacher"; rm -rf ~ `x` $(y)')).toBe('teacher rm -rf x y')
     expect(jobLabel('UX/UI & research')).toBe('UX/UI & research')
+    expect(jobLabel('--json')).toBe('json')
     expect(jobLabel('   ')).toBeUndefined()
     expect(sanitizeStats({ job: 'a'.repeat(60) }).job).toHaveLength(24)
   })

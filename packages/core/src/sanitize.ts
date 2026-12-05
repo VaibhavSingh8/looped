@@ -50,7 +50,8 @@ function handle(v: unknown): string | undefined {
 /** Letters, digits and a little punctuation only: the job also lands in a shell command the user copies. */
 export function jobLabel(v: unknown): string | undefined {
   if (typeof v !== 'string') return undefined
-  const j = v.replace(/[^\p{L}\p{N} .&/_-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 24).trim()
+  // A leading "-" would let a job like "--json" double as a CLI flag.
+  const j = v.replace(/[^\p{L}\p{M}\p{N} .&/_-]/gu, '').replace(/\s+/g, ' ').trim().replace(/^-+\s*/, '').slice(0, 24).trim()
   return j || undefined
 }
 
