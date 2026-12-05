@@ -28,13 +28,20 @@ const C = {
   orange: 'var(--orange)',
 }
 
+/** Says where an estimate came from, so a shared card can't pass for measured data. */
+function estimateSource(s: Insights['s']): string {
+  if (s.sources.includes('quiz')) return 'quiz answers'
+  if (s.sources.includes('ai-snitch')) return "AI's guess"
+  return 'rough'
+}
+
 function Meta({ n, label, i, right }: { n: number; label: string; i: Insights; right?: ReactNode }) {
   return (
     <div className="meta">
       <span>
         {pad2(n)} / {label}
       </span>
-      {right ?? (i.s.measured ? <span>{i.s.year}</span> : <span className="est">est.</span>)}
+      {right ?? (i.s.measured ? <span>{i.s.year}</span> : <span className="est">est. · {estimateSource(i.s)}</span>)}
     </div>
   )
 }
@@ -97,7 +104,13 @@ function Cover({ i }: CardProps) {
           <div className="mono" style={fs(3.2, { fontWeight: 700, lineHeight: 1.5 })}>
             Work edition · {s.year}
             <br />
-            <span style={{ opacity: 0.6 }}>via {s.sources.map((x) => SOURCE_LABEL[x]).join(' + ') || 'vibes'}</span>
+            <span style={{ opacity: 0.6 }}>
+              {s.measured
+                ? `via ${s.sources.map((x) => SOURCE_LABEL[x]).join(' + ') || 'vibes'}`
+                : s.sources.includes('quiz')
+                  ? 'Estimated from your quiz answers'
+                  : 'Estimated by your AI'}
+            </span>
           </div>
           <div className="barcode" style={{ width: '30cqw', color: C.paper }} />
         </div>

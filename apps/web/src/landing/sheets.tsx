@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { parseSnitchText, type LoopedStats, type Profession } from '@looped/core'
+import { exportWorkerUrl } from '../lib/offline'
 import { agentCommand, agentPrompt, chatgptUrl, CLAUDE_NEW_CHAT, snitchPrompt } from '../lib/prompts'
 import type { WorkerIn, WorkerOut } from '../lib/exportWorker'
 import { statsFromLink } from '../lib/share'
@@ -164,7 +165,7 @@ export function ZipSheet({ profession, onStats, onClose }: Props) {
     setErr(null)
     setStatus('Starting…')
     worker.current?.terminate()
-    const w = new Worker(new URL('../lib/exportWorker.ts', import.meta.url), { type: 'module' })
+    const w = new Worker(exportWorkerUrl, { type: 'module' })
     worker.current = w
     w.onmessage = (e: MessageEvent<WorkerOut>) => {
       const m = e.data
