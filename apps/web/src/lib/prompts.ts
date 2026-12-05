@@ -46,5 +46,5 @@ export function agentPrompt(job?: string) {
 
 ${agentCommand(job)}
 
-It reads my local Claude Code and Codex logs, uploads nothing, and opens a link in my browser. Then just tell me the top 3 numbers it printed.`
+It reads my local Claude Code, Codex and Cursor logs, uploads nothing, and opens a link in my browser. Then just tell me the top 3 numbers it printed.`
 }

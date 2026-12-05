@@ -3,11 +3,11 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { deflateRawSync } from 'node:zlib'
 import { Accumulator, encodePayload, jobLabel, PROFESSIONS, professionFor } from '@looped/core'
-import { readClaudeCode, readCodex } from './logs'
+import { readClaudeCode, readCodex, readCursor } from './logs'
 
 /*
  * npx looped
- * Reads your local Claude Code + Codex logs, counts things, and opens your story.
+ * Reads your local Claude Code, Codex + Cursor logs, counts things, and opens your story.
  * This file makes zero network requests. Your stats travel only in the link's #fragment,
  * which browsers never send to any server.
  */
@@ -42,6 +42,7 @@ function help() {
     --json                        print the stats JSON (exactly what goes in the link)
     --claude-dir <path>           default: ~/.claude/projects
     --codex-dir <path>            default: ~/.codex/sessions
+    --cursor-db <path>            default: Cursor's state.vscdb for your OS
     --url <site>                  default: ${__SITE_URL__}
 
   Nothing is uploaded. Ever. Read the source: it's one file.
@@ -82,6 +83,13 @@ function spawnDetached(cmd: string, a: string[]) {
   }
 }
 
+function cursorDbPath(): string {
+  const tail = ['Cursor', 'User', 'globalStorage', 'state.vscdb']
+  if (process.platform === 'darwin') return join(homedir(), 'Library', 'Application Support', ...tail)
+  if (process.platform === 'win32') return join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), ...tail)
+  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), ...tail)
+}
+
 async function main() {
   if (flag('help') || flag('h')) return help()
   const year = Number(opt('year')) || new Date().getFullYear()
@@ -92,11 +100,14 @@ async function main() {
     opt('claude-dir') ?? join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'projects')
   const codexDir = opt('codex-dir') ?? join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), 'sessions')
 
+  const cursorDb = opt('cursor-db') ?? cursorDbPath()
+
   if (!flag('json')) console.log(`\n  ${c.hi(c.bold('LOOPED'))} ${c.dim(`'${String(year).slice(2)} · reading your logs locally…`)}`)
 
   const acc = new Accumulator(year)
   const claudeFiles = await readClaudeCode(claudeDir, acc)
   const codexFiles = await readCodex(codexDir, acc)
+  const cursorChats = await readCursor(cursorDb, acc)
   const stats = acc.build(profession, true)
   const handle = opt('name')
   if (handle) stats.handle = handle.slice(0, 24)
@@ -113,6 +124,7 @@ async function main() {
   Looked in:
     ${claudeDir} ${c.dim(`(${claudeFiles} files)`)}
     ${codexDir} ${c.dim(`(${codexFiles} files)`)}
+    ${cursorDb} ${c.dim(`(${cursorChats} chats)`)}
   Try the AI snitch or the quiz on the website instead.
 `)
     process.exitCode = 1

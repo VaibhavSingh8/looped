@@ -147,7 +147,7 @@ export function AgentSheet({ job, onStats, onClose }: Omit<Props, 'profession'> 
         </div>
       </Step>
       <p className="note">
-        Reads <code>~/.claude/projects</code> and <code>~/.codex/sessions</code> on your machine. It makes zero network requests. Your stats ride in the link after the <code>#</code>, which browsers never send to a server. Project names and file paths are never included.
+        Reads <code>~/.claude/projects</code>, <code>~/.codex/sessions</code> and Cursor's local chat database on your machine. It makes zero network requests. Your stats ride in the link after the <code>#</code>, which browsers never send to a server. Project names and file paths are never included.
       </p>
     </Sheet>
   )

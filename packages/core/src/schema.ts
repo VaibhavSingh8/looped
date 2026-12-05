@@ -6,7 +6,7 @@
 export const PROFESSIONS = ['engineer', 'pm', 'designer', 'other'] as const
 export type Profession = (typeof PROFESSIONS)[number]
 
-export const SOURCES = ['claude-code', 'codex', 'chatgpt', 'claude', 'ai-snitch', 'quiz'] as const
+export const SOURCES = ['claude-code', 'codex', 'cursor', 'chatgpt', 'claude', 'ai-snitch', 'quiz'] as const
 export type Source = (typeof SOURCES)[number]
 
 export interface Phrase {
@@ -71,6 +71,7 @@ export const PROFESSION_LABEL: Record<Profession, string> = {
 export const SOURCE_LABEL: Record<Source, string> = {
   'claude-code': 'Claude Code',
   codex: 'Codex',
+  cursor: 'Cursor',
   chatgpt: 'ChatGPT',
   claude: 'Claude',
   'ai-snitch': 'AI snitch',

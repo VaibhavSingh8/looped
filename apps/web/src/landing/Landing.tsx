@@ -13,7 +13,7 @@ const JOBS = ['Engineer', 'Designer', 'Product manager', 'Founder', 'Marketing',
 
 const METHODS: { id: Method; title: string; line: string; time: string; tag?: string; bg: string; fg: string }[] = [
   { id: 'snitch', title: 'Let your AI snitch', line: 'One click opens ChatGPT or Claude with the question ready. It confesses for you.', time: '30 sec', tag: 'Easiest', bg: 'var(--hi)', fg: 'var(--toner)' },
-  { id: 'agent', title: 'Hand it to your agent', line: 'Paste one prompt into Claude Code or Codex. It reads your real logs.', time: '1 min', tag: 'Real numbers', bg: 'var(--pink)', fg: 'var(--toner)' },
+  { id: 'agent', title: 'Hand it to your agent', line: 'Paste one prompt into Claude Code, Codex or Cursor. It reads your real logs.', time: '1 min', tag: 'Real numbers', bg: 'var(--pink)', fg: 'var(--toner)' },
   { id: 'zip', title: 'Drop your export', line: 'Drag in your ChatGPT or Claude data zip, as-is. We unzip it in your browser.', time: '2 min', tag: 'Most accurate', bg: 'var(--blue)', fg: '#fff' },
   { id: 'quiz', title: 'Confess manually', line: 'No AI history? Eight questions. Brutal honesty encouraged.', time: '60 sec', bg: 'var(--orange)', fg: 'var(--toner)' },
 ]
